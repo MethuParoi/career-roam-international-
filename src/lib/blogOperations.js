@@ -86,7 +86,7 @@ export async function updateBlog(blogId, updatedData) {
 export async function deleteBlog(blogId) {
   const dbId = process.env.NEXT_PUBLIC_DATABASE_ID;
   const colId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
-  const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID_PROJECTS;
+  const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID;
 
   if (!blogId || !dbId || !colId || !bucketId) {
     throw new Error('Missing blog ID or environment variables'); 

@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { Eye, EyeOff } from 'lucide-react';
 import { createAdmin } from '@/lib/adminService';
 import { toast } from 'react-toastify';
+import Loader from '@/components/ui/Loader/Loader';
 
 export default function RegisterForm() {
   const [email, setEmail] = useState('');
@@ -32,14 +33,16 @@ export default function RegisterForm() {
     return;
   }
   
-  setLoading(true);
   try {
+    setLoading(true);
     const response = await createAdmin({email, password, name});
     if(response){
       toast.success('Admin account created successfully. Please log in.');
       router.push('/admin-login');
+      setLoading(false);
     }
   } catch (err) {
+    setLoading(false);
     setError(err.message);
     toast.error(`Error occurred when creating admin: ${err.message}`);
   } finally {
@@ -52,6 +55,10 @@ export default function RegisterForm() {
 
   return (
     <div className="min-h-screen lg:w-[1200px] flex items-center justify-center p-4">
+      {loading && (
+        <div className="absolute inset-0 flex items-center justify-center  bg-opacity-50 z-50">
+          <Loader/>
+        </div>)}
       <div className="w-full max-w-2xl lg:max-w-5xl flex bg-white rounded-2xl shadow-xl overflow-hidden">
         {/* Left: Form */}
         <div className="w-full md:w-1/2 px-8 py-5 md:px-12 flex flex-col justify-center">

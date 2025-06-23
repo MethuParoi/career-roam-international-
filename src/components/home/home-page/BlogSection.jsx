@@ -41,7 +41,7 @@ export default function BlogSection() {
         </div>
 
         {/* Blog Grid */}
-        {blogs.length > 0 && !error && (
+        {blogs?.length > 0 && !error && (
           <div className="mb-10">
             <BlogGrid blogs={blogs} />
           </div>
@@ -53,7 +53,7 @@ export default function BlogSection() {
         )}
 
         {/* View All Button */}
-        {blogs.length > 0 && !error && (
+        {blogs?.length > 0 && !error && (
           <div className="flex justify-center">
             <Button
               onClick={() => router.push("/all-blogs")}

@@ -1,5 +1,4 @@
 import { databases, Query } from './appwrite';
-import { fallbackBlogs } from '../data/fallbackBlog';
 
 export async function fetchBlogs(limit = 50) {
   try {
@@ -8,7 +7,7 @@ export async function fetchBlogs(limit = 50) {
     
     if (!databaseId || !collectionId) {
       console.log('Using fallback blogs - missing environment variables');
-      return fallbackBlogs;
+      return;
     }
     
     const res = await databases.listDocuments(databaseId, collectionId, [
@@ -20,7 +19,7 @@ export async function fetchBlogs(limit = 50) {
     // If no blogs found in database, use fallback
     if (!res.documents || res.documents.length === 0) {
       console.log('Using fallback blogs - no blogs found in database');
-      return fallbackBlogs;
+      return;
     }
     
     console.log(`Fetched ${res.documents.length} blogs from database`);
@@ -28,7 +27,7 @@ export async function fetchBlogs(limit = 50) {
     
   } catch (error) {
     console.error('Error fetching blogs, using fallback:', error);
-    return fallbackBlogs;
+    return;
   }
 }
 
@@ -41,10 +40,10 @@ export async function fetchBlogBySlug(slug) {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
     const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
     
-    if (!databaseId || !collectionId) {
-      // Check fallback blogs
-      return fallbackBlogs.find(blog => blog.slug === slug) || null;
-    }
+    // if (!databaseId || !collectionId) {
+    //   // Check fallback blogs
+    //   return fallbackBlogs.find(blog => blog.slug === slug) || null;
+    // }
     
     const res = await databases.listDocuments(databaseId, collectionId, [
       Query.equal('slug', slug.trim()),
@@ -52,14 +51,14 @@ export async function fetchBlogBySlug(slug) {
     ]);
     
     // If not found in database, check fallback
-    if (!res.documents || res.documents.length === 0) {
-      return fallbackBlogs.find(blog => blog.slug === slug) || null;
-    }
+    // if (!res.documents || res.documents.length === 0) {
+    //   return fallbackBlogs.find(blog => blog.slug === slug) || null;
+    // }
     
     return res.documents[0];
   } catch (error) {
     console.error('Error fetching blog by slug, checking fallback:', error);
-    return fallbackBlogs.find(blog => blog.slug === slug) || null;
+    return null;
   }
 }
 

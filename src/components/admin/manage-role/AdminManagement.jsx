@@ -118,7 +118,7 @@ const handleDeleteAdmin = async () => {
               <Shield className="h-6 w-6 text-primary" />
             </div>
             <div className="ml-4">
-              <h3 className="text-2xl font-bold text-gray-900">{adminCount+1}</h3>
+              <h3 className="text-2xl font-bold text-gray-900">{adminCount}</h3>
               <p className="text-sm text-gray-600">Total Admins</p>
             </div>
           </div>

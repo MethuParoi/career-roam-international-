@@ -73,7 +73,7 @@ export async function updateProject(projectId, updatedData) {
 export async function deleteProject(projectId) {
   const dbId = process.env.NEXT_PUBLIC_DATABASE_ID;
   const colId = process.env.NEXT_PUBLIC_COLLECTION_ID_PROJECTS;
-  const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID_PROJECTS;
+  const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID;
 
   if (!projectId || !dbId || !colId || !bucketId) {
     throw new Error('Missing project ID or environment variables'); 
