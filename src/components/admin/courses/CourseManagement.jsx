@@ -3,9 +3,10 @@ import { useState, useEffect } from 'react';
 import { Plus, BookOpen, Users, Star, Search, Filter } from 'lucide-react';
 import CourseTable from './CourseTable';
 // import AddCourseModal from '../../';
-import { fetchAllCourses } from '@/lib/courseOperations';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/navigation';
+import Loader from '@/components/ui/Loader/Loader';
+import { fetchAllCourses } from '@/lib/courseOperations';
 
 export default function CourseManagement() {
   const [courses, setCourses] = useState([]);
@@ -47,7 +48,7 @@ export default function CourseManagement() {
     setCourses(prev => prev.map(course => 
       course.$id === updatedCourse.$id ? updatedCourse : course
     ));
-    toast.success('Course updated successfully');
+    // toast.success('Course updated successfully');
   };
 
   // Filter courses based on search and type
@@ -66,8 +67,8 @@ export default function CourseManagement() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      <div className="flex items-center justify-center min-h-screen">
+        <Loader/>
       </div>
     );
   }

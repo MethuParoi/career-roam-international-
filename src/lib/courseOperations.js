@@ -4,43 +4,6 @@ const DB = process.env.NEXT_PUBLIC_DATABASE_ID;
 const COL = process.env.NEXT_PUBLIC_COLLECTION_ID_COURSES;
 const BUCKET = process.env.NEXT_PUBLIC_BUCKET_ID;
 
-// Create new course
-// export async function createCourse(courseData) {
-//   try {
-//     const courseDoc = await databases.createDocument(
-//       DB,
-//       COL,
-//       ID.unique(),
-//       {
-//         title: courseData.title,
-//         course_type: courseData.course_type,
-//         short_description: courseData.short_description,
-//         instructor_name: courseData.instructor_name,
-//         content_link: courseData.content_link || '',
-//         key_features: courseData.key_features,
-//         eligibility: courseData.eligibility,
-//         learnings: courseData.learnings,
-//         student_enrolled: 0,
-//         rating: 0.0,
-//         course_content: courseData.course_content,
-//         instructor_info: courseData.instructor_info || '',
-//         instructor_image: courseData.instructor_image || '',
-//         slug: generateSlug(courseData.title),
-//         createdAt: new Date().toISOString(),
-//         updatedAt: new Date().toISOString()
-//       },
-//       [
-//         Permission.read(Role.any()),
-//         Permission.update(Role.any())
-//       ]
-//     );
-    
-//     return { success: true, course: courseDoc };
-//   } catch (error) {
-//     console.error('Error creating course:', error);
-//     throw new Error(`Failed to create course: ${error.message}`);
-//   }
-// }
 
 // Update course
 export async function updateCourse(courseId, courseData) {
@@ -104,7 +67,7 @@ export async function updateCourse(courseId, courseData) {
       updatePayload.rating = courseData.rating;
     }
     
-    updatePayload.updatedAt = new Date().toISOString();
+    // updatePayload.updatedAt = new Date().toISOString();
 
     if (Object.keys(updatePayload).length === 0) {
       throw new Error('No valid data provided for update');
@@ -164,7 +127,6 @@ export async function fetchAllCourses() {
       DB,
       COL,
       [
-        Query.orderDesc('createdAt'),
         Query.limit(100)
       ]
     );

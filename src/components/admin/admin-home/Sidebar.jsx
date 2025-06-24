@@ -36,7 +36,6 @@ const navigationItemsModerator = [
   { name: 'Write New Blog', href: '/admin/add-blog', icon: Plus },
   { name: 'All Blogs', href: '/admin/all-blogs', icon: FileText },
   { name: 'Profile', href: '/admin/profile', icon: User },
- 
 ];
 
 export default function Sidebar({ isOpen, onClose }) {

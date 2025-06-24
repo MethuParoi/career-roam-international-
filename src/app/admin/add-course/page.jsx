@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, Controller } from 'react-hook-form';
 import { ArrowLeft, Upload, Plus, Minus, Save, X, Image as ImageIcon } from 'lucide-react';
@@ -14,6 +14,14 @@ export default function AddCoursePage() {
   const [loading, setLoading] = useState(false);
   const [instructorImageFile, setInstructorImageFile] = useState(null);
   const [instructorImagePreview, setInstructorImagePreview] = useState(null);
+
+  useEffect(() => {
+    // Retrieve the email from the cookie
+    const role = document.cookie.split('; ').find(row => row.startsWith('role='));
+    if (role !== 'admin' && role !== "superadmin") {
+        router.push("/admin-login")
+    } 
+    }, []);
   
   // New state for content link image
   const [contentImageFile, setContentImageFile] = useState(null);

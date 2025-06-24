@@ -20,7 +20,7 @@ export default function CourseTableRow({ course, serialNumber, onDelete, onUpdat
     });
   };
 
-  const truncateTitle = (title, maxLength = 30) => {
+  const truncateTitle = (title, maxLength) => {
     if (title.length <= maxLength) return title;
     return title.substring(0, maxLength) + '...';
   };
@@ -82,16 +82,16 @@ export default function CourseTableRow({ course, serialNumber, onDelete, onUpdat
             <div className="ml-3 lg:ml-4">
               <div className="text-sm font-medium text-gray-900">
                 <span className="block lg:hidden" title={course.title}>
-                  {truncateTitle(course.title, 15)}
+                  {truncateTitle(course.title, 10)}
                 </span>
                 <span className="hidden lg:block xl:hidden" title={course.title}>
-                  {truncateTitle(course.title, 25)}
+                  {truncateTitle(course.title, 10)}
                 </span>
                 <span className="hidden xl:block">
                   {course.title}
                 </span>
               </div>
-              <div className="text-xs text-gray-500 mt-1">
+              <div className="text-xs text-gray-500 mt-1 line-clamp-1">
                 {course.short_description?.substring(0, 50)}...
               </div>
             </div>
