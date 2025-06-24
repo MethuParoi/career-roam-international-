@@ -2,23 +2,23 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Clock, Users, Star, CheckCircle, Globe, ArrowLeft } from 'lucide-react';
-import { getCourseById } from '@/lib/courseOperations';
+import { getCourseBySlug } from '@/lib/courseOperations';
 
-export default function CourseDetails({ courseId }) {
+export default function CourseDetails({ slug }) {
   const [course, setCourse] = useState(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
   useEffect(() => {
-    if (courseId) {
+    if (slug) {
       loadCourse();
     }
-  }, [courseId]);
+  }, [slug]);
 
   const loadCourse = async () => {
     try {
       setLoading(true);
-      const data = await getCourseById(courseId);
+      const data = await getCourseBySlug(slug);
       setCourse(data);
     } catch (error) {
       console.error('Error loading course:', error);

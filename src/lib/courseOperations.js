@@ -139,9 +139,11 @@ export async function fetchAllCourses() {
 }
 
 // Fetch course by ID
-export async function getCourseById(courseId) {
+export async function getCourseBySlug(slug) {
   try {
-    const response = await databases.getDocument(DB, COL, courseId);
+    const response = await databases.getDocument(DB, COL, [
+      Query.equal('slug', slug)
+    ]);
     return response;
   } catch (error) {
     console.error('Error fetching course:', error);

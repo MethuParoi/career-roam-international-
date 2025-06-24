@@ -1,15 +1,13 @@
-import CourseDetails from '../../../components/courses/CourseDetails';
-import { getCourseById } from '../../../lib/courseOperations';
+import CourseDetails from '../../../../components/home/courses/CourseDetails';
+import { getCourseById } from '../../../../lib/courseOperations';
 
 export default async function CourseDetailsPage({ params }) {
   const { slug } = params;
   
   try {
-    // You'll need to implement a function to get course by slug
-    // For now, using the courseId directly
-    const courseId = slug; // This should be replaced with proper slug-to-ID resolution
+    const slug = slug; 
     
-    return <CourseDetails courseId={courseId} />;
+    return <CourseDetails slug={slug} />;
   } catch (error) {
     return (
       <div className="min-h-screen flex items-center justify-center">
