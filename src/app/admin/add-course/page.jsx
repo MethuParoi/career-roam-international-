@@ -2,17 +2,22 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, Controller } from 'react-hook-form';
-import { ArrowLeft, Upload, Plus, Minus, Save, X } from 'lucide-react';
+import { ArrowLeft, Upload, Plus, Minus, Save, X, Image as ImageIcon } from 'lucide-react';
 import { createCourse } from '@/lib/courseOperations';
 import { uploadFile } from '@/lib/storage';
 import RichTextEditor from '../../../components/ui/RichTextEditor';
 import { toast } from 'react-toastify';
+import Loader from '@/components/ui/Loader/Loader';
 
 export default function AddCoursePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [instructorImageFile, setInstructorImageFile] = useState(null);
   const [instructorImagePreview, setInstructorImagePreview] = useState(null);
+  
+  // New state for content link image
+  const [contentImageFile, setContentImageFile] = useState(null);
+  const [contentImagePreview, setContentImagePreview] = useState(null);
 
   const {
     register,
@@ -40,7 +45,8 @@ export default function AddCoursePage() {
   const keyFeatures = watch('key_features');
   const learnings = watch('learnings');
 
-  const handleImageChange = (e) => {
+  // Existing instructor image handler
+  const handleInstructorImageChange = (e) => {
     const file = e.target.files[0];
     if (file) {
       setInstructorImageFile(file);
@@ -48,6 +54,36 @@ export default function AddCoursePage() {
       reader.onload = (e) => setInstructorImagePreview(e.target.result);
       reader.readAsDataURL(file);
     }
+  };
+
+  // New content image handler
+  const handleContentImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        toast.error('Please select a valid image file');
+        return;
+      }
+      
+      // Validate file size (5MB limit)
+      if (file.size > 5 * 1024 * 1024) {
+        toast.error('Image size should be less than 5MB');
+        return;
+      }
+
+      setContentImageFile(file);
+      const reader = new FileReader();
+      reader.onload = (e) => setContentImagePreview(e.target.result);
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Remove content image
+  const removeContentImage = () => {
+    setContentImageFile(null);
+    setContentImagePreview(null);
+    setValue('content_link', '');
   };
 
   const addKeyFeature = () => {
@@ -78,18 +114,29 @@ export default function AddCoursePage() {
     setValue('learnings', updated);
   };
 
+  const generateSlug = (title) => {
+        return title
+            .toLowerCase()
+            .replace(/[^a-z0-9 -]/g, '')
+            .replace(/\s+/g, '-')
+            .replace(/-+/g, '-')
+            .trim();
+    };
+
   const onSubmit = async (data) => {
     setLoading(true);
 
     try {
+      const slug = data.slug || generateSlug(data.title);
       let instructorImageUrl = '';
+      let contentImageUrl = '';
 
       // Upload instructor image if selected
       if (instructorImageFile) {
         try {
           const uploadedFile = await uploadFile(instructorImageFile);
           const endpoint = process.env.NEXT_PUBLIC_ENDPOINT;
-          const bucketId = uploadedFile.bucketId;
+          const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID;
           const fileId = uploadedFile.$id;
           const projectId = process.env.NEXT_PUBLIC_PROJECT_ID;
           
@@ -102,18 +149,47 @@ export default function AddCoursePage() {
         }
       }
 
+      // Upload content image if selected
+      if (contentImageFile) {
+        try {
+          const uploadedFile = await uploadFile(contentImageFile);
+          const endpoint = process.env.NEXT_PUBLIC_ENDPOINT;
+          const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID;
+          const fileId = uploadedFile.$id;
+          const projectId = process.env.NEXT_PUBLIC_PROJECT_ID;
+          
+          contentImageUrl = `${endpoint}/storage/buckets/${bucketId}/files/${fileId}/view?project=${projectId}&mode=admin`;
+        } catch (uploadError) {
+          console.error('Error uploading content image:', uploadError);
+          toast.error('Failed to upload content image');
+          setLoading(false);
+          return;
+        }
+      }
+
       const courseData = {
         ...data,
         key_features: data.key_features.filter(feature => feature.trim() !== ''),
         learnings: data.learnings.filter(learning => learning.trim() !== ''),
-        instructor_image: instructorImageUrl
+        instructor_image: instructorImageUrl,
+        content_link: contentImageUrl,
+        slug: slug,
       };
 
-      const result = await createCourse(courseData);
+      const result = await fetch('/api/course/add-course', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(courseData)
+    });
+    console.log('API Response:', result);
+    if(result.status === 200) {
       toast.success('Course created successfully!');
-      router.push('/admin/courses');
+    //   router.push('/admin/courses');
+    }
+      
 
     } catch (error) {
+      setLoading(false);
       console.error('Error creating course:', error);
       toast.error('Failed to create course. Please try again.');
     } finally {
@@ -122,12 +198,17 @@ export default function AddCoursePage() {
   };
 
   const handleCancel = () => {
-    router.push('/admin/courses');
+    router.push('/admin/all-courses');
   };
 
   return (
     <div className="min-h-screen bg-neutral-50">
-      {/* Header */}
+        {loading && (
+            <div className="fixed inset-0 flex items-center justify-center  bg-opacity-50 z-50">
+                <Loader/>
+            </div>
+        )}
+      {/* Header - Same as before */}
       <div className="bg-white border-b border-neutral-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
@@ -173,7 +254,7 @@ export default function AddCoursePage() {
       {/* Content */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
-          {/* Basic Information Card */}
+          {/* Basic Information Card - Same as before */}
           <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-6">Basic Information</h2>
             
@@ -233,13 +314,64 @@ export default function AddCoursePage() {
                 <p className="mt-1 text-sm text-red-600">{errors.short_description.message}</p>
               )}
             </div>
+
+            {/*Content Link Section - Now Image Upload */}
+              <div className="mt-4">
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Course Banner Image
+                </label>
+                <div className="space-y-4">
+                  {/* Image Preview */}
+                  {contentImagePreview && (
+                    <div className="relative">
+                      <div className="w-full h-32 rounded-lg overflow-hidden border border-neutral-200 bg-gray-50">
+                        <img
+                          src={contentImagePreview}
+                          alt="Course content preview"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <button
+                        type="button"
+                        onClick={removeContentImage}
+                        className="absolute top-2 right-2 p-1 bg-red-600 text-white rounded-full hover:bg-red-700 transition-colors"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Upload Button */}
+                  <div className="flex items-center space-x-4">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleContentImageChange}
+                      className="hidden"
+                      id="content-image-upload"
+                    />
+                    <label
+                      htmlFor="content-image-upload"
+                      className="inline-flex items-center px-4 py-2 border border-neutral-200 rounded-lg hover:bg-neutral-50 cursor-pointer transition-colors"
+                    >
+                      <ImageIcon className="h-4 w-4 mr-2" />
+                      {contentImagePreview ? 'Change Image' : 'Upload Banner Image'}
+                    </label>
+                  </div>
+
+                  {/* Helper Text */}
+                  <p className="text-xs text-gray-500">
+                    Upload an image related to your course content. Recommended size: 800x600px. Max size: 5MB.
+                  </p>
+                </div>
+              </div>
           </div>
 
           {/* Instructor Information Card */}
           <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-6">Instructor Information</h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Instructor Name *
@@ -255,19 +387,10 @@ export default function AddCoursePage() {
                 )}
               </div>
 
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Content Link
-                </label>
-                <input
-                  type="url"
-                  {...register('content_link')}
-                  className="w-full px-3 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-                  placeholder="https://course-content-link.com"
-                />
-              </div>
+              
             </div>
 
+            {/* Instructor Image Upload - Same as before */}
             <div className="mt-6">
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Instructor Image
@@ -286,7 +409,7 @@ export default function AddCoursePage() {
                   <input
                     type="file"
                     accept="image/*"
-                    onChange={handleImageChange}
+                    onChange={handleInstructorImageChange}
                     className="hidden"
                     id="instructor-image-upload"
                   />
@@ -315,17 +438,17 @@ export default function AddCoursePage() {
           </div>
 
           {/* Course Features Card */}
-          <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
-            <h2 className="text-lg font-semibold text-gray-900 mb-6">Course Features</h2>
+           <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
+             <h2 className="text-lg font-semibold text-gray-900 mb-6">Course Features</h2>
             
-            <div className="space-y-6">
-              {/* Key Features */}
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Key Features
-                </label>
-                <div className="space-y-2">
-                  {keyFeatures.map((feature, index) => (
+             <div className="space-y-6">
+               {/* Key Features */}
+               <div>
+                 <label className="block text-sm font-medium text-gray-700 mb-2">
+                   Key Features
+                 </label>
+                 <div className="space-y-2">
+                   {keyFeatures.map((feature, index) => (
                     <div key={index} className="flex items-center space-x-2">
                       <input
                         type="text"
@@ -464,6 +587,9 @@ export default function AddCoursePage() {
               )}
             </button>
           </div>
+
+          {/* Rest of the form remains the same - Course Features Card, Course Content Card, Submit Button */}
+          {/* ... (keeping the existing code for other sections) ... */}
         </form>
       </div>
     </div>
