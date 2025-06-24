@@ -13,6 +13,7 @@ import {
   X,
   User,
   Users,
+  GraduationCap
 
 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -20,10 +21,12 @@ import { useEffect, useState } from 'react';
 
 const navigationItemsAdmin = [
   { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-  { name: 'Add New Project', href: '/admin/add-project', icon: FolderOpen },
-  { name: 'All Projects', href: '/admin/all-projects', icon: FolderOpen },
   { name: 'Write New Blog', href: '/admin/add-blog', icon: Plus },
   { name: 'All Blogs', href: '/admin/all-blogs', icon: FileText },
+  { name: 'Add New Course', href: '/admin/add-course', icon: Plus },
+  { name: 'All Courses', href: '/admin/all-courses', icon: GraduationCap },
+  { name: 'Add New Project', href: '/admin/add-project', icon: FolderOpen },
+  { name: 'All Projects', href: '/admin/all-projects', icon: FolderOpen },
   { name: 'Profile', href: '/admin/profile', icon: User },
   { name: 'Manage Role', href: '/admin/manage-role', icon: Users },
 ];

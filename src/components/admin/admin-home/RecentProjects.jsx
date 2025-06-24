@@ -8,7 +8,7 @@ export default function RecentProjects({type, content, status = "New"}) {
   const router = useRouter();
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-6">
+    <div className="bg-white rounded-xl shadow-sm border border-neutral-200 p-6 min-h-[250px]">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-lg font-semibold text-gray-900">{type === "project" ? "Recent Projects" : "Recent Blogs"}</h2>
         <button onClick={() => {
@@ -18,8 +18,15 @@ export default function RecentProjects({type, content, status = "New"}) {
         </button>
       </div>
 
+      {content?.length === 0 && (
+        <div className="text-center text-gray-600">
+          <p className="text-lg">No {type === "project" ? "projects" : "blogs"} found.</p>
+          <p className="text-xs">Start creating {type === "project" ? "projects" : "blogs"} to see them here.</p>
+        </div>
+      )}
+
       <div className="space-y-4">
-        {content.slice(0, 3).map((content) => (
+        {content?.slice(0, 3).map((content) => (
           <div key={content.id} className="flex items-center justify-between p-4 border border-neutral-100 rounded-lg hover:bg-neutral-50 transition-colors">
             <div className="flex-1">
               <h3 className="font-medium text-gray-900 mb-1">{content.title}</h3>
