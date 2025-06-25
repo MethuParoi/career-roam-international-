@@ -28,11 +28,6 @@ export default function BlogSection() {
     loadBlogs();
   }, []);
 
-  useEffect(() => {
-    if (blogs.length > 0) {
-      console.log("Blogs state after fetch:", blogs);
-    }
-  }, [blogs]);
 
   return (
     <section className="py-16 bg-gradient-to-b from-white to-gray-50">

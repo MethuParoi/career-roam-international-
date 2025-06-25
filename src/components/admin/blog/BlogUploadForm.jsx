@@ -335,7 +335,7 @@ const BlogUploadForm = () => {
                 {/* Image Upload Field */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Blog Image (Optional)
+                        Blog Image
                     </label>
                     <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md hover:border-gray-400 transition-colors">
                         <div className="space-y-1 text-center">

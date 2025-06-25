@@ -13,7 +13,8 @@ import {
   X,
   User,
   Users,
-  GraduationCap
+  GraduationCap,
+  Book
 
 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -24,9 +25,11 @@ const navigationItemsAdmin = [
   { name: 'Write New Blog', href: '/admin/add-blog', icon: Plus },
   { name: 'All Blogs', href: '/admin/all-blogs', icon: FileText },
   { name: 'Add New Course', href: '/admin/add-course', icon: Plus },
-  { name: 'All Courses', href: '/admin/all-courses', icon: GraduationCap },
-  { name: 'Add New Project', href: '/admin/add-project', icon: FolderOpen },
-  { name: 'All Projects', href: '/admin/all-projects', icon: FolderOpen },
+  { name: 'All Courses', href: '/admin/all-courses', icon: Book },
+  { name: 'Add Scholarship', href: '/admin/add-scholarship', icon: Plus },
+  { name: 'All Scholarship', href: '/admin/all-scholarship', icon: GraduationCap },
+  // { name: 'Add New Project', href: '/admin/add-project', icon: FolderOpen },
+  // { name: 'All Projects', href: '/admin/all-projects', icon: FolderOpen },
   { name: 'Profile', href: '/admin/profile', icon: User },
   { name: 'Manage Role', href: '/admin/manage-role', icon: Users },
 ];

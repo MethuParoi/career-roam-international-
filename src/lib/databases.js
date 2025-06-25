@@ -15,6 +15,11 @@ const collections = [
         id: process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS,
         name: "blogs",
     },
+    {
+        dbId: process.env.NEXT_PUBLIC_DATABASE_ID,
+        id: process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP,
+        name: "scholarship",
+    }
 ];
 
 collections.forEach((col) => {
