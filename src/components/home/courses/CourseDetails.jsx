@@ -10,8 +10,10 @@ import LearningOutcomes from './LearningOutcomes';
 import EligibilityCard from './EligibilityCard';
 import EnrollmentCard from './EnrollmentCard';
 import { getCourseBySlug } from '@/lib/courseOperations';
+import Loader from '@/components/ui/Loader/Loader';
 
 export default function CourseDetailsPage() {
+  const [loading, setLoading] = useState(true);
   const [course, setCourse] = useState(null);
   const params = useParams();
   const slug = params.slug;
@@ -19,10 +21,12 @@ export default function CourseDetailsPage() {
 
   const fetchCourse = async (slug) => {
     try {
-        
+        setLoading(true);
         const courseData = await getCourseBySlug(slug);
         setCourse(courseData.documents[0]);
+        setLoading(false);
     } catch (error) {
+        setLoading(false);
       console.error('Error fetching course:', error);
       return null;
     }
@@ -32,7 +36,15 @@ export default function CourseDetailsPage() {
     fetchCourse(slug);
   }, [slug]);
 
-  if (!course) {
+  if (loading) {
+    return (
+        <div className="min-h-screen flex items-center justify-center bg-neutral-50">
+            <Loader/>
+        </div>
+    )
+  }
+
+  if (!loading && !course) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-neutral-50">
         <div className="text-center">
@@ -59,6 +71,7 @@ export default function CourseDetailsPage() {
         description={course.short_description}
         students={course.student_enrolled}
         rating={course.rating}
+        coverImage={course.content_link}
         onBack={() => router.back()}
       />
 

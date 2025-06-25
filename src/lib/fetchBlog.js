@@ -5,10 +5,7 @@ export async function fetchBlogs(limit = 50) {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
     const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
     
-    if (!databaseId || !collectionId) {
-      console.log('Using fallback blogs - missing environment variables');
-      return;
-    }
+  
     
     const res = await databases.listDocuments(databaseId, collectionId, [
       Query.limit(Math.min(limit, 100)),
@@ -16,11 +13,6 @@ export async function fetchBlogs(limit = 50) {
       Query.orderDesc('publishedAt')
     ]);
     
-    // If no blogs found in database, use fallback
-    if (!res.documents || res.documents.length === 0) {
-      console.log('Using fallback blogs - no blogs found in database');
-      return;
-    }
     
     console.log(`Fetched ${res.documents.length} blogs from database`);
     return res.documents;

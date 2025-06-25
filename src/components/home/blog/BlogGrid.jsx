@@ -37,31 +37,49 @@ export default function BlogGrid({ blogs = [] }) {
   const [featuredBlog, ...otherBlogs] = blogs;
 
   return (
-    <div className="space-y-8">
-      
+     <div className="space-y-8">
 
-      {/* Other Blogs Grid */}
+      {/* featured always shows (unless you're on /all-blogs) */}
+      {featuredBlog && pathname !== '/all-blogs' && (
+        <FeaturedBlogCard blog={featuredBlog} />
+      )}
+
+      {/* grid for the “rest” of the posts, only if there are any */}
       {otherBlogs.length > 0 && (
         <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
-          {/* home page blog grid */}
-          {/* Featured Blog */}
-          {featuredBlog && pathname != '/all-blogs' && (
-            <div>
-              <FeaturedBlogCard blog={featuredBlog} />
-            </div>
-          )}
-          <div className={`flex flex-col gap-5 ${pathname === '/all-blogs' ? "hidden" : ""}`}>
-            {pathname != '/all-blogs' && otherBlogs.map(blog => (
-            <BlogCard key={blog.$id} blog={blog} />
-          ))}
-          </div>
-          {/* all blog page blog grid */}
-          {pathname === '/all-blogs' && blogs.map(blog => (
-            <FeaturedBlogCard key={blog.$id} blog={blog} />
-          ))}
+          {pathname !== '/all-blogs'
+            ? otherBlogs.map(b => <BlogCard key={b.$id} blog={b} />)
+            : blogs.map(b => <FeaturedBlogCard key={b.$id} blog={b} />)
+          }
         </div>
       )}
-      
+
     </div>
+    // <div className="space-y-8">
+      
+
+    //   {/* Other Blogs Grid */}
+    //   {otherBlogs.length > 0 && (
+    //     <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
+    //       {/* home page blog grid */}
+    //       {/* Featured Blog */}
+    //       {featuredBlog && pathname != '/all-blogs' && (
+    //         <div>
+    //           <FeaturedBlogCard blog={featuredBlog} />
+    //         </div>
+    //       )}
+    //       <div className={`flex flex-col gap-5 ${pathname === '/all-blogs' ? "hidden" : ""}`}>
+    //         {pathname != '/all-blogs' && otherBlogs.map(blog => (
+    //         <BlogCard key={blog.$id} blog={blog} />
+    //       ))}
+    //       </div>
+    //       {/* all blog page blog grid */}
+    //       {pathname === '/all-blogs' && blogs.map(blog => (
+    //         <FeaturedBlogCard key={blog.$id} blog={blog} />
+    //       ))}
+    //     </div>
+    //   )}
+      
+    // </div>
   );
 }

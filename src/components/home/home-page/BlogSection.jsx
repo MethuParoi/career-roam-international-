@@ -15,7 +15,10 @@ export default function BlogSection() {
     const loadBlogs = async () => {
       try {
         const data = await fetchBlogs(4); // Make sure this function is available client-side or fetch from an API route
+        console.log("Fetched blogs:", data);
         setBlogs(data);
+        // console.log("Blogs state updated:", blogs);
+
       } catch (err) {
         console.error("Error loading blogs:", err);
         setError("Unable to load blog posts at the moment.");
@@ -24,6 +27,12 @@ export default function BlogSection() {
 
     loadBlogs();
   }, []);
+
+  useEffect(() => {
+    if (blogs.length > 0) {
+      console.log("Blogs state after fetch:", blogs);
+    }
+  }, [blogs]);
 
   return (
     <section className="py-16 bg-gradient-to-b from-white to-gray-50">

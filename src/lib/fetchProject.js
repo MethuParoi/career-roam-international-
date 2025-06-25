@@ -1,6 +1,6 @@
 import { databases, Query } from './appwrite';
 
-export async function fetchProjects(limit = 50) {
+export async function fetchProjects(limit = 100) {
   try {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
     const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_PROJECTS;

@@ -1,7 +1,7 @@
 // components/courses/CourseHeader.jsx
 import { Users, Star, Globe, ArrowLeft } from 'lucide-react';
 
-export default function CourseHeader({ title, type, description, students, rating, onBack }) {
+export default function CourseHeader({ title, type, description, students, rating, coverImage, onBack }) {
   return (
     <div className="relative bg-gradient-to-br from-primary via-secondary to-accent">
       {/* Background Pattern */}
@@ -22,9 +22,9 @@ export default function CourseHeader({ title, type, description, students, ratin
           Back to Courses
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Course Info */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <div className="inline-flex items-center px-3 py-1 bg-white/20 text-white text-sm rounded-full mb-4">
               {type}
             </div>
@@ -52,6 +52,15 @@ export default function CourseHeader({ title, type, description, students, ratin
               </div>
             </div>
           </div>
+
+            {/* Course Cover Image */}
+            <div className=" lg:col-span-2">
+                <img
+                    src={coverImage}
+                    alt={title}
+                    className="w-full h-auto rounded-lg shadow-lg object-cover mt-6"
+                />
+            </div>
         </div>
       </div>
     </div>
