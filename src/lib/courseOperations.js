@@ -140,10 +140,17 @@ export async function fetchAllCourses() {
 
 // Fetch course by ID
 export async function getCourseBySlug(slug) {
+  console.log(`Fetching course_content with slug: ${slug}`);
+  if (!slug) {
+    console.error('No slug provided for fetching project');
+    return null;
+  }
   try {
-    const response = await databases.getDocument(DB, COL, [
-      Query.equal('slug', slug)
-    ]);
+    const response = await databases.listDocuments(
+      DB,
+      COL,
+      [Query.equal('slug', slug)]
+    );
     return response;
   } catch (error) {
     console.error('Error fetching course:', error);

@@ -30,11 +30,12 @@ export default function LoginForm() {
         // Redirect to admin dashboard
         document.cookie = `registered=${admin.email}; path=/; secure; sameSite=strict`;
         document.cookie = `role=${admin.role}; path=/; secure; sameSite=strict`;
+        toast.success('Login successful!');
+        // window.location.reload(); // Reload the page to apply new cookies
 
       // Wait for cookies to be set before redirecting
       setTimeout(() => {
         router.push('/admin');
-        toast.success('Login successful!');
       }, 1000); // Add a slight delay (1second) to ensure cookies are set
         
       }

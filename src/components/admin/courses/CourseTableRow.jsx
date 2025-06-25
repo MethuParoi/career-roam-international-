@@ -31,7 +31,7 @@ export default function CourseTableRow({ course, serialNumber, onDelete, onUpdat
   };
 
   const handleView = () => {
-    window.open(`/all-courses/${course.slug}`, '_blank');
+    window.open(`/course/${course.slug}`, '_blank');
   };
 
   const handleEdit = () => {

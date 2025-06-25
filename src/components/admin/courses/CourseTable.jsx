@@ -50,7 +50,7 @@ export default function CourseTable({ courses, onDeleteCourse, onUpdateCourse, o
                   
                   <div className="flex items-center space-x-1">
                     <button
-                      onClick={() => window.open(`/courses/${course.slug}`, '_blank')}
+                      onClick={() => window.open(`/course/${course.slug}`, '_blank')}
                       className="p-1.5 text-secondary hover:text-secondary-hover hover:bg-secondary-50 rounded"
                       title="View"
                     >

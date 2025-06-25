@@ -17,9 +17,10 @@ export default function AddCoursePage() {
 
   useEffect(() => {
     // Retrieve the email from the cookie
-    const role = document.cookie.split('; ').find(row => row.startsWith('role='));
+    const role = document.cookie.split('; ').find(row => row.startsWith('role=')).split('=')[1];
     if (role !== 'admin' && role !== "superadmin") {
-        router.push("/admin-login")
+      // console.log("role", role);
+      router.push("/admin-login")
     } 
     }, []);
   
