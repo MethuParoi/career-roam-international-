@@ -1,68 +1,60 @@
 import { databases, storage, Query } from './appwrite';
 
 
-export async function fetchBlogs(limit = 50) {
+export async function fetchScholarship(limit = 50) {
   try {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
-    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
+    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP;
     
     const res = await databases.listDocuments(databaseId, collectionId, [
-      Query.limit(Math.min(limit, 100)),
-      Query.equal('isPublished', true),
-      Query.orderDesc('publishedAt')
+      Query.limit(Math.min(limit, 100))
+     
     ]);
     
     
-    console.log(`Fetched ${res.documents.length} blogs from database`);
+    console.log(`Fetched ${res.documents.length} scholarship from database`);
     return res.documents;
     
   } catch (error) {
-    console.error('Error fetching blogs, using fallback:', error);
+    console.error('Error fetching Scholarship:', error);
     return;
   }
 }
 
-export async function fetchBlogBySlug(slug) {
+export async function fetchScholarshipBySlug(slug) {
   try {
     if (!slug || slug.trim() === '') {
       return null;
     }
     
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
-    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
+    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP;
     
-    // if (!databaseId || !collectionId) {
-    //   // Check fallback blogs
-    //   return fallbackBlogs.find(blog => blog.slug === slug) || null;
-    // }
+   
     
     const res = await databases.listDocuments(databaseId, collectionId, [
-      Query.equal('slug', slug.trim()),
-      Query.equal('isPublished', true)
+      Query.equal('slug', slug.trim())
     ]);
     
-    // If not found in database, check fallback
-    // if (!res.documents || res.documents.length === 0) {
-    //   return fallbackBlogs.find(blog => blog.slug === slug) || null;
-    // }
     
     return res.documents[0];
   } catch (error) {
-    console.error('Error fetching blog by slug, checking fallback:', error);
+    console.error('Error fetching scholarship by slug, checking fallback:', error);
     return null;
   }
 }
 
-export async function updateBlog(blogId, updatedData) {
+//TO Be Updated
+export async function updateScholarship(scholarshipId, updatedData) {
   try {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
-    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
+    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP;
     
     if (!databaseId || !collectionId) {
       throw new Error('Missing required environment variables');
     }
     
-    if (!blogId) {
+    if (!scholarshipId) {
       throw new Error('Blog ID is required for update operation');
     }
 
@@ -74,10 +66,6 @@ export async function updateBlog(blogId, updatedData) {
     
     if (updatedData.content && updatedData.content.trim() !== '') {
       updatePayload.content = updatedData.content.trim();
-    }
-    
-    if (updatedData.excerpt !== undefined) {
-      updatePayload.excerpt = updatedData.excerpt.trim();
     }
     
     if (updatedData.author && updatedData.author.trim() !== '') {
@@ -95,12 +83,15 @@ export async function updateBlog(blogId, updatedData) {
     if (updatedData.featuredImage !== undefined) {
       updatePayload.featuredImage = updatedData.featuredImage;
     }
-    
-    if (updatedData.isPublished !== undefined) {
-      updatePayload.isPublished = updatedData.isPublished;
+
+    if (updatedData.country !== undefined) {
+      updatePayload.country = updatedData.country;
+    }
+
+    if (updatedData.scholarshipType !== undefined) {
+      updatePayload.scholarshipType = updatedData.scholarshipType;
     }
     
-    updatePayload.updatedAt = new Date().toISOString();
 
     if (Object.keys(updatePayload).length === 0) {
       throw new Error('No valid data provided for update');
@@ -109,12 +100,12 @@ export async function updateBlog(blogId, updatedData) {
     const response = await databases.updateDocument(
       databaseId,
       collectionId,
-      blogId,
+      scholarshipId,
       updatePayload
     );
     
-    console.log('✅ Blog updated successfully:', {
-      blogId: response.$id,
+    console.log('✅ Document updated successfully:', {
+      scholarshipId: response.$id,
       title: response.title,
       slug: response.slug
     });
@@ -136,61 +127,61 @@ export async function updateBlog(blogId, updatedData) {
   }
 }
 
-export async function deleteBlog(blogId) {
+export async function deleteScholarship(scholarshipId) {
   const dbId = process.env.NEXT_PUBLIC_DATABASE_ID;
-  const colId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
+  const colId = process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP;
   const bucketId = process.env.NEXT_PUBLIC_BUCKET_ID;
 
-  if (!blogId || !dbId || !colId || !bucketId) {
-    throw new Error('Missing blog ID or environment variables'); 
+  if (!scholarshipId || !dbId || !colId || !bucketId) {
+    throw new Error('Missing scholarship ID or environment variables'); 
   }
 
-  // 1. Fetch blog to obtain image file ID
-  const blog = await databases.getDocument(dbId, colId, blogId)  
-    .catch(() => { throw new Error('blog not found'); });
+  // 1. Fetch scholarship to obtain image file ID
+  const scholarship = await databases.getDocument(dbId, colId, scholarshipId)  
+    .catch(() => { throw new Error('scholarship not found'); });
 
   // 2. Delete file from storage if image exists
-  if (blog.featuredImage) {
+  if (scholarship.featuredImage) {
     // Extract fileId from full view URL query param
-    const url = new URL(blog.featuredImage);
+    const url = new URL(scholarship.featuredImage);
     const fileId = url.pathname.split('/files/')[1].split('/view')[0];
     await storage.deleteFile(bucketId, fileId)  
       .catch(() => console.warn('Image deletion failed or already removed'));
   }
 
-  // 3. Delete blog document
-  await databases.deleteDocument(dbId, colId, blogId)  
-    .catch(err => { throw new Error(`Failed to delete blog: ${err.message}`); });
+  // 3. Delete scholarship document
+  await databases.deleteDocument(dbId, colId, scholarshipId)  
+    .catch(err => { throw new Error(`Failed to delete scholarship: ${err.message}`); });
 
   return { success: true };
 }
 
 
 
-export async function getBlogById(blogId) {
-  try {
-    const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
-    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
+// export async function getBlogById(scholarshipId) {
+//   try {
+//     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
+//     const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_BLOGS;
     
-    if (!databaseId || !collectionId) {
-      throw new Error('Missing required environment variables');
-    }
+//     if (!databaseId || !collectionId) {
+//       throw new Error('Missing required environment variables');
+//     }
     
-    const response = await databases.getDocument(
-      databaseId,
-      collectionId,
-      blogId
-    );
+//     const response = await databases.getDocument(
+//       databaseId,
+//       collectionId,
+//       scholarshipId
+//     );
     
-    return response;
+//     return response;
     
-  } catch (error) {
-    console.error('❌ Error fetching blog:', error);
+//   } catch (error) {
+//     console.error('❌ Error fetching blog:', error);
     
-    if (error.code === 404) {
-      throw new Error('Blog not found.');
-    } else {
-      throw new Error(`Failed to fetch blog: ${error.message || 'Unknown error occurred'}`);
-    }
-  }
-}
+//     if (error.code === 404) {
+//       throw new Error('Blog not found.');
+//     } else {
+//       throw new Error(`Failed to fetch blog: ${error.message || 'Unknown error occurred'}`);
+//     }
+//   }
+// }

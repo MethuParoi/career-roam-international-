@@ -1,4 +1,3 @@
-import { cookies } from 'next/headers';
 import BlogsTable from '../../../components/admin/blog/manage-blog/BlogsTable';
 
 export default function AdminBlogsPage() {
