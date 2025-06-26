@@ -1,10 +1,11 @@
 'use client';
+import Loader from '@/components/ui/Loader/Loader';
 import ScholarshipTableRow from './ScholarshipTableRow';
 
 export default function ScholarshipTable({ list, refresh, loading }) {
   if (loading)
-    return <div className="h-64 flex items-center justify-center">
-             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"/>
+    return <div className="h-full flex items-center justify-center">
+             <Loader/>
            </div>;
 
   return (
@@ -13,8 +14,8 @@ export default function ScholarshipTable({ list, refresh, loading }) {
         <table className="w-full min-w-[950px]">
           <thead className="bg-neutral-50 border-b border-neutral-200">
             <tr>
-              {['SNo.','Title','Author','Country','Scholarship Type','Published Date','Status','Actions'].map(h=>(
-                <th key={h} className={`px-4 py-3 text-xs font-medium text-gray-500 uppercase ${h==='Actions'?'text-right':''}`}>
+              {['SNo.','Title','Author','Country','Scholarship Type','Published Date','Actions'].map(h=>(
+                <th key={h} className={`pr-4 py-3 text-xs font-medium text-gray-500 uppercase ${h==='Actions'?'text-right':''}`}>
                   {h}
                 </th>
               ))}

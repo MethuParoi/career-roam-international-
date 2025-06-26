@@ -6,6 +6,7 @@ import RichTextEditor from '../../../components/ui/RichTextEditor';
 import db from '../../../lib/databases';
 import { toast } from 'react-toastify';
 import storageService from '../../../lib/storage';
+import Loader from '@/components/ui/Loader/Loader';
 
 const BlogUploadForm = () => {
     const [isLoading, setIsLoading] = useState(false);
@@ -148,12 +149,13 @@ const BlogUploadForm = () => {
                     title: createdScholarship.title,
                     slug: createdScholarship.slug
                 });
-                
+                setIsLoading(false);
                 toast.success(`🎉 ${scholarshipData.title} published successfully!`);
                 
                 reset();
                 
             } catch (databaseError) {
+                setIsLoading(false);
                 console.error('❌ Database creation error:', databaseError);
                 
                 if (databaseError.code === 409) {
@@ -167,6 +169,7 @@ const BlogUploadForm = () => {
             }
             
         } catch (error) {
+            setIsLoading(false);
             console.error('❌ Blog creation error:', error);
             toast.error(`❌ Unexpected error: ${error.message}`);
         } finally {
@@ -176,6 +179,11 @@ const BlogUploadForm = () => {
 
     return (
         <div className="max-w-4xl mx-auto p-6 my-6 bg-white rounded-lg shadow-md">
+            {isLoading && (
+                <div className="fixed inset-0 flex items-center justify-center z-50">
+                    <Loader/>
+                </div>
+            )}
             <h2 className="text-3xl font-bold mb-6 text-gray-800">Add New Scholarship</h2>
             
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

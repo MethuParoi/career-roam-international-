@@ -110,7 +110,10 @@ export async function updateScholarship(scholarshipId, updatedData) {
       slug: response.slug
     });
     
-    return response;
+    return {
+      response,
+      status: 'success',
+    };
     
   } catch (error) {
     console.error('❌ Error updating blog:', error);
