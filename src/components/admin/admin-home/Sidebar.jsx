@@ -26,7 +26,7 @@ const navigationItemsAdmin = [
   { name: 'All Blogs', href: '/admin/all-blogs', icon: FileText },
   { name: 'Add New Course', href: '/admin/add-course', icon: Plus },
   { name: 'All Courses', href: '/admin/all-courses', icon: Book },
-  { name: 'Add Scholarship', href: '/admin/add-scholarship', icon: Plus },
+  { name: 'Add Opportunities', href: '/admin/add-opportunities', icon: Plus },
   { name: 'All Scholarship', href: '/admin/all-scholarship', icon: GraduationCap },
   // { name: 'Add New Project', href: '/admin/add-project', icon: FolderOpen },
   // { name: 'All Projects', href: '/admin/all-projects', icon: FolderOpen },

@@ -8,7 +8,7 @@ import { toast } from 'react-toastify';
 import storageService from '../../../lib/storage';
 import Loader from '@/components/ui/Loader/Loader';
 
-const BlogUploadForm = () => {
+const OpportunitiesUploadForm = () => {
     const [isLoading, setIsLoading] = useState(false);
     
     const {
@@ -25,12 +25,16 @@ const BlogUploadForm = () => {
             author: '',
             slug: '',
             tags: '',
+            opportunities: '',
+            country: '',
+            scholarshipType: '',
             image: null,
         }
     });
 
     // Auto-generate slug from title
     const watchedTitle = watch('title');
+    const watchedOpportunities = watch('opportunities');
     
     const generateSlug = (title) => {
         return title
@@ -124,6 +128,7 @@ const BlogUploadForm = () => {
             
             // Prepare blog data
             const scholarshipData = {
+                opportunities: data.opportunities.trim(),
                 title: data.title.trim(),
                 content: data.content,
                 author: data.author.trim(),
@@ -184,23 +189,47 @@ const BlogUploadForm = () => {
                     <Loader/>
                 </div>
             )}
-            <h2 className="text-3xl font-bold mb-6 text-gray-800">Add New Scholarship</h2>
+            <h2 className="text-2xl font-bold mb-6 text-gray-800">Add New Opportunities (Scholarship/Visa Application/Job)</h2>
             
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+
+                {/* Opportunity Type */}
+                <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Opportunity Type *
+                </label>
+                <select
+                    {...register('opportunities', { 
+                    required: 'Opportunity Type is required',
+                    })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                    <option value="" disabled selected>
+                    Select Opportunity Type
+                    </option>
+                    <option value="scholarship">Scholarship</option>
+                    <option value="visa-application">Visa Application</option>
+                    <option value="job">Job</option>
+                   
+                </select>
+                {errors.scholarshipType && (
+                    <p className="mt-1 text-sm text-red-600">{errors.scholarshipType.message}</p>
+                )}
+                </div>
                 {/* Title Field */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Scholarship Name *
+                        Title *
                     </label>
                     <input
                         type="text"
                         {...register('title', { 
-                            required: 'Scholarship Name is required',
-                            minLength: { value: 5, message: 'Scholarship Name must be at least 5 characters' },
-                            maxLength: { value: 255, message: 'Scholarship Name must be less than 255 characters' }
+                            required: 'Title is required',
+                            minLength: { value: 5, message: 'Title must be at least 5 characters' },
+                            maxLength: { value: 255, message: 'Title must be less than 255 characters' }
                         })}
                         className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        placeholder="Enter Scholarship Name"
+                        placeholder="Enter Title"
                     />
                     {errors.title && (
                         <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
@@ -214,6 +243,7 @@ const BlogUploadForm = () => {
                     </label>
                     <input
                         type="text"
+                        disabled
                         {...register('slug', {
                             pattern: {
                                 value: /^[a-z0-9-]+$/,
@@ -269,13 +299,13 @@ const BlogUploadForm = () => {
                 </div>
 
                 {/* Scholarship Type */}
-                <div>
+                <div className={`${watchedOpportunities !== 'scholarship' ? 'hidden' : ''}`}>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                     Scholarship Type *
                 </label>
                 <select
                     {...register('scholarshipType', { 
-                    required: 'Scholarship Type is required',
+                    // required: 'Scholarship Type is required',
                     })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
@@ -296,20 +326,20 @@ const BlogUploadForm = () => {
                 {/* Rich Text Content */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Scholarship Details Info *
+                        Details Information *
                     </label>
                     <Controller
                         name="content"
                         control={control}
                         rules={{ 
-                            required: 'Scholarship Details is required',
-                            minLength: { value: 50, message: 'Scholarship Details must be at least 50 characters' }
+                            required: 'Details information is required',
+                            minLength: { value: 50, message: 'Details information must be at least 50 characters' }
                         }}
                         render={({ field }) => (
                             <RichTextEditor
                                 value={field.value}
                                 onChange={field.onChange}
-                                placeholder="Write Scholarship Details here..."
+                                placeholder="Write Details information here..."
                             />
                         )}
                     />
@@ -405,10 +435,10 @@ const BlogUploadForm = () => {
                                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                 </svg>
-                                Creating Blog...
+                                Creating Opportunities...
                             </div>
                         ) : (
-                            'Create Blog Post'
+                            'Create Opportunities'
                         )}
                     </button>
                     
@@ -425,4 +455,4 @@ const BlogUploadForm = () => {
     );
 };
 
-export default BlogUploadForm;
+export default OpportunitiesUploadForm;
