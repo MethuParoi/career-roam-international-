@@ -1,6 +1,6 @@
 import { databases, Query } from './appwrite';
 
-export async function fetchProjects(limit = 100) {
+export async function fetchProjects(limit = 500) {
   try {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
     const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_PROJECTS;
@@ -11,7 +11,7 @@ export async function fetchProjects(limit = 100) {
     }
     
     const res = await databases.listDocuments(databaseId, collectionId, [
-      Query.limit(Math.min(limit, 100)),
+      Query.limit(Math.min(limit, 500)),
       Query.orderDesc('createdAt')
     ]);
     

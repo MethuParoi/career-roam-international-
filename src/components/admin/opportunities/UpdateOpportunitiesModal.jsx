@@ -6,9 +6,9 @@ import { X, Upload } from 'lucide-react';
 import { uploadFile } from '../../../lib/storage';
 import RichTextEditor from '../../ui/RichTextEditor';
 import { toast } from 'react-toastify';
-import { updateScholarship } from '@/lib/scholarshipOperation';
+import { updateScholarship } from '@/lib/opportunitiesOperation';
 
-export default function UpdateScholarshipModal({ scholarship, refresh, onClose }) {
+export default function UpdateOpportunitiesModal({ scholarship, refresh, onClose }) {
   const [loading, setLoading] = useState(false);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
@@ -134,15 +134,15 @@ export default function UpdateScholarshipModal({ scholarship, refresh, onClose }
       const updatedScholarship = await updateScholarship(scholarship.$id, payload);
     //   await onSave(payload);
         if (updatedScholarship.status === "success") {
-            toast.success('scholarship updated successfully!');
+            toast.success('Opportunities updated successfully!');
             onClose();
             refresh(); // Refresh the scholarship list after update
         }
       
 
     } catch (error) {
-      console.error('Error updating scholarship:', error);
-      toast.error('Failed to update scholarship. Please try again.');
+      console.error('Error updating opportunities:', error);
+      toast.error('Failed to update opportunities. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -152,7 +152,7 @@ export default function UpdateScholarshipModal({ scholarship, refresh, onClose }
     <div className="fixed inset-0 bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-6 border-b border-neutral-200">
-          <h2 className="text-xl font-semibold text-gray-900">Edit Scholarship</h2>
+          <h2 className="text-xl font-semibold text-gray-900">Edit Opportunities</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-neutral-100 rounded-lg transition-colors"
@@ -165,7 +165,7 @@ export default function UpdateScholarshipModal({ scholarship, refresh, onClose }
           {/* Title */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Scholarship Title *
+              Title *
             </label>
             <input
               type="text"
@@ -233,13 +233,13 @@ export default function UpdateScholarshipModal({ scholarship, refresh, onClose }
           </div>
 
           {/* Scholarship Type */}
-            <div>
+            {/* <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                     Scholarship Type *
                 </label>
                 <select
                     {...register('scholarshipType', { 
-                    required: 'Scholarship Type is required',
+                    // required: 'Scholarship Type is required',
                     })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
@@ -250,30 +250,30 @@ export default function UpdateScholarshipModal({ scholarship, refresh, onClose }
                     <option value="partially-funded">Partially Funded</option>
                     {/* <option value="Athletic">Athletic</option>
                     <option value="Minority">Minority</option>
-                    <option value="International">International</option> */}
+                    <option value="International">International</option> 
                 </select>
                 {errors.scholarshipType && (
                     <p className="mt-1 text-sm text-red-600">{errors.scholarshipType.message}</p>
                 )}
-            </div>
+            </div> */}
 
           {/* Rich Text Content */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Scholarship Details Info *
+              Details Info *
             </label>
             <Controller
               name="content"
               control={control}
               rules={{ 
-                required: 'Scholarship Details is required',
-                minLength: { value: 50, message: 'Scholarship Details must be at least 50 characters' }
+                required: 'Details Info is required',
+                minLength: { value: 50, message: 'Details must be at least 50 characters' }
               }}
               render={({ field }) => (
                 <RichTextEditor
                   value={field.value}
                   onChange={field.onChange}
-                  placeholder="Write Scholarship Details here..."
+                  placeholder="Write Details Info here..."
                 />
               )}
             />
@@ -356,7 +356,7 @@ export default function UpdateScholarshipModal({ scholarship, refresh, onClose }
               disabled={loading}
               className="px-6 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? 'Updating...' : 'Update scholarship'}
+              {loading ? 'Updating...' : 'Update Opportunities'}
             </button>
           </div>
         </form>

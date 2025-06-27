@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/Navigation/Button';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Loader from '@/components/ui/Loader/Loader';
-import { fetchScholarship } from '@/lib/scholarshipOperation';
+import { fetchOpportunities, fetchScholarship } from '@/lib/opportunitiesOperation';
 import ScholarshipGrid from '../scholarship/ScholarshipGrid';
 
 export default function ScholarshipSection() {
@@ -16,7 +16,7 @@ export default function ScholarshipSection() {
       const loadScholarship = async () => {
         setLoading(true);
         try {
-          const data = await fetchScholarship(3); 
+          const data = await fetchOpportunities(3, "scholarship"); // Fetching scholarship opportunities
           setScholarship(data);
           setLoading(false);
         } catch (err) {

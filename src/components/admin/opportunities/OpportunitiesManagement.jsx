@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Plus, BookOpen, Check, Search, Filter } from 'lucide-react';
-import ScholarshipTable from './ScholarshipTable';
+import OpportunitiesTable from './OpportunitiesTable';
 import { toast } from 'react-toastify';
 import { useRouter } from 'next/navigation';
-import { fetchScholarship } from '@/lib/scholarshipOperation';
+import { fetchAllOpportunities } from '@/lib/opportunitiesOperation';
 
-export default function ScholarshipManagement() {
+export default function OpportunitiesManagement() {
   const [scholarships, setScholarships] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -16,7 +16,7 @@ export default function ScholarshipManagement() {
   /* initial fetch */
   useEffect(() => { load(); }, []);
   const load = async () => {
-    try   { setScholarships(await fetchScholarship()); }
+    try   { setScholarships(await fetchAllOpportunities()); }
     catch { toast.error('Failed to load scholarships'); }
     finally { setLoading(false); }
   };
@@ -34,8 +34,8 @@ export default function ScholarshipManagement() {
   return (
     <div className="p-6 lg:p-8">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Scholarship Management</h1>
-        <p className="text-gray-600">Create, edit or remove scholarship posts.</p>
+        <h1 className="text-3xl font-bold text-gray-900 mb-2">Opportunities Management</h1>
+        <p className="text-gray-600">Create, edit or remove opportunities.</p>
       </header>
 
       {/* controls */}
@@ -59,15 +59,15 @@ export default function ScholarshipManagement() {
         </select>
 
         <button
-          onClick={()=>router.push('/admin/add-scholarship')}
+          onClick={()=>router.push('/admin/add-opportunities')}
           className="inline-flex items-center px-4 py-2 bg-primary text-gray-900 rounded-lg hover:bg-primary-hover"
         >
-          <Plus className="h-4 w-4 mr-2"/> Add Scholarship
+          <Plus className="h-4 w-4 mr-2"/> Add Opportunities
         </button>
       </div>
 
       {/* table */}
-      <ScholarshipTable list={list} refresh={load} loading={loading}/>
+      <OpportunitiesTable list={list} refresh={load} loading={loading}/>
     </div>
   );
 }

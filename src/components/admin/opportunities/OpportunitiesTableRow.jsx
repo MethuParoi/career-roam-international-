@@ -1,15 +1,15 @@
 'use client';
 import { useState } from 'react';
 import { Eye, Edit, Trash2, MoreVertical, Globe } from 'lucide-react';
-import UpdateScholarshipModal from './UpdateScholarshipModal';
-import DeleteScholarshipModal from './DeleteScholarshipModal';
+import UpdateOpportunitiesModal from './UpdateOpportunitiesModal';
+import DeleteOpportunitiesModal from './DeleteOpportunitiesModal';
 
-export default function ScholarshipTableRow({ data, sno, refresh, mobile=false }) {
+export default function OpportunitiesTableRow({ data, sno, refresh, mobile=false }) {
   const [editOpen,setEditOpen]=useState(false);
   const [delOpen ,setDelOpen ]=useState(false);
   const [menu, setMenu]=useState(false);
 
-  const formatScholarshipType = (type) => {
+  const formatOpportunityType = (type) => {
   return type
     ?.split('-') 
     .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
@@ -17,15 +17,15 @@ export default function ScholarshipTableRow({ data, sno, refresh, mobile=false }
 };
 
 
-const scholarshipType = formatScholarshipType(data.scholarshipType);
+const opportunityType = formatOpportunityType(data.opportunities);
 
   const row = (
     <>
       <td className="px-4 py-3">{sno}</td>
       <td className="px-4 py-3">{data.title}</td>
+      <td className="px-4 py-3">{opportunityType}</td>
       <td className="px-4 py-3">{data.author}</td>
       <td className="px-4 py-3">{data.country}</td>
-      <td className="px-4 py-3">{scholarshipType}</td>
       <td className="px-4 py-3">{new Date(data.publishTime).toLocaleDateString()}</td>
       {/* <td className="px-4 py-3">
         <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
@@ -90,8 +90,8 @@ const scholarshipType = formatScholarshipType(data.scholarshipType);
         <tr>{row}</tr>
       )}
 
-      {editOpen && <UpdateScholarshipModal scholarship={data} onClose={()=>setEditOpen(false)} refresh={refresh}/>}
-      {delOpen  && <DeleteScholarshipModal  data={data} onClose={()=>setDelOpen(false)}  refresh={refresh}/>}
+      {editOpen && <UpdateOpportunitiesModal scholarship={data} onClose={()=>setEditOpen(false)} refresh={refresh}/>}
+      {delOpen  && <DeleteOpportunitiesModal  data={data} onClose={()=>setDelOpen(false)}  refresh={refresh}/>}
     </>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from 'react';
 import Loader from '@/components/ui/Loader/Loader';
-import { fetchScholarship } from '@/lib/scholarshipOperation';
 import ScholarshipGrid from '@/components/home/scholarship/ScholarshipGrid';
+import { fetchOpportunities } from '@/lib/opportunitiesOperation';
 
 export default function ScholarshipSection() {
   try {
@@ -14,7 +14,7 @@ export default function ScholarshipSection() {
           const loadScholarship = async () => {
             setLoading(true);
             try {
-              const data = await fetchScholarship(); 
+              const data = await fetchOpportunities(500, "scholarship"); // Fetching scholarship opportunities
               setScholarship(data);
               setLoading(false);
             } catch (err) {

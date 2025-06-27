@@ -121,13 +121,13 @@ export async function deleteCourse(courseId) {
 }
 
 // Fetch all courses
-export async function fetchAllCourses(limit = 100) {
+export async function fetchAllCourses(limit = 500) {
   try {
     const response = await databases.listDocuments(
       DB,
       COL,
       [
-        Query.limit(Math.min(limit, 100))
+        Query.limit(Math.min(limit, 500))
       ]
     );
     

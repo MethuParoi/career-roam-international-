@@ -1,13 +1,15 @@
+// Under the hood at appwrite collection is named as scholarship, but in the UI it is named as opportunities
 import { databases, storage, Query } from './appwrite';
 
 
-export async function fetchScholarship(limit = 50) {
+export async function fetchOpportunities(limit = 500, opportunities) {
   try {
     const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
     const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP;
     
     const res = await databases.listDocuments(databaseId, collectionId, [
-      Query.limit(Math.min(limit, 100))
+      Query.limit(Math.min(limit, 500)),
+      Query.equal('opportunities', opportunities)
      
     ]);
     
@@ -21,7 +23,28 @@ export async function fetchScholarship(limit = 50) {
   }
 }
 
-export async function fetchScholarshipBySlug(slug) {
+//For admin dashboard
+// This function fetches all opportunities of a specific type (e.g., scholarship, job)
+export async function fetchAllOpportunities(limit = 500) {
+  try {
+    const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
+    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_SCHOLARSHIP;
+    
+    const res = await databases.listDocuments(databaseId, collectionId, [
+      Query.limit(Math.min(limit, 500))     
+    ]);
+    
+    
+    console.log(`Fetched ${res.documents.length} scholarship from database`);
+    return res.documents;
+    
+  } catch (error) {
+    console.error('Error fetching Scholarship:', error);
+    return;
+  }
+}
+
+export async function fetchOpportunitiesBySlug(slug) {
   try {
     if (!slug || slug.trim() === '') {
       return null;
