@@ -1,0 +1,160 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import {Button} from "@/components/ui/Navigation/Button";
+
+export default function QueryForm() {
+  const formRef = useRef(null);
+  const [formStatus, setFormStatus] = useState("idle");
+  const [formMessage, setFormMessage] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setFormStatus("idle");
+    setFormMessage("");
+
+    const data = Object.fromEntries(new FormData(e.currentTarget).entries());
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
+          ...data,
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setFormStatus("success");
+        setFormMessage("Your query has been sent successfully.");
+        formRef.current?.reset();
+      } else {
+        setFormStatus("error");
+        setFormMessage(json.message || "Submission failed. Please try again.");
+      }
+    } catch (err) {
+      setFormStatus("error");
+      setFormMessage("Network error. Please try again later.");
+    }
+  };
+
+  return (
+    <section id="ask-query" className="py-12 bg-white/80 backdrop-blur-sm">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-base-100 text-center mb-8">
+          Have a <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent">Question?</span> 
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2">
+          {/* Left content */}
+          <div className="flex flex-col justify-start space-y-4 bg-cover bg-center bg-no-repeat rounded-t-lg md:rounded-l-lg  p-6 shadow-lg"
+            style={{
+                backgroundImage: "url('/contact-form/contact_form.jpg')",
+            }}>
+            <h3 className="text-xl font-semibold text-secondary-300">Get in Touch</h3>
+            <p className="text-secondary-200">
+              Fill out the form and our team will get back to you shortly. Whether you have
+              questions about our services, need guidance on your application, or want to
+              know more about scholarships, we’re here to help.
+            </p>
+            <ul className="space-y-3 text-secondary-200">
+              <li className="flex items-center">
+                <span className="inline-block w-2 h-2 bg-secondary-500 rounded-full mr-3" />
+                Personalized Advising
+              </li>
+              <li className="flex items-center">
+                <span className="inline-block w-2 h-2 bg-secondary-500 rounded-full mr-3" />
+                Scholarship Support
+              </li>
+              <li className="flex items-center">
+                <span className="inline-block w-2 h-2 bg-secondary-500 rounded-full mr-3" />
+                Visa & Documentation
+              </li>
+            </ul>
+          </div>
+
+          {/* Form */}
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            className="space-y-6 p-6 bg-secondary-50 rounded-r-lg shadow-lg"
+          >
+            <input type="hidden" name="access_key" value={process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY} />
+
+            <div>
+              <label htmlFor="name" className="block text-sm font-medium text-secondary-800 mb-1">
+                Your Name
+              </label>
+              <input
+                type="text"
+                name="name"
+                id="name"
+                required
+                className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                placeholder="John Doe"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-secondary-800 mb-1">
+                Your Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                id="email"
+                required
+                className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                placeholder="you@example.com"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="subject" className="block text-sm font-medium text-secondary-800 mb-1">
+                Subject
+              </label>
+              <input
+                type="text"
+                name="subject"
+                id="subject"
+                required
+                className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                placeholder="E.g., Scholarship Inquiry"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="message" className="block text-sm font-medium text-secondary-800 mb-1">
+                Your Query
+              </label>
+              <textarea
+                name="message"
+                id="message"
+                rows={6}
+                required
+                className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                placeholder="Write your question here..."
+              />
+            </div>
+
+            {formStatus && (
+              <p
+                className={`text-sm ${
+                  formStatus === "success" ? "text-green-600" : "text-red-600"
+                }`}
+              >
+                {formMessage}
+              </p>
+            )}
+
+            <div className="text-right">
+              <Button className="bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold hover:text-gray-200" variant="default" size="lg">
+                Send Query
+              </Button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}

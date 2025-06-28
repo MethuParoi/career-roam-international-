@@ -8,6 +8,7 @@ import ScholarshipSection from '@/components/home/home-page/ScholarshipSection';
 import VisaApplicationDetailPage from './visa-application/[slug]/page';
 import VisaApplicationSection from '@/components/home/home-page/VisaApplicationSection';
 import CountriesSection from '@/components/home/pick-a-study-destination/CountriesSection';
+import QueryForm from '@/components/home/home-page/QueryForm';
 
 export default async function HomePage() {
   
@@ -21,6 +22,7 @@ export default async function HomePage() {
         <VisaApplicationSection/>
         <BlogSection/>
         <CourseSection/>
+        <QueryForm/>
         {/* <ProjectsSection/> */}
     </section>
   );
