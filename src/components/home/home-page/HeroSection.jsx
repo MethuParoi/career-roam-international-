@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+// import img from 
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -11,12 +12,12 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section className="relative w-full min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 overflow-hidden">
+    <section className="relative w-full min-h-screen  overflow-hidden">
       {/* Background texture overlay */}
       <div 
-        className="absolute inset-0 opacity-5"
+        className="absolute inset-0 opacity-100 left-[-300px] sm:left-0"
         style={{
-          backgroundImage: "url('/path-to-your-texture-image.jpg')",
+          backgroundImage: "url('/hero/hero.avif')",
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -43,31 +44,31 @@ const HeroSection = () => {
             </div>
 
             {/* Main Headline */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-900 leading-tight mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-100 leading-tight mb-6">
               Turn Your 
-              <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Education Dreams </span>
-              Into Reality
+              <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Education Dreams </span> 
+              <br /> Into Reality
             </h1>
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl text-neutral-700 mb-8 leading-relaxed max-w-2xl">
+            <p className="text-lg md:text-xl text-neutral-100 mb-8 leading-relaxed max-w-2xl">
               Expert guidance for studying abroad with personalized counseling, university selection, 
               visa assistance, and scholarship support. Your success is our mission.
             </p>
 
             {/* Statistics */}
             <div className="flex flex-wrap gap-6 mb-8">
-              <div className="text-center bg-white/70 backdrop-blur-sm rounded-lg p-4 shadow-sm">
+              <div className="text-center bg-white/20 backdrop-blur-sm rounded-lg p-4 shadow-sm">
                 <div className="text-2xl font-bold text-secondary-600">99%</div>
-                <div className="text-sm text-neutral-600">Visa Success Rate</div>
+                <div className="text-sm text-secondary-500">Visa Success Rate</div>
               </div>
-              <div className="text-center bg-white/70 backdrop-blur-sm rounded-lg p-4 shadow-sm">
+              <div className="text-center bg-white/20 backdrop-blur-sm rounded-lg p-4 shadow-sm">
                 <div className="text-2xl font-bold text-accent-600">5000+</div>
-                <div className="text-sm text-neutral-600">Students Placed</div>
+                <div className="text-sm text-accent-600">Students Placed</div>
               </div>
-              <div className="text-center bg-white/70 backdrop-blur-sm rounded-lg p-4 shadow-sm">
+              <div className="text-center bg-white/20 backdrop-blur-sm rounded-lg p-4 shadow-sm">
                 <div className="text-2xl font-bold text-primary-600">200+</div>
-                <div className="text-sm text-neutral-600">Partner Universities</div>
+                <div className="text-sm text-primary-600">Partner Universities</div>
               </div>
             </div>
 
@@ -82,127 +83,30 @@ const HeroSection = () => {
               </Link>
               
               <Link href="/services" 
-                className="inline-flex items-center justify-center px-8 py-4 border-2 border-accent-400 text-accent-600 hover:bg-accent-400 hover:text-white font-semibold rounded-lg transition-all duration-300">
+                className="inline-flex items-center justify-center px-8 py-4 border-2 border-neutral-100 text-neutral-100 hover:bg-accent-100 hover:text-gray-500 font-semibold rounded-lg transition-all duration-300">
                 Explore Services
               </Link>
             </div>
 
             {/* Trust indicators */}
             <div className="mt-8 pt-8 border-t border-neutral-300">
-              <p className="text-sm text-neutral-600 mb-4">Trusted by students worldwide</p>
+              <p className="text-sm text-neutral-100 mb-4">Trusted by students worldwide</p>
               <div className="flex items-center space-x-4">
                 <div className="flex -space-x-2">
                   {[1,2,3,4,5].map((i) => (
-                    <div key={i} className="w-8 h-8 bg-gradient-to-r from-primary-400 to-accent-400 rounded-full border-2 border-white shadow-sm"></div>
+                    <div key={i} className="w-8 h-8 bg-gradient-to-r from-primary-400 to-accent-400 rounded-full border-2 border-white shadow-sm flex items-center justify-between">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
                   ))}
                 </div>
-                <div className="text-sm text-neutral-700">
+                <div className="text-sm text-neutral-100">
                   <span className="font-semibold">1000+</span> successful applications this year
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Image/Visual */}
-          <div className={`flex-1 mt-12 lg:mt-0 transition-all duration-1000 transform ${
-            isVisible ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'
-          }`}>
-            <div className="relative">
-              {/* Main illustration container with circular background */}
-              <div className="relative">
-                {/* Circular background with university logos */}
-                <div className="w-96 h-96 mx-auto relative">
-                  {/* Green textured background circle */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent-400 to-accent-600 rounded-full shadow-2xl opacity-90"></div>
-                  
-                  {/* University logo placeholders around the circle */}
-                  <div className="absolute inset-0">
-                    {/* Top */}
-                    <div className="absolute top-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        University
-                      </div>
-                    </div>
-                    
-                    {/* Top Right */}
-                    <div className="absolute top-16 right-8 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        College
-                      </div>
-                    </div>
-                    
-                    {/* Right */}
-                    <div className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        Institute
-                      </div>
-                    </div>
-                    
-                    {/* Bottom Right */}
-                    <div className="absolute bottom-16 right-8 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        Academy
-                      </div>
-                    </div>
-                    
-                    {/* Bottom */}
-                    <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        School
-                      </div>
-                    </div>
-                    
-                    {/* Bottom Left */}
-                    <div className="absolute bottom-16 left-8 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        Campus
-                      </div>
-                    </div>
-                    
-                    {/* Left */}
-                    <div className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        Center
-                      </div>
-                    </div>
-                    
-                    {/* Top Left */}
-                    <div className="absolute top-16 left-8 bg-white rounded-lg p-3 shadow-lg">
-                      <div className="w-16 h-8 bg-neutral-200 rounded flex items-center justify-center text-xs font-medium text-neutral-600">
-                        College
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {/* Central student image */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-48 h-48 bg-white rounded-full shadow-xl flex items-center justify-center overflow-hidden">
-                      {/* Student image placeholder - replace with actual image */}
-                      <Image
-                        src="/path-to-your-student-image.jpg" // Replace with your student image path
-                        alt="Graduate student with cap"
-                        width={192}
-                        height={192}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Floating success message */}
-              <div className="absolute -bottom-6 left-8 bg-white rounded-2xl p-4 shadow-xl border-l-4 border-primary-500">
-                <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 bg-accent-500 rounded-full animate-pulse"></div>
-                  <span className="text-sm font-medium text-neutral-700">Ready to help you succeed!</span>
-                </div>
-              </div>
-              
-              {/* Decorative elements */}
-              <div className="absolute top-8 -right-4 w-12 h-12 bg-primary-300 rounded-full opacity-60 animate-float"></div>
-              <div className="absolute -bottom-4 -right-8 w-8 h-8 bg-secondary-300 rounded-full opacity-50 animate-pulse"></div>
-            </div>
-          </div>
+          
         </div>
       </div>
     </section>
