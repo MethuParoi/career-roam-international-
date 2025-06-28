@@ -17,7 +17,7 @@ const CountryCard = ({
   onExplore
 }) => {
   return (
-    <div className="bg-white shadow-xl rounded-lg h-full flex flex-col overflow-hidden group hover:scale-105 transition-all duration-300 hover:shadow-2xl cursor-pointer">
+    <div className="bg-white shadow-xl rounded-lg h-full flex flex-col overflow-hidden group hover:scale-105 transition-all duration-300 hover:shadow-2xl cursor-pointer ">
       {/* Header with country image and flag */}
       <div className="relative h-32 sm:h-40 md:h-48 mb-3 md:mb-4 overflow-hidden rounded-t-lg">
         <Image
@@ -51,6 +51,10 @@ const CountryCard = ({
 
       {/* Card Content - This replaces the imported Card component */}
       <div className="flex-1 flex flex-col p-3 md:p-4 space-y-3 md:space-y-4">
+        {/* Country Name */}
+        <h3 className="text-lg md:text-xl font-semibold text-accent-900 truncate">
+            {country}
+        </h3>
         {/* Description */}
         <p className="text-xs md:text-sm text-neutral-700 leading-relaxed line-clamp-3 md:line-clamp-none">
           {description}

@@ -9,7 +9,7 @@ export default function JobGrid({ job = [] }) {
     );
   }
 
-  if (job.length === 0) {
+  if (job?.length === 0) {
     return (
       <div className="text-center py-8">
         <div className="max-w-md mx-auto">

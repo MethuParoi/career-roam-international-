@@ -55,7 +55,7 @@ export default function JobSection() {
           <JobGrid job={job} />
 
           {/* View All scholarship Button */}
-          {job.length > 0 && (
+          {job?.length > 0 && (
             <div className="flex justify-center">
             <Button
               onClick={() => router.push("/job-opportunities")}
