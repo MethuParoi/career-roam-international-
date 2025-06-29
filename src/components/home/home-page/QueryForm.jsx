@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import {Button} from "@/components/ui/Navigation/Button";
+import { Mail, MapPinHouse, Phone } from "lucide-react";
 
 export default function QueryForm() {
   const formRef = useRef(null);
@@ -57,6 +58,45 @@ export default function QueryForm() {
               questions about our services, need guidance on your application, or want to
               know more about scholarships, we’re here to help.
             </p>
+            {/* contact, email, and address */}
+            <div className="mt-5 flex flex-col gap-y-8">
+              <div className="flex items-center gap-x-5">
+                <div className="bg-secondary-700 p-2 lg:p-4 rounded-xl">
+                  <Phone className="text-white"/>
+                </div>
+
+                <div>
+                  <h4 className="text-lg font-semibold text-secondary-700">Contact</h4>
+                  <p className="text-secondary-700">+4915560894017</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-x-5">
+                <div className="bg-secondary-700 p-2 lg:p-4 rounded-xl">
+                  <Mail className="text-white"/>
+                </div>
+
+                <div>
+                  <h4 className="text-lg font-semibold text-secondary-700">Email</h4>
+                  <p className="text-secondary-700">info@careerroam.com</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-x-5">
+                <div className="bg-secondary-700 p-2 lg:p-4 rounded-xl">
+                  <MapPinHouse className="text-white"/>
+                 
+                </div>
+
+                <div>
+                  <h4 className="text-lg font-semibold text-secondary-700">Address</h4>
+                  <p className="text-secondary-700">Germany</p>
+                </div>
+              </div>
+
+              
+            </div>
+            {/* 
             <ul className="space-y-3 text-secondary-200">
               <li className="flex items-center">
                 <span className="inline-block w-2 h-2 bg-secondary-500 rounded-full mr-3" />
@@ -70,7 +110,7 @@ export default function QueryForm() {
                 <span className="inline-block w-2 h-2 bg-secondary-500 rounded-full mr-3" />
                 Visa & Documentation
               </li>
-            </ul>
+            </ul> */}
           </div>
 
           {/* Form */}
@@ -106,6 +146,20 @@ export default function QueryForm() {
                 required
                 className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
                 placeholder="you@example.com"
+              />
+            </div>
+
+            <div>
+              <label htmlFor="email" className="block text-sm font-medium text-secondary-800 mb-1">
+                Your Contact Number
+              </label>
+              <input
+                type="number"
+                name="contact"
+                id="contact"
+                required
+                className="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                placeholder="017....."
               />
             </div>
 
