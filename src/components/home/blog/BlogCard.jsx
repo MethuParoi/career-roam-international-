@@ -15,13 +15,13 @@ export default function BlogCard({ blog, featured = false }) {
 
   return (
     <article
-      className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer group flex items-center justify-between h-[300px] md:h-[175px]"
+      className="bg-secondary-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer group flex items-center justify-between h-[300px] md:h-[205px]"
       onClick={handleCardClick}
     >
       
 
       {/* Content */}
-      <div className="p-6">
+      <div className="p-6 w-10/12">
         <div className="mb-3">
           <span className="text-blue-600 text-xs font-medium uppercase tracking-wide">
             {blog.tags ? blog.tags.split(',')[0].trim() : 'Article'}
@@ -56,12 +56,12 @@ export default function BlogCard({ blog, featured = false }) {
       </div>
 
       {/* Image */}
-      <div className="relative h-48 overflow-hidden">
+      <div className="relative h-48 overflow-hidden pr-2">
         {!imageError && blog.featuredImage ? (
           <img
             src={blog.featuredImage}
             alt={blog.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 rounded-lg mr-2"
             onError={() => setImageError(true)}
           />
         ) : (

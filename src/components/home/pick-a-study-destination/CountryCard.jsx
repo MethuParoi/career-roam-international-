@@ -119,7 +119,7 @@ const CountryCard = ({
             variant="default"
             size="sm"
             onClick={() => onExplore(country)}
-            className="w-full text-xs md:text-sm"
+            className="w-full bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold hover:text-gray-100 rounded-lg  transition-all duration-300 text-sm md:text-base cursor-pointer shadow-lg hover:shadow-xl transform hover:-translate-y-1"
           >
             Explore {country}
             <svg className="ml-1 md:ml-2 w-3 h-3 md:w-4 md:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

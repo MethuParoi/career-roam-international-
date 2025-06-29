@@ -37,7 +37,7 @@ export default function BlogGrid({ blogs = [] }) {
   const [featuredBlog, ...otherBlogs] = blogs;
 
   return (
-     <div className="space-y-8">
+     <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-2 ">
 
       {/* featured always shows (unless you're on /all-blogs) */}
       {featuredBlog && pathname !== '/all-blogs' && (
@@ -46,7 +46,7 @@ export default function BlogGrid({ blogs = [] }) {
 
       {/* grid for the “rest” of the posts, only if there are any */}
       {otherBlogs.length > 0 && (
-        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-2">
+        <div className={` ${pathname === '/all-blogs' ? "grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-2" : "flex flex-col gap-y-8"}`}>
           {pathname !== '/all-blogs'
             ? otherBlogs.map(b => <BlogCard key={b.$id} blog={b} />)
             : blogs.map(b => <FeaturedBlogCard key={b.$id} blog={b} />)

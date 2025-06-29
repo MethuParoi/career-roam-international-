@@ -15,7 +15,7 @@ export default function FeaturedBlogCard({ blog, featured = false }) {
 
   return (
     <article
-      className="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer group"
+      className="bg-secondary-50 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-all duration-300 cursor-pointer group"
       onClick={handleCardClick}
     >
       {/* Image */}
