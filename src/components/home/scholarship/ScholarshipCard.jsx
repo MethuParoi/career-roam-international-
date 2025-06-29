@@ -31,7 +31,7 @@ export default function ScholarshipCard({ scholarship }) {
 
   return (
     <div
-      className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-2"
+      className="bg-secondary-50 p-2 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-2"
       onClick={handleCardClick}
     >
       {/* scholarship Image */}
@@ -42,7 +42,7 @@ export default function ScholarshipCard({ scholarship }) {
             alt={scholarship?.title}
             width={100}
             height={100}
-            className="h-full w-full object-cover "
+            className="h-full w-full object-cover rounded-t-lg transition-transform duration-300 group-hover:scale-105"
             // onError={() => setImageError(true)}
           />
         
@@ -65,7 +65,7 @@ export default function ScholarshipCard({ scholarship }) {
 
         <div className='flex items-center gap-x-2 my-2'>
             <p className='text-lg font-semibold bg-secondary py-1 px-2 rounded-xl text-gray-100'>{formatScholarshipType(scholarship.scholarshipType)}</p>
-            <p className='text-lg font-semibold bg-primary-hover py-1 px-2 rounded-xl text-gray-50'>{scholarship?.country}</p>
+            <p className='text-lg font-semibold bg-accent-400 py-1 px-2 rounded-xl text-gray-50'>{scholarship?.country}</p>
         </div>
         
         {/* <p className="text-gray-600 text-sm mb-4 flex-1 line-clamp-3 min-h-[4rem]">

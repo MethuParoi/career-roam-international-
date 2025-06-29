@@ -30,14 +30,15 @@ export default function BlogSection() {
 
 
   return (
-    <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+    <section className="py-16 bg-gradient-to-br from-primary-50 via-neutral-50 to-secondary-50 ">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-12">
-          <p className="text-secondary-hover font-medium text-sm uppercase tracking-wide mb-2">
+          {/* <p className="text-secondary-hover font-medium text-sm uppercase tracking-wide mb-2">
             Our Blog
-          </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Stories & Ideas
+          </p> */}
+          <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight mb-4 md:mb-6 px-4">
+            Stories & 
+            <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Blogs</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
             Explore breathtaking landscapes, iconic landmarks, and hidden gems around the globe
@@ -61,7 +62,7 @@ export default function BlogSection() {
           <div className="flex justify-center">
             <Button
               onClick={() => router.push("/all-blogs")}
-              className="self-center"
+              className="self-center mt-10 bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold hover:text-gray-100 rounded-lg  transition-all duration-300 text-sm md:text-base cursor-pointer shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               variant="default"
               size="default"
             >

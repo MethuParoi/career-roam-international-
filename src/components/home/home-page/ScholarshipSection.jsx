@@ -38,12 +38,13 @@ export default function ScholarshipSection() {
     
 
     return (
-      <section className="py-16 bg-gray-50 container mx-auto px-4 max-w-7xl">
-        <div className="">
+      <section className="py-16 bg-gradient-to-br from-primary-50 via-neutral-50 to-secondary-50 ">
+        <div className="container mx-auto px-4 max-w-7xl">
           {/* Section Header */}
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-              Featured Scholarships
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight mb-4 md:mb-6 px-4">
+              Featured 
+              <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Scholarships</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Explore our curated selection of scholarships designed to support your educational journey and help you achieve your academic goals.
@@ -58,7 +59,7 @@ export default function ScholarshipSection() {
             <div className="flex justify-center">
             <Button
               onClick={() => router.push("/all-scholarships")}
-              className="self-center mt-10"
+              className="self-center mt-10 bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold hover:text-gray-100 rounded-lg  transition-all duration-300 text-sm md:text-base cursor-pointer shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               variant="default"
               size="default"
             >

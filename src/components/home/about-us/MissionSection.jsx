@@ -17,8 +17,8 @@ const MissionSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900  mb-4">
-            <span className="text-secondary-700 ">{aboutUsData.sectionTitle}</span>
+          <h2 className="text-3xl md:text-5xl font-bold   mb-4">
+            <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent ">{aboutUsData.sectionTitle}</span>
           </h2>
           <p className="md:text-lg text-gray-700  max-w-3xl mx-auto">
             {aboutUsData.sectionDesc}

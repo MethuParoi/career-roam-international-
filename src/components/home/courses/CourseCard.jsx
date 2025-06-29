@@ -24,7 +24,7 @@ export default function CourseCard({ course }) {
 
   return (
     <div
-      className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-2"
+      className="bg-secondary-50 p-2 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-2"
       onClick={handleCardClick}
     >
       {/* course Image */}
@@ -35,7 +35,7 @@ export default function CourseCard({ course }) {
             alt={course.title}
             width={100}
             height={100}
-            className="h-full w-full object-cover "
+            className="h-full w-full object-cover rounded-t-lg transition-transform duration-300 group-hover:scale-105"
            
           />
         
