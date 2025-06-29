@@ -12,10 +12,10 @@ const quickActions = [
     color: "secondary"
   },
   {
-    title: "Add New Project",
-    description: "Create a new project entry",
+    title: "Add New Course",
+    description: "Create a new Course",
     icon: Plus,
-    href: "/admin/add-project",
+    href: "/admin/add-course",
     color: "primary"
   }
   

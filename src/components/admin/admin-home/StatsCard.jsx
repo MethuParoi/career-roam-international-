@@ -6,11 +6,12 @@ import {
   Clock, 
   Users,
   TrendingUp,
-  TrendingDown
+  TrendingDown,
+  GraduationCap
 } from 'lucide-react'; // Replace IconComponents import
 
 const iconMap = {
-  projects: FolderOpen,
+  course: GraduationCap,
   blogs: FileText,
   pending: Clock,
   visitors: Users,
@@ -26,14 +27,14 @@ export default function StatsCard({ title, value, icon, trend, trendDirection })
       <div className="flex items-center justify-between mb-4">
         <div className={`
           p-3 rounded-lg
-          ${icon === 'projects' ? 'bg-primary-50' : ''}
+          ${icon === 'course' ? 'bg-primary-50' : ''}
           ${icon === 'blogs' ? 'bg-secondary-50' : ''}
           ${icon === 'pending' ? 'bg-red-50' : ''}
           ${icon === 'visitors' ? 'bg-accent-50' : ''}
         `}>
           <Icon className={`
             h-6 w-6
-            ${icon === 'projects' ? 'text-primary' : ''}
+            ${icon === 'course' ? 'text-primary' : ''}
             ${icon === 'blogs' ? 'text-secondary' : ''}
             ${icon === 'pending' ? 'text-red-500' : ''}
             ${icon === 'visitors' ? 'text-accent' : ''}

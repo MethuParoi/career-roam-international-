@@ -4,8 +4,12 @@ import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 export const metadata = {
-  title: "Portfolio",
-  description: "Portfolio",
+  title: "Career Roam International",
+  keywords: [
+    "Career Roam",
+    "Career Roam International"
+  ],
+  description: "Career Roam International",
 };
 
 export default function RootLayout({ children }) {

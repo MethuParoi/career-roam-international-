@@ -2,14 +2,14 @@
 import { useEffect, useState } from "react";
 import StatsCard from "@/components/admin/admin-home/StatsCard";
 import QuickActions from "@/components/admin/admin-home/QuickActions";
-import RecentProjects from "@/components/admin/admin-home/RecentProjects";
+import RecentCourses from "@/components/admin/admin-home/RecentCourses";
 import { fetchBlogs } from "@/lib/fetchBlog";
-import { fetchProjects } from "@/lib/fetchProject";
 import Loader from "@/components/ui/Loader/Loader";
+import { fetchAllCourses } from "@/lib/courseOperations";
 
 
 export default function AdminDashboard() {
-  const [projects, setProjects] = useState([]);
+  const [course, setCourse] = useState([]);
   const [blogs, setBlogs] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -18,12 +18,12 @@ export default function AdminDashboard() {
       const loadData = async () => {
         setLoading(true);
         try {
-          const [blogData, projectData] = await Promise.all([
+          const [blogData, courseData] = await Promise.all([
           fetchBlogs(),
-          fetchProjects(),
+          fetchAllCourses(),
         ]); 
           setBlogs(blogData);
-          setProjects(projectData);
+          setCourse(courseData);
           setLoading(false);
         } catch (err) {
           console.error("Error loading blogs:", err);
@@ -57,7 +57,7 @@ export default function AdminDashboard() {
             {/* Page Header */}
             <div className="mb-8">
               <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
-              <p className="text-gray-600">Welcome back! Here's what's happening with your portfolio.</p>
+              <p className="text-gray-600">Welcome back! Here's what's happening with Career Roam.</p>
             </div>
 
           {/* Stats Cards Grid */}
@@ -65,8 +65,8 @@ export default function AdminDashboard() {
 
             <div className={`grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8 `}>
 
-              {role !== "moderator" && projects && (
-                <StatsCard value={projects.length} title="Total Projects" icon="projects" trend="+12%" trendDirection="up"/>
+              {role !== "moderator" && course && (
+                <StatsCard value={course.length} title="Total Courses" icon="course" trend="+12%" trendDirection="up"/>
               )}
 
               {blogs && (
@@ -83,15 +83,15 @@ export default function AdminDashboard() {
 
             {/* Main Content Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Recent Projects - Takes 2 columns */}
+              {/* Recent course - Takes 2 columns */}
               <div className={`${role === "moderator" ? "hidden" : ""}`}>
                 
-                <RecentProjects type="project" content={projects}/>
+                <RecentCourses type="course" content={course}/>
               </div>
               
               {/* Quick Actions Sidebar */}
               <div className={`${role === "moderator" ? "lg:col-span-2" : ""}`}>
-                <RecentProjects type="blog" content={blogs}/>
+                <RecentCourses type="blog" content={blogs}/>
               </div>
             </div>
           </div>

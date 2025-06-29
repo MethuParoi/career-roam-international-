@@ -74,7 +74,7 @@ export default function Sidebar({ isOpen, onClose }) {
       `}>
         {/* Sidebar Header */}
         <div className="flex items-center justify-between p-6 border-b border-neutral-200 flex-shrink-0">
-          <h2 className="text-xl font-bold text-primary">Portfolio Admin</h2>
+          <h2 className="text-xl font-bold text-primary">Career Roam Admin</h2>
           <button
             onClick={onClose}
             className="lg:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-neutral-100"
