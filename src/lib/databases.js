@@ -7,8 +7,8 @@ const db = {};
 const collections = [
     {
         dbId: process.env.NEXT_PUBLIC_DATABASE_ID,
-        id: process.env.NEXT_PUBLIC_COLLECTION_ID_PROJECTS,
-        name: "projects",
+        id: process.env.NEXT_PUBLIC_COLLECTION_ID_SERVICES,
+        name: "services",
     },
     {
         dbId: process.env.NEXT_PUBLIC_DATABASE_ID,

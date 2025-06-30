@@ -28,8 +28,8 @@ const navigationItemsAdmin = [
   { name: 'All Courses', href: '/admin/all-courses', icon: Book },
   { name: 'Add Opportunities', href: '/admin/add-opportunities', icon: Plus },
   { name: 'All Opportunities', href: '/admin/all-opportunities', icon: GraduationCap },
-  // { name: 'Add New Project', href: '/admin/add-project', icon: FolderOpen },
-  // { name: 'All Projects', href: '/admin/all-projects', icon: FolderOpen },
+  { name: 'Add New Service', href: '/admin/add-services', icon: Plus },
+  { name: 'All Services', href: '/admin/all-service', icon: FolderOpen },
   { name: 'Profile', href: '/admin/profile', icon: User },
   { name: 'Manage Role', href: '/admin/manage-role', icon: Users },
 ];

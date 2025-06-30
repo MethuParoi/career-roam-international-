@@ -1,4 +1,4 @@
-import ProjectsTable from "@/components/admin/projects/ProjectsTable";
+import ProjectsTable from "@/components/admin/services/ProjectsTable";
 import { redirect } from 'next/navigation';
 import { cookies } from "next/headers";
 

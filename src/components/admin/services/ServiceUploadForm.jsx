@@ -1,29 +1,31 @@
-// components/ProjectUploadForm.jsx
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useState } from 'react';
 import db from '../../../lib/databases';
 import storageService from '../../../lib/storage';
 import { toast } from 'react-toastify';
 import RichTextEditor from '@/components/ui/RichTextEditor';
+import Loader from '@/components/ui/Loader/Loader';
 
-const ProjectUploadForm = () => {
+const ServiceUploadForm = () => {
     const [isLoading, setIsLoading] = useState(false);
     const [uploadProgress, setUploadProgress] = useState(0);
     
     const {
         register,
         handleSubmit,
+        control,
         formState: { errors },
         reset,
         watch
     } = useForm({
         defaultValues: {
             title: '',
+            subtitle: '',
             content: '',
-            projectLink: '',
-            keyFeatures: [],
+            link: '',
+            tags: '',
             image: null
         }
     });
@@ -62,7 +64,7 @@ const ProjectUploadForm = () => {
         return true;
     };
 
-    //upddated onSubmit function to handle file upload and database creation
+    //updated onSubmit function to handle file upload and database creation
     const onSubmit = async (data) => {
     setIsLoading(true);
     
@@ -129,32 +131,32 @@ const ProjectUploadForm = () => {
         }
         
         // Prepare project data
-        const projectData = {
+        const serviceData = {
             title: data.title?.trim(),
-            projectSlug: slug,
+            subtitle: data.subtitle?.trim(),
+            slug: slug,
             content: data.content?.trim(),
-            projectLink: data.projectLink?.trim(),
-            keyFeatures: data.keyFeatures.filter(feature => feature?.trim() !== ''),
+            link: data.link?.trim(),
+            tags: data.tags?.trim(),
             image: imageUrl,
-            createdAt: new Date().toISOString()
         };
         
         // Validate required fields
-        if (!projectData.title || !projectData.content) {
+        if (!serviceData.title || !serviceData.content) {
             throw new Error('Title and content are required fields');
         }
         
         try {
             // Save to database only after successful image upload
-            const createdProject = await db.projects.create(projectData);
+            const createdProject = await db.services.create(serviceData);
             
-            console.log('✅ Project created successfully:', {
-                projectId: createdProject.$id,
+            console.log('✅ New Service created successfully:', {
+                serviceId: createdProject.$id,
                 title: createdProject.title
             });
             
             // Success alert with project details
-            toast.success(`🎉 Project "${projectData.title}" uploaded successfully!`);
+            toast.success(`🎉 New Service: "${serviceData.title}" uploaded successfully!`);
             
             // Reset form after successful submission
             reset();
@@ -164,17 +166,17 @@ const ProjectUploadForm = () => {
             
             // Specific database error handling
             if (databaseError.code === 400) {
-                toast.error('❌ Invalid project data. Please check all fields and try again.');
+                toast.error('❌ Invalid service data. Please check all fields and try again.');
             } else if (databaseError.code === 401) {
                 toast.error('❌ Authentication failed. Please refresh and try again.');
             } else if (databaseError.code === 403) {
-                toast.error('❌ Permission denied. Unable to save project.');
+                toast.error('❌ Permission denied. Unable to save service.');
             } else if (databaseError.code === 409) {
-                toast.error('❌ Project with this title already exists. Please choose a different title.');
+                toast.error('❌ service with this title already exists. Please choose a different title.');
             } else if (databaseError.message.includes('network') || databaseError.message.includes('fetch')) {
                 toast.error('❌ Network error. Please check your connection and try again.');
             } else {
-                toast.error(`❌ Failed to save project: ${databaseError.message || 'Database error occurred'}`);
+                toast.error(`❌ Failed to save service: ${databaseError.message || 'Database error occurred'}`);
             }
             throw databaseError;
         }
@@ -204,14 +206,19 @@ const ProjectUploadForm = () => {
 
 
     return (
-        <div className="max-w-2xl mx-auto p-6 bg-white rounded-lg shadow-md">
-            <h2 className="text-2xl font-bold mb-6 text-gray-800">Add New Project</h2>
+        <div className="max-w-4xl mx-auto p-6 bg-white rounded-lg shadow-md">
+            {isLoading && (
+                <div className="fixed inset-0 flex items-center justify-center z-50">
+                    <Loader/>
+                </div>
+            )}
+            <h2 className="text-2xl font-bold mb-6 text-gray-800">Add New Service</h2>
             
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
                 {/* Title Field */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Project Title *
+                        Service Title *
                     </label>
                     <input
                         type="text"
@@ -221,6 +228,25 @@ const ProjectUploadForm = () => {
                         })}
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="Enter project title"
+                    />
+                    {errors.title && (
+                        <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                    )}
+                </div>
+
+                {/* Title Field */}
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Service Subtitle *
+                    </label>
+                    <input
+                        type="text"
+                        {...register('subtitle', { 
+                            // required: 'Title is required',
+                            minLength: { value: 3, message: 'Subtitle must be at least 3 characters' }
+                        })}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Enter Subtitle"
                     />
                     {errors.title && (
                         <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
@@ -264,9 +290,12 @@ const ProjectUploadForm = () => {
                         placeholder="technology, web development, react (comma-separated)"
                     />
                     <p className="mt-1 text-xs text-gray-500">Separate tags with commas</p>
+                     {errors.tags && (
+                        <p className="mt-1 text-sm text-red-600">{errors.tags.message}</p>
+                    )}
                 </div>
 
-                {/* Project Link Field */}
+                {/* Link Field */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                         Redirect Link
@@ -282,8 +311,8 @@ const ProjectUploadForm = () => {
                         className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         placeholder="https://example.com"
                     />
-                    {errors.projectLink && (
-                        <p className="mt-1 text-sm text-red-600">{errors.projectLink.message}</p>
+                    {errors.link && (
+                        <p className="mt-1 text-sm text-red-600">{errors.link.message}</p>
                     )}
                 </div>
 
@@ -308,7 +337,7 @@ const ProjectUploadForm = () => {
                 {/* Image Upload Field */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Project Image *
+                        Featured Image *
                     </label>
                     <div className="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md hover:border-gray-400 transition-colors">
                         <div className="space-y-1 text-center">
@@ -368,7 +397,7 @@ const ProjectUploadForm = () => {
                                 Uploading...
                             </div>
                         ) : (
-                            'Upload Project'
+                            'Upload Service'
                         )}
                     </button>
                 </div>
@@ -377,4 +406,4 @@ const ProjectUploadForm = () => {
     );
 };
 
-export default ProjectUploadForm;
+export default ServiceUploadForm;
