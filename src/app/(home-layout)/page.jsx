@@ -14,7 +14,7 @@ export default async function HomePage() {
   
 
   return (
-    <section className="container mx-auto">
+    <section className="">
         <HeroSection/>
         <CountriesSection/>
         <ScholarshipSection/>

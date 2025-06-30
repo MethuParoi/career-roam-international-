@@ -51,7 +51,7 @@ const HeroSection = () => {
             </h1>
 
             {/* Subheadline */}
-            <p className="text-lg md:text-xl text-neutral-100 mb-8 leading-relaxed max-w-2xl">
+            <p className="text-lg md:text-xl text-teal-700 mb-8 leading-relaxed max-w-2xl">
               Expert guidance for studying abroad with personalized counseling, university selection, 
               visa assistance, and scholarship support. Your success is our mission.
             </p>
@@ -90,8 +90,8 @@ const HeroSection = () => {
 
             {/* Trust indicators */}
             <div className="mt-8 pt-8 border-t border-neutral-300">
-              <p className="text-sm text-neutral-100 mb-4">Trusted by students worldwide</p>
-              <div className="flex items-center space-x-4">
+              <p className="text-sm text-teal-200 mb-4">Trusted by students worldwide</p>
+              {/* <div className="flex items-center space-x-4">
                 <div className="flex -space-x-2">
                   {[1,2,3,4,5].map((i) => (
                     <div key={i} className="w-8 h-8 bg-gradient-to-r from-primary-400 to-accent-400 rounded-full border-2 border-white shadow-sm flex items-center justify-between">
@@ -102,7 +102,7 @@ const HeroSection = () => {
                 <div className="text-sm text-neutral-100">
                   <span className="font-semibold">1000+</span> successful applications this year
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
 

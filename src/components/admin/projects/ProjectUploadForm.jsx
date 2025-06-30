@@ -6,6 +6,7 @@ import { useState } from 'react';
 import db from '../../../lib/databases';
 import storageService from '../../../lib/storage';
 import { toast } from 'react-toastify';
+import RichTextEditor from '@/components/ui/RichTextEditor';
 
 const ProjectUploadForm = () => {
     const [isLoading, setIsLoading] = useState(false);
@@ -226,33 +227,53 @@ const ProjectUploadForm = () => {
                     )}
                 </div>
 
-                {/* Content Field */}
+                {/* Rich Text Content */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Project Description *
+                        Service Description *
                     </label>
-                    <textarea
-                        {...register('content', { 
-                            required: 'Description is required',
-                            minLength: { value: 10, message: 'Description must be at least 10 characters' }
-                        })}
-                        rows={4}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        placeholder="Describe your project"
+                    <Controller
+                        name="content"
+                        control={control}
+                        rules={{ 
+                            required: 'Service Description is required',
+                            minLength: { value: 50, message: 'Service Description must be at least 50 characters' }
+                        }}
+                        render={({ field }) => (
+                            <RichTextEditor
+                                value={field.value}
+                                onChange={field.onChange}
+                                placeholder="Write Service Description here..."
+                            />
+                        )}
                     />
                     {errors.content && (
                         <p className="mt-1 text-sm text-red-600">{errors.content.message}</p>
                     )}
                 </div>
 
+                {/* Tags Field */}
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Tags
+                    </label>
+                    <input
+                        type="text"
+                        {...register('tags')}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        placeholder="technology, web development, react (comma-separated)"
+                    />
+                    <p className="mt-1 text-xs text-gray-500">Separate tags with commas</p>
+                </div>
+
                 {/* Project Link Field */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Project Link
+                        Redirect Link
                     </label>
                     <input
                         type="url"
-                        {...register('projectLink', {
+                        {...register('link', {
                             pattern: {
                                 value: /^https?:\/\/.+/,
                                 message: 'Please enter a valid URL'
@@ -267,7 +288,7 @@ const ProjectUploadForm = () => {
                 </div>
 
                 {/* Key Features Field */}
-                <div>
+                {/* <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                         Key Features
                     </label>
@@ -282,7 +303,7 @@ const ProjectUploadForm = () => {
                             />
                         ))}
                     </div>
-                </div>
+                </div> */}
 
                 {/* Image Upload Field */}
                 <div>
