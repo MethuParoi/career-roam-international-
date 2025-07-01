@@ -14,7 +14,8 @@ import {
   User,
   Users,
   GraduationCap,
-  Book
+  Book,
+  UsersRound
 
 } from 'lucide-react';
 import { toast } from 'react-toastify';
@@ -31,6 +32,7 @@ const navigationItemsAdmin = [
   { name: 'Add New Service', href: '/admin/add-services', icon: Plus },
   { name: 'All Services', href: '/admin/all-services', icon: FolderOpen },
   { name: 'Profile', href: '/admin/profile', icon: User },
+  { name: 'Manage Team', href: '/admin/manage-team', icon: UsersRound },
   { name: 'Manage Role', href: '/admin/manage-role', icon: Users },
 ];
 

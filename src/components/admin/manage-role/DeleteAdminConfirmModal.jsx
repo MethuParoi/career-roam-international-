@@ -23,7 +23,7 @@ export default function DeleteAdminConfirmModal({ user, onConfirm, onClose }) {
 
         <div className="p-6">
           <p className="text-gray-600 mb-6">
-            Are you sure you want to delete the admin/moderator with email: 
+            Are you sure you want to delete the user with email: 
             <strong className="text-gray-900"> {user}</strong>?
             This action cannot be undone.
           </p>
@@ -39,7 +39,7 @@ export default function DeleteAdminConfirmModal({ user, onConfirm, onClose }) {
               onClick={onConfirm}
               className="px-6 py-2 bg-red-600 text-white font-medium rounded-lg hover:bg-red-700 transition-colors"
             >
-              Delete Admin/Moderator
+              Delete
             </button>
           </div>
         </div>
