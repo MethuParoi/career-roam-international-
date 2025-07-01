@@ -6,7 +6,7 @@ import { X, Upload } from 'lucide-react';
 import { uploadFile } from '../../../lib/storage';
 import { toast } from 'react-toastify';
 
-export default function EditProjectModal({ project, onSave, onClose }) {
+export default function EditServiceModal({ project, onSave, onClose }) {
   const [formData, setFormData] = useState({
     title: '',
     content: '',

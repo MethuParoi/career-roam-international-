@@ -1,6 +1,6 @@
 "use client";
 import { Button } from '@/components/ui/Navigation/Button';
-import ProjectGrid from '../project/ProjectGrid';
+import ProjectGrid from '../services/ServiceGrid';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Loader from '@/components/ui/Loader/Loader';

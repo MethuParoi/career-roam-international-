@@ -1,6 +1,6 @@
 "use client";
 import { fetchProjects } from '../../../lib/fetchProject';
-import ProjectGrid from '../../../components/home/project/ProjectGrid';
+import ProjectGrid from '../../../components/home/services/ServiceGrid';
 import { useEffect, useState } from 'react';
 import Loader from '@/components/ui/Loader/Loader';
 

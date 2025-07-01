@@ -1,99 +1,99 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
-import { fetchProjects } from '../../../lib/fetchProject';
-import { deleteProject, updateProject } from '../../../lib/projectOperations';
-import ProjectTableRow from './ProjectTableRow';
-import EditProjectModal from './EditProjectModal';
+import { fetchServices } from '../../../lib/fetchService';
+import { deleteService, fetchServices, updateService } from '../../../lib/servicesOperations';
+import ServiceTableRow from './ServiceTableRow';
+import EditServiceModal from './EditServiceModal';
 import DeleteConfirmModal from './DeleteConfirmModal';
 import { Search, Plus, Download, Filter, Menu, Eye, Edit, Trash2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import Loader from '@/components/ui/Loader/Loader';
 import { toast } from 'react-toastify';
 
-export default function ProjectsTable() {
-  const [projects, setProjects] = useState([]);
+export default function ServicesTable() {
+  const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedService, setSelectedService] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [projectsPerPage] = useState(10);
+  const [servicesPerPage] = useState(10);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
 
   const router = useRouter();
 
   useEffect(() => {
-    loadProjects();
+    loadServices();
   }, []);
 
-  const loadProjects = async () => {
+  const loadServices = async () => {
     try {
       setLoading(true);
-      const projectsData = await fetchProjects();
-      setProjects(projectsData);
+      const servicesData = await fetchServices();
+      setServices(servicesData);
     } catch (error) {
-      console.error('Error loading projects:', error);
+      console.error('Error loading service:', error);
     } finally {
       setLoading(false);
     }
   };
 
-  const handleEdit = (project) => {
-    setSelectedProject(project);
+  const handleEdit = (service) => {
+    setSelectedService(service);
     setShowEditModal(true);
   };
 
-  const handleDelete = (project) => {
-    setSelectedProject(project);
+  const handleDelete = (service) => {
+    setSelectedService(service);
     setShowDeleteModal(true);
   };
 
-  const handleView = (project) => {
-    window.open(`/project/${project.slug || project.title.toLowerCase().replace(/\s+/g, '-')}`, '_blank');
+  const handleView = (service) => {
+    window.open(`/service/${service.slug || service.title.toLowerCase().replace(/\s+/g, '-')}`, '_blank');
   };
 
   const confirmDelete = async () => {
-    if (selectedProject) {
+    if (selectedService) {
       try {
-        const response = await deleteProject(selectedProject.$id);
-        setProjects(projects.filter(p => p.$id !== selectedProject.$id));
+        const response = await deleteService(selectedService.$id);
+        setServices(services.filter(p => p.$id !== selectedService.$id));
         setShowDeleteModal(false);
-        setSelectedProject(null);
+        setSelectedService(null);
         if (response.success === true) {
-          toast.success('Project deleted successfully!');
-          loadProjects(); 
+          toast.success('service deleted successfully!');
+          loadServices(); 
         }
       } catch (error) {
-        console.error('Error deleting project:', error);
-        toast.error('Failed to delete project. Please try again.');
+        console.error('Error deleting service:', error);
+        toast.error('Failed to delete service. Please try again.');
       }
     }
   };
 
-  const handleUpdateProject = async (updatedData) => {
+  const handleUpdateService = async (updatedData) => {
     try {
-      const updatedProject = await updateProject(selectedProject.$id, updatedData);
-      setProjects(projects.map(p => p.$id === selectedProject.$id ? updatedProject : p));
+      const updatedService = await updateService(selectedService.$id, updatedData);
+      setServices(services.map(p => p.$id === selectedService.$id ? updatedService : p));
       setShowEditModal(false);
-      setSelectedProject(null);
+      setSelectedService(null);
     } catch (error) {
-      console.error('Error updating project:', error);
-      alert('Failed to update project. Please try again.');
+      console.error('Error updating service:', error);
+      alert('Failed to update service. Please try again.');
     }
   };
 
   // Filter and pagination logic
-  const filteredProjects = projects.filter(project =>
-    project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    project.content.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredServices = services.filter(service =>
+    service.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    service.content.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const indexOfLastProject = currentPage * projectsPerPage;
-  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
-  const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject);
-  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+  const indexOfLastService = currentPage * servicesPerPage;
+  const indexOfFirstService = indexOfLastService - servicesPerPage;
+  const currentServices = filteredServices.slice(indexOfFirstService, indexOfLastService);
+  const totalPages = Math.ceil(filteredServices.length / servicesPerPage);
 
   if (loading) {
     return (
@@ -108,7 +108,7 @@ export default function ProjectsTable() {
       {/* Responsive Header */}
       <div className="px-4 sm:px-6 py-4 border-b border-neutral-200">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold text-gray-900 mb-2 sm:mb-0">Projects Management</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-2 sm:mb-0">services Management</h2>
           
           {/* Desktop Action Buttons */}
           <div className="hidden sm:flex items-center space-x-3">
@@ -116,9 +116,9 @@ export default function ProjectsTable() {
               <Download className="h-4 w-4 mr-2" />
               Export
             </button> */}
-            <button onClick={() => router.push("/admin/add-project")} className="inline-flex items-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
+            <button onClick={() => router.push("/admin/add-service")} className="inline-flex items-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
               <Plus className="h-4 w-4 mr-2" />
-              Add Project
+              Add service
             </button>
           </div>
 
@@ -142,9 +142,9 @@ export default function ProjectsTable() {
                 <Download className="h-4 w-4 mr-2" />
                 Export
               </button> */}
-              <button onClick={() => router.push("/admin/add-project")} className="inline-flex items-center justify-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
+              <button onClick={() => router.push("/admin/add-service")} className="inline-flex items-center justify-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
                 <Plus className="h-4 w-4 mr-2" />
-                Add Project
+                Add service
               </button>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function ProjectsTable() {
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <input
               type="text"
-              placeholder="Search projects..."
+              placeholder="Search services..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full pl-10 pr-4 py-2 border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
@@ -173,15 +173,15 @@ export default function ProjectsTable() {
       <div className="responsive-table-container">
         {/* Mobile Card View (Hidden on larger screens) */}
         <div className="block md:hidden">
-          {currentProjects.map((project, index) => (
-            <div key={project.$id} className="border-b border-neutral-200 p-4">
+          {currentServices.map((service, index) => (
+            <div key={service.$id} className="border-b border-neutral-200 p-4">
               <div className="flex items-start space-x-3">
-                {/* Mobile Project Image */}
+                {/* Mobile service Image */}
                 <div className="flex-shrink-0 h-16 w-20 rounded-lg overflow-hidden bg-neutral-100">
-                  {project.image ? (
+                  {service.image ? (
                     <img
-                      src={project.image}
-                      alt={project.title}
+                      src={service.image}
+                      alt={service.title}
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -191,31 +191,31 @@ export default function ProjectsTable() {
                   )}
                 </div>
 
-                {/* Mobile Project Details */}
+                {/* Mobile service Details */}
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-medium text-gray-900 truncate">{project.title}</h3>
-                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{project.content}</p>
+                  <h3 className="text-sm font-medium text-gray-900 truncate">{service.title}</h3>
+                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{service.content}</p>
                   <div className="flex items-center justify-between mt-2">
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-accent text-gray-900">
                       Active
                     </span>
                     <div className="flex items-center space-x-1">
                       <button
-                        onClick={() => handleView(project)}
+                        onClick={() => handleView(service)}
                         className="p-1.5 text-secondary hover:text-secondary-hover hover:bg-secondary-50 rounded"
                         title="View"
                       >
                         <Eye className="h-3.5 w-3.5" />
                       </button>
                       <button
-                        onClick={() => handleEdit(project)}
+                        onClick={() => handleEdit(service)}
                         className="p-1.5 text-primary hover:text-primary-hover hover:bg-primary-50 rounded"
                         title="Edit"
                       >
                         <Edit className="h-3.5 w-3.5" />
                       </button>
                       <button
-                        onClick={() => handleDelete(project)}
+                        onClick={() => handleDelete(service)}
                         className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50 rounded"
                         title="Delete"
                       >
@@ -258,14 +258,15 @@ export default function ProjectsTable() {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-neutral-200">
-              {currentProjects.map((project, index) => (
-                <ProjectTableRow
-                  key={project.$id}
-                  project={project}
-                  serialNumber={indexOfFirstProject + index + 1}
-                  onView={() => handleView(project)}
-                  onEdit={() => handleEdit(project)}
-                  onDelete={() => handleDelete(project)}
+              {currentServices.map((service, index) => (
+                <ServiceTableRow
+                 // Pass the service data as project prop
+                  key={service.$id}
+                  project={service}
+                  serialNumber={indexOfFirstService + index + 1}
+                  onView={() => handleView(service)}
+                  onEdit={() => handleEdit(service)}
+                  onDelete={() => handleDelete(service)}
                 />
               ))}
             </tbody>
@@ -278,7 +279,7 @@ export default function ProjectsTable() {
         <div className="px-4 sm:px-6 py-4 border-t border-neutral-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between space-y-3 sm:space-y-0">
             <div className="text-sm text-gray-700 text-center sm:text-left">
-              Showing {indexOfFirstProject + 1} to {Math.min(indexOfLastProject, filteredProjects.length)} of {filteredProjects.length} projects
+              Showing {indexOfFirstService + 1} to {Math.min(indexOfLastService, filteredServices.length)} of {filteredServices.length} services
             </div>
             <div className="flex items-center justify-center space-x-1 sm:space-x-2">
               <button
@@ -323,23 +324,25 @@ export default function ProjectsTable() {
 
       {/* Modals remain the same... */}
       {showEditModal && (
-        <EditProjectModal
-          project={selectedProject}
-          onSave={handleUpdateProject}
+        <EditServiceModal
+        // Pass the selected service to the modal as project prop
+          project={selectedService}
+          onSave={handleUpdateService}
           onClose={() => {
             setShowEditModal(false);
-            setSelectedProject(null);
+            setSelectedService(null);
           }}
         />
       )}
 
       {showDeleteModal && (
         <DeleteConfirmModal
-          project={selectedProject}
+        // Pass the selected service to the modal as project prop
+          project={selectedService}
           onConfirm={confirmDelete}
           onClose={() => {
             setShowDeleteModal(false);
-            setSelectedProject(null);
+            setSelectedService(null);
           }}
         />
       )}

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Eye, Edit, Trash2 } from 'lucide-react';
 
-export default function ProjectTableRow({ project, serialNumber, onView, onEdit, onDelete }) {
+export default function ServiceTableRow({ project, serialNumber, onView, onEdit, onDelete }) {
   const [imageError, setImageError] = useState(false);
 
   const truncateContent = (content, maxLength = 60) => {
