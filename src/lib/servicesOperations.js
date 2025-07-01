@@ -63,7 +63,7 @@ export async function updateService(serviceId, updatedData) {
     if (updatedData.title && updatedData.title.trim() !== '') {
       updatePayload.title = updatedData.title.trim();
     }
-    subtitle
+    
     if (updatedData.subtitle && updatedData.subtitle.trim() !== '') {
       updatePayload.subtitle = updatedData.subtitle.trim();
     }
@@ -85,7 +85,7 @@ export async function updateService(serviceId, updatedData) {
       updatePayload.image = updatedData.image;
     }
 
-    // ADD THIS: Handle projectSlug updates
+    // ADD THIS: Handle slug updates
     if (updatedData.slug !== undefined) {
       updatePayload.slug = updatedData.slug;
     }
@@ -109,7 +109,11 @@ export async function updateService(serviceId, updatedData) {
       projectSlug: response.projectSlug // Log the updated slug
     });
     
-    return response;
+    return {
+      success: true,
+      message: 'Service updated successfully',
+      service: response
+    };
     
   } catch (error) {
     console.error('❌ Error updating project:', error);

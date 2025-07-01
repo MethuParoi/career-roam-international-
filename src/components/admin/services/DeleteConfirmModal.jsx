@@ -24,7 +24,7 @@ export default function DeleteConfirmModal({ project, onConfirm, onClose }) {
 
         <div className="p-6">
           <p className="text-gray-600 mb-4">
-            Are you sure you want to delete the project <strong>"{project?.title}"</strong>? 
+            Are you sure you want to delete the service <strong>"{project?.title}"</strong>? 
             This action cannot be undone.
           </p>
           

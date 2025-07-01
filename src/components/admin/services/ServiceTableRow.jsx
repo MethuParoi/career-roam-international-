@@ -6,7 +6,7 @@ import { Eye, Edit, Trash2 } from 'lucide-react';
 export default function ServiceTableRow({ project, serialNumber, onView, onEdit, onDelete }) {
   const [imageError, setImageError] = useState(false);
 
-  const truncateContent = (content, maxLength = 60) => {
+  const truncateContent = (content, maxLength = 30) => {
     if (content.length <= maxLength) return content;
     return content.substring(0, maxLength) + '...';
   };
@@ -23,6 +23,8 @@ export default function ServiceTableRow({ project, serialNumber, onView, onEdit,
       day: 'numeric'
     });
   };
+
+  
 
   return (
     <tr className="hover:bg-neutral-50 transition-colors">
@@ -64,14 +66,14 @@ export default function ServiceTableRow({ project, serialNumber, onView, onEdit,
       {/* Content column - hidden on smaller screens */}
       <td className="hidden lg:table-cell px-6 py-4">
         <div className="text-sm text-gray-600 max-w-md">
-          {truncateContent(project.content)}
+          {truncateContent(project.subtitle)}
         </div>
       </td>
       
       {/* Created Date column - hidden on mobile and tablet */}
-      <td className="hidden xl:table-cell px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+      {/* <td className="hidden xl:table-cell px-6 py-4 whitespace-nowrap text-sm text-gray-500">
         {formatDate(project.createdAt)}
-      </td>
+      </td> */}
       
       <td className="px-3 lg:px-6 py-4 whitespace-nowrap">
         <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-accent text-gray-900">

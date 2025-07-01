@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
-import { fetchServices } from '../../../lib/fetchService';
 import { deleteService, fetchServices, updateService } from '../../../lib/servicesOperations';
 import ServiceTableRow from './ServiceTableRow';
 import EditServiceModal from './EditServiceModal';
@@ -62,7 +61,7 @@ export default function ServicesTable() {
         setShowDeleteModal(false);
         setSelectedService(null);
         if (response.success === true) {
-          toast.success('service deleted successfully!');
+          toast.success('Service deleted successfully!');
           loadServices(); 
         }
       } catch (error) {
@@ -76,18 +75,20 @@ export default function ServicesTable() {
     try {
       const updatedService = await updateService(selectedService.$id, updatedData);
       setServices(services.map(p => p.$id === selectedService.$id ? updatedService : p));
+      toast.success('Service updated successfully!');
+      loadServices();
       setShowEditModal(false);
       setSelectedService(null);
     } catch (error) {
       console.error('Error updating service:', error);
-      alert('Failed to update service. Please try again.');
+      toast.error('Failed to update service. Please try again.');
     }
   };
 
   // Filter and pagination logic
   const filteredServices = services.filter(service =>
-    service.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    service.content.toLowerCase().includes(searchTerm.toLowerCase())
+    service?.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    service?.content?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const indexOfLastService = currentPage * servicesPerPage;
@@ -103,6 +104,9 @@ export default function ServicesTable() {
     );
   }
 
+  // if(!loading && services.length === 0) {
+
+
   return (
     <div className="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
       {/* Responsive Header */}
@@ -116,7 +120,7 @@ export default function ServicesTable() {
               <Download className="h-4 w-4 mr-2" />
               Export
             </button> */}
-            <button onClick={() => router.push("/admin/add-service")} className="inline-flex items-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
+            <button onClick={() => router.push("/admin/add-services")} className="inline-flex items-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
               <Plus className="h-4 w-4 mr-2" />
               Add service
             </button>
@@ -142,7 +146,7 @@ export default function ServicesTable() {
                 <Download className="h-4 w-4 mr-2" />
                 Export
               </button> */}
-              <button onClick={() => router.push("/admin/add-service")} className="inline-flex items-center justify-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
+              <button onClick={() => router.push("/admin/add-services")} className="inline-flex items-center justify-center px-4 py-2 bg-primary text-gray-900 font-medium rounded-lg hover:bg-primary-hover transition-colors">
                 <Plus className="h-4 w-4 mr-2" />
                 Add service
               </button>
@@ -194,7 +198,7 @@ export default function ServicesTable() {
                 {/* Mobile service Details */}
                 <div className="flex-1 min-w-0">
                   <h3 className="text-sm font-medium text-gray-900 truncate">{service.title}</h3>
-                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{service.content}</p>
+                  <p className="text-xs text-gray-600 mt-1 line-clamp-2">{service.subtitle}</p>
                   <div className="flex items-center justify-between mt-2">
                     <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-accent text-gray-900">
                       Active
@@ -244,11 +248,11 @@ export default function ServicesTable() {
                   Title
                 </th>
                 <th className="hidden lg:table-cell px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Content
+                  Subtitle
                 </th>
-                <th className="hidden xl:table-cell px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                {/* <th className="hidden xl:table-cell px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Created Date
-                </th>
+                </th> */}
                 <th className="px-3 lg:px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
@@ -258,7 +262,13 @@ export default function ServicesTable() {
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-neutral-200">
-              {currentServices.map((service, index) => (
+              {!loading && services.length === 0 ? 
+              <tr className="bg-white">
+                <td colSpan="6" className="px-3 lg:px-6 py-4 text-center text-gray-500">
+                  <h3 className='text-xl font-semibold py-6'>No services found!</h3>
+                </td>
+              </tr>
+              : currentServices.map((service, index) => (
                 <ServiceTableRow
                  // Pass the service data as project prop
                   key={service.$id}

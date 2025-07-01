@@ -1,10 +1,10 @@
 "use client";
 import { Button } from '@/components/ui/Navigation/Button';
-import ProjectGrid from '../services/ServiceGrid';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import Loader from '@/components/ui/Loader/Loader';
 import { fetchServices } from '@/lib/servicesOperations';
+import ServiceGrid from '../services/ServiceGrid';
 
 export default function ServicesSection() {
   const router = useRouter();
@@ -51,14 +51,14 @@ export default function ServicesSection() {
             </p>
           </div>
 
-          {/* Projects Grid */}
-          <ProjectGrid projects={projects} />
+          {/* Service Grid */}
+          <ServiceGrid projects={projects} />
 
           {/* View All Projects Button */}
           {projects.length > 0 && (
             <div className="flex justify-center">
             <Button
-              onClick={() => router.push("/all-services")}
+              onClick={() => router.push("/our-services")}
               className="self-center mt-10 bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold hover:text-gray-100 rounded-lg  transition-all duration-300 text-sm md:text-base cursor-pointer shadow-lg hover:shadow-xl transform hover:-translate-y-1"
               variant="default"
               size="default"

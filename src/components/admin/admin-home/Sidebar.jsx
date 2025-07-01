@@ -29,7 +29,7 @@ const navigationItemsAdmin = [
   { name: 'Add Opportunities', href: '/admin/add-opportunities', icon: Plus },
   { name: 'All Opportunities', href: '/admin/all-opportunities', icon: GraduationCap },
   { name: 'Add New Service', href: '/admin/add-services', icon: Plus },
-  { name: 'All Services', href: '/admin/all-service', icon: FolderOpen },
+  { name: 'All Services', href: '/admin/all-services', icon: FolderOpen },
   { name: 'Profile', href: '/admin/profile', icon: User },
   { name: 'Manage Role', href: '/admin/manage-role', icon: Users },
 ];

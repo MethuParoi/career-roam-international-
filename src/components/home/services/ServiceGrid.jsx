@@ -1,7 +1,7 @@
 import ServiceCard from './ServiceCard';
 import ProjectCard from './ServiceCard';
 
-export default function ProjectGrid({ projects = [] }) {
+export default function ServiceGrid({ projects = [] }) {
   if (!projects || !Array.isArray(projects)) {
     return (
       <div className="text-center py-8">
