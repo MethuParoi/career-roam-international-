@@ -192,8 +192,9 @@ export default function EditTeamModal({ team, onSave, onClose }) {
               <label className="block text-sm font-medium text-gray-700 mb-2">
                 Enter Description *
               </label>
-              <input
-              type="textarea"
+              <textarea
+             
+              rows={3}
               name="description"
               value={formData.description}
               onChange={handleInputChange}
