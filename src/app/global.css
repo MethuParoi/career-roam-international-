@@ -57,10 +57,12 @@
   --color-neutral: #F5F5F5;
   --color-neutral-hover: #DBDBDB;
 }
+
 /* ------Doctor Portfolio Color Palette---------- */
 
 /* root style */
-html, body {
+html,
+body {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -68,13 +70,14 @@ html, body {
   overflow-x: hidden;
 }
 
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
-  }
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
 
 /* navbar and hero bg img 
 .bg-hero {
@@ -104,25 +107,26 @@ html, body {
 
 /* -----------Jodit Editor Custom Styles----------- */
 .jodit-editor-wrapper .jodit-container {
-    border: 1px solid #d1d5db !important;
-    border-radius: 0.375rem !important;
-    overflow: hidden;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  overflow: hidden;
 }
 
 .jodit-editor-wrapper .jodit-toolbar {
-    border-bottom: 1px solid #e5e7eb !important;
-    background: #f9fafb !important;
+  border-bottom: 1px solid #e5e7eb !important;
+  background: #f9fafb !important;
 }
 
 .jodit-editor-wrapper .jodit-workplace {
-    min-height: 300px;
+  min-height: 300px;
 }
 
 .jodit-editor-wrapper .jodit-wysiwyg {
-    padding: 1rem !important;
-    font-family: inherit !important;
-    line-height: 1.6 !important;
+  padding: 1rem !important;
+  font-family: inherit !important;
+  line-height: 1.6 !important;
 }
+
 /* -----------Jodit Editor Custom Styles----------- */
 
 /* -----------Admin Dashboard Custom Styles----------- */
@@ -175,7 +179,7 @@ html, body {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  
+
   /* Optimize mobile spacing */
   .responsive-table-container {
     @apply px-0;
@@ -187,24 +191,24 @@ html, body {
   .responsive-table-container {
     @apply overflow-x-auto;
   }
-  
+
   .responsive-table-container table {
     min-width: 700px;
   }
-  
+
   /* Custom scrollbar for tablet */
   .responsive-table-container::-webkit-scrollbar {
     height: 6px;
   }
-  
+
   .responsive-table-container::-webkit-scrollbar-track {
     @apply bg-neutral-100 rounded-full;
   }
-  
+
   .responsive-table-container::-webkit-scrollbar-thumb {
     @apply bg-neutral-300 rounded-full;
   }
-  
+
   .responsive-table-container::-webkit-scrollbar-thumb:hover {
     @apply bg-neutral-400;
   }
@@ -223,7 +227,7 @@ html, body {
     min-height: 44px;
     min-width: 44px;
   }
-  
+
   /* Larger touch targets for action buttons */
   .responsive-table-container button {
     @apply p-2;
@@ -254,7 +258,7 @@ html, body {
   .responsive-table-container {
     @apply overflow-visible;
   }
-  
+
   .responsive-table-container table {
     @apply text-sm;
   }
@@ -317,5 +321,335 @@ html, body {
   }
 } */
 
+/* Ultra Modern Slim Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}
 
+::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
 
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 0 4px rgba(77, 168, 218, 0.3);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #1A6B94, #58CCB0, #2182B8);
+  box-shadow: 0 0 8px rgba(77, 168, 218, 0.6), 0 0 16px rgba(77, 168, 218, 0.3);
+  opacity: 1;
+  width: 4px;
+  transform: scaleX(2);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, #135470, #4AB89D, #1A6B94);
+  box-shadow: 0 0 12px rgba(77, 168, 218, 0.8), 0 0 24px rgba(77, 168, 218, 0.4);
+  transform: scaleX(3);
+  width: 6px;
+}
+
+/* Enhanced animated scrollbar glow effect */
+@keyframes scrollGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 4px rgba(77, 168, 218, 0.3);
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  25% {
+    box-shadow: 0 0 8px rgba(77, 168, 218, 0.5), 0 0 12px rgba(128, 216, 195, 0.3);
+    opacity: 0.8;
+    transform: scaleX(1.5);
+  }
+
+  50% {
+    box-shadow: 0 0 12px rgba(77, 168, 218, 0.7), 0 0 20px rgba(128, 216, 195, 0.5);
+    opacity: 1;
+    transform: scaleX(2);
+  }
+
+  75% {
+    box-shadow: 0 0 16px rgba(77, 168, 218, 0.8), 0 0 24px rgba(128, 216, 195, 0.6);
+    opacity: 0.9;
+    transform: scaleX(2.5);
+  }
+}
+
+@keyframes scrollPulse {
+
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1);
+    background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
+  }
+
+  50% {
+    transform: scaleY(1.5) scaleX(2);
+    background: linear-gradient(135deg, #1A6B94, #58CCB0, #2182B8);
+  }
+}
+
+@keyframes scrollShimmer {
+  0% {
+    background-position: -200% center;
+    transform: translateY(-100%);
+  }
+
+  50% {
+    transform: translateY(0%);
+  }
+
+  100% {
+    background-position: 200% center;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes scrollWave {
+
+  0%,
+  100% {
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
+  }
+
+  25% {
+    border-radius: 5px 15px 5px 15px;
+    background: linear-gradient(135deg, #1A6B94, #58CCB0, #2182B8);
+  }
+
+  50% {
+    border-radius: 15px 5px 15px 5px;
+    background: linear-gradient(135deg, #135470, #4AB89D, #1A6B94);
+  }
+
+  75% {
+    border-radius: 8px 12px 8px 12px;
+    background: linear-gradient(135deg, #2182B8, #80D8C3, #2991CA);
+  }
+}
+
+.scrolling ::-webkit-scrollbar-thumb {
+  animation:
+    scrollGlow 0.8s ease-in-out infinite,
+    scrollPulse 1.2s ease-in-out infinite,
+    scrollShimmer 2s linear infinite,
+    scrollWave 1.5s ease-in-out infinite;
+  background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
+  background-size: 200% 100%;
+  opacity: 1;
+  width: 4px;
+}
+
+/* Firefox modern scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(77, 168, 218, 0.8) transparent;
+}
+
+/* Custom scrollbar for specific containers */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #FFD66B, #4DA8DA, #80D8C3);
+  border-radius: 10px;
+  border: none;
+  box-shadow: 0 0 8px rgba(255, 214, 107, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.6;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #FFC738, #2991CA, #58CCB0);
+  box-shadow: 0 0 16px rgba(255, 214, 107, 0.7), 0 0 24px rgba(77, 168, 218, 0.4);
+  opacity: 1;
+  transform: scaleX(1.8);
+}
+
+/* Smooth scrolling behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Add scrolling class to body when scrolling */
+body.scrolling {
+  overflow-x: hidden;
+}
+
+/* Advanced Button Animations */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(77, 168, 218, 0.3), 0 0 10px rgba(77, 168, 218, 0.2), 0 0 15px rgba(77, 168, 218, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(77, 168, 218, 0.6), 0 0 30px rgba(77, 168, 218, 0.4), 0 0 40px rgba(77, 168, 218, 0.2);
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes wiggle {
+
+  0%,
+  7%,
+  14%,
+  21%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  3.5% {
+    transform: rotate(-3deg);
+  }
+
+  10.5% {
+    transform: rotate(3deg);
+  }
+
+  17.5% {
+    transform: rotate(-3deg);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-wiggle {
+  animation: wiggle 1s ease-in-out infinite;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+/* Updates Button Special Effects */
+.updates-button {
+  position: relative;
+  overflow: hidden;
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Enhanced gradient glow effect */
+.updates-button::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #2991CA, #4DA8DA, #80D8C3);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  filter: blur(8px);
+}
+
+.updates-button:hover::after {
+  opacity: 0.6;
+  animation: gradientGlow 2s ease infinite;
+}
+
+@keyframes gradientGlow {
+
+  0%,
+  100% {
+    filter: blur(8px) brightness(1);
+  }
+
+  50% {
+    filter: blur(12px) brightness(1.2);
+  }
+}
+
+.updates-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.8s;
+  z-index: 10;
+}
+
+.updates-button:hover::before {
+  left: 100%;
+}
+
+.updates-button:hover .icon-sound {
+  animation: wiggle 0.8s ease-in-out infinite;
+}
+
+.updates-button:hover {
+  animation: float 1s ease-in-out infinite, glow 1.5s ease-in-out infinite;
+}
