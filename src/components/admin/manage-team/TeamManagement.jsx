@@ -3,10 +3,11 @@ import { useState, useEffect } from 'react';
 import { Plus, Users, Shield, UserPlus } from 'lucide-react';
 import { toast } from 'react-toastify';
 import Loader from '@/components/ui/Loader/Loader';
-import { deleteAdminUser, deleteAdminUserByEmail, fetchAllAdmins } from '@/lib/teamManagement';
+import { deleteAdminUser, deleteAdminUserByEmail, fetchAllAdmins, updateTeam } from '@/lib/teamManagement';
 import DeleteAdminConfirmModal from '../manage-role/DeleteAdminConfirmModal';
 import AddTeamModal from './AddTeamModal';
 import TeamTable from './TeamTable';
+import EditTeamModal from './EditTeamModal';
 
 export default function TeamManagement() {
   const [reloadAdmins, setReloadAdmins] = useState(false);
@@ -15,6 +16,7 @@ export default function TeamManagement() {
   const [showAddModeratorModal, setShowAddModeratorModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [showEditModal, setShowEditModal] = useState(false);
 
   useEffect(() => {
     loadAdmins();
@@ -40,6 +42,20 @@ export default function TeamManagement() {
     setShowAddModeratorModal(false);
     // toast.success('Moderator created successfully');
   };
+
+  const handleUpdateTeam = async (updatedData) => {
+      try {
+        const updatedTeam = await updateTeam(selectedUser.$id, updatedData);
+        setAdmins(admins.map(p => p.$id === selectedUser.$id ? updatedTeam : p));
+        toast.success('Profile updated successfully!');
+        loadAdmins();
+        setShowEditModal(false);
+        setSelectedUser(null);
+      } catch (error) {
+        console.error('Error updating service:', error);
+        toast.error('Failed to update service. Please try again.');
+      }
+    };
 
 
 const handleDeleteAdmin = async () => {
@@ -141,9 +157,22 @@ const handleDeleteAdmin = async () => {
         //props passed to AdminTableRow for delete functionality
         setSelectedUser={setSelectedUser}
         setShowDeleteModal={setShowDeleteModal}
+        setShowEditModal={setShowEditModal}
       />
 
       {/* Modals */}
+  
+      {showEditModal && (
+        <EditTeamModal
+        // Pass the selected service to the modal as project prop
+          team={selectedUser}
+          onSave={handleUpdateTeam}
+          onClose={() => {
+            setShowEditModal(false);
+            setSelectedUser(null);
+          }}
+        />
+      )}
     
 
       {showAddModeratorModal && (

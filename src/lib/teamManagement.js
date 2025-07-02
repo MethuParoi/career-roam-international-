@@ -34,6 +34,78 @@ export async function fetchAllAdmins() {
   }
 }
 
+export async function updateTeam(teamId, updatedData) {
+  try {
+    const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
+    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_ADMINS;
+    
+    if (!databaseId || !collectionId) {
+      throw new Error('Missing required environment variables');
+    }
+    
+    if (!teamId) {
+      throw new Error('Service ID is required for update operation');
+    }
+
+    const updatePayload = {};
+    
+    if (updatedData.name && updatedData.name.trim() !== '') {
+      updatePayload.name = updatedData.name.trim();
+    }
+    
+    if (updatedData.email && updatedData.email.trim() !== '') {
+      updatePayload.email = updatedData.email.trim();
+    }
+    
+    if (updatedData.designation && updatedData.designation.trim() !== '') {
+      updatePayload.designation = updatedData.designation.trim();
+    }
+    
+    if (updatedData.link && updatedData.link.trim() !== '') {
+      updatePayload.link = updatedData.link.trim();
+    }
+    
+    
+    if (updatedData.description && updatedData.description.trim() !== '') {
+      updatePayload.description = updatedData.description.trim();
+    }
+    
+    if (updatedData.img !== undefined) {
+      updatePayload.img = updatedData.img;
+    }
+
+ 
+    
+    // updatePayload.updatedAt = new Date().toISOString();
+
+    if (Object.keys(updatePayload).length === 0) {
+      throw new Error('No valid data provided for update');
+    }
+    
+    const response = await databases.updateDocument(
+      databaseId,
+      collectionId,
+      teamId,
+      updatePayload
+    );
+    
+    console.log('✅ Project updated successfully:', {
+      serviceId: response.$id,
+      name: response.name,
+    });
+    
+    return {
+      success: true,
+      message: 'Profile updated successfully',
+      service: response
+    };
+    
+  } catch (error) {
+    console.error('❌ Error updating profile:', error);
+    throw new Error(`Failed to update profile: ${error.message || 'Unknown error occurred'}`);
+  }
+}
+
 
 // Delete admin using email
 export async function deleteAdminUserByEmail(email) {

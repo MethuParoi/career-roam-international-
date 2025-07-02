@@ -2,9 +2,15 @@
 import { useState } from 'react';
 import TeamTableRow from './TeamTableRow';
 
-export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelectedUser, setShowDeleteModal }) {
+export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelectedUser, setShowDeleteModal, setShowEditModal }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [usersPerPage] = useState(10);
+  
+
+  const handleEdit = (admin) => {
+    setSelectedUser(admin);
+    setShowEditModal(true);
+  };
 
   // Pagination logic
   const indexOfLastUser = currentPage * usersPerPage;
@@ -107,6 +113,7 @@ export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelected
                 //props passed to AdminTableRow from AdminManagement.jsx
                 setSelectedUser={setSelectedUser}
                 setShowDeleteModal={setShowDeleteModal}
+                onEdit={() => handleEdit(admin)}
               />
             ))}
           </tbody>
