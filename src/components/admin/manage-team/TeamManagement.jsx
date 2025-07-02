@@ -15,8 +15,6 @@ export default function TeamManagement() {
   const [showAddModeratorModal, setShowAddModeratorModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [roleFilter, setRoleFilter] = useState('all');
 
   useEffect(() => {
     loadAdmins();
@@ -63,14 +61,14 @@ const handleDeleteAdmin = async () => {
       setSelectedUser(null);
       
       if (response.success === true) {
-        toast.success('Admin deleted successfully.');
+        toast.success('Team member deleted successfully.');
       }
     } catch (error) {
-      console.error('Error deleting admin:', error);
-      toast.error('Failed to delete admin. Please try again.');
+      console.error('Error deleting team member:', error);
+      toast.error('Failed to delete team member. Please try again.');
     }
   } else {
-    toast.error('No user selected for deletion');
+    toast.error('No team member selected for deletion');
   }
 };
 

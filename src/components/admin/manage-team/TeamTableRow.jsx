@@ -18,20 +18,20 @@ export default function TeamTableRow({ admin, serialNumber, onDelete, onRefresh,
   };
 
   const truncateEmail = (email, maxLength = 25) => {
-    if (email.length <= maxLength) return email;
-    return email.substring(0, maxLength) + '...';
+    if (email?.length <= maxLength) return email;
+    return email?.substring(0, maxLength) + '...';
   };
 
   const truncateName = (name, maxLength = 20) => {
-    if (!name || name.length <= maxLength) return name || 'Unnamed User';
-    return name.substring(0, maxLength) + '...';
+    if (!name || name?.length <= maxLength) return name || 'Unnamed User';
+    return name?.substring(0, maxLength) + '...';
   };
 
   const handleDelete = async () => {
-    if (window.confirm(`Are you sure you want to delete ${admin.name}?`)) {
+    if (window.confirm(`Are you sure you want to delete ${admin?.name}?`)) {
       try {
         setLoading(true);
-        await deleteAdminUser(admin.$id);
+        await deleteAdminUser(admin?.$id);
         onDelete();
       } catch (error) {
         toast.error('Failed to delete user');
@@ -41,22 +41,8 @@ export default function TeamTableRow({ admin, serialNumber, onDelete, onRefresh,
     }
   };
 
-  const handleStatusToggle = async () => {
-    try {
-      setLoading(true);
-      const newStatus = admin.status === 'active' ? 'inactive' : 'active';
-      await updateAdminStatus(admin.$id, newStatus);
-      onRefresh();
-      toast.success(`User ${newStatus === 'active' ? 'activated' : 'deactivated'} successfully`);
-    } catch (error) {
-      toast.error('Failed to update user status');
-    } finally {
-      setLoading(false);
-    }
-  };
 
-  const maskedPassword = admin.password ? '*'.repeat(12) : 'N/A';
-  const displayPassword = showPassword ? admin.password : maskedPassword;
+  const maskedPassword = admin?.password ? '*'.repeat(12) : 'N/A';
 
   return (
     <tr className="hover:bg-neutral-50 transition-colors">
@@ -69,20 +55,20 @@ export default function TeamTableRow({ admin, serialNumber, onDelete, onRefresh,
           <div className="flex-shrink-0 h-8 w-8 lg:h-10 lg:w-10">
             <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
               <span className="text-xs lg:text-sm font-medium text-white">
-                {admin.name?.charAt(0).toUpperCase() || 'U'}
+                {admin?.name?.charAt(0).toUpperCase() || 'U'}
               </span>
             </div>
           </div>
           <div className="ml-2 lg:ml-4">
             <div className="text-sm font-medium text-gray-900">
-              <span className="block lg:hidden" title={admin.name}>
-                {truncateName(admin.name, 12)}
+              <span className="block lg:hidden" title={admin?.name}>
+                {truncateName(admin?.name, 12)}
               </span>
-              <span className="hidden lg:block xl:hidden" title={admin.name}>
-                {truncateName(admin.name, 18)}
+              <span className="hidden lg:block xl:hidden" title={admin?.name}>
+                {truncateName(admin?.name, 18)}
               </span>
               <span className="hidden xl:block">
-                {admin.name || 'Unnamed User'}
+                {admin?.name || 'Unnamed User'}
               </span>
             </div>
           </div>
@@ -90,14 +76,14 @@ export default function TeamTableRow({ admin, serialNumber, onDelete, onRefresh,
       </td>
       
       <td className="px-3 xl:px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-        <span className="block lg:hidden" title={admin.email}>
-          {truncateEmail(admin.email, 15)}
+        <span className="block lg:hidden" title={admin?.email}>
+          {truncateEmail(admin?.email, 15)}
         </span>
-        <span className="hidden lg:block xl:hidden" title={admin.email}>
-          {truncateEmail(admin.email, 20)}
+        <span className="hidden lg:block xl:hidden" title={admin?.email}>
+          {truncateEmail(admin?.email, 20)}
         </span>
         <span className="hidden xl:block">
-          {admin.email}
+          {admin?.email}
         </span>
       </td>
       
@@ -118,11 +104,11 @@ export default function TeamTableRow({ admin, serialNumber, onDelete, onRefresh,
       
       <td className="px-3 xl:px-6 py-4 whitespace-nowrap">
         <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
-          admin.role === 'admin' 
+          admin?.role === 'admin' 
             ? 'bg-primary text-gray-900' 
             : 'bg-secondary text-white'
         }`}>
-          {admin.role?.charAt(0).toUpperCase() + admin.role?.slice(1)}
+          {admin?.role?.charAt(0).toUpperCase() + admin?.role?.slice(1)}
         </span>
       </td>
       
@@ -137,7 +123,7 @@ export default function TeamTableRow({ admin, serialNumber, onDelete, onRefresh,
       </td> */}
       
       <td className="hidden xl:table-cell px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-        {formatDate(admin.createdAt)}
+        {formatDate(admin?.createdAt)}
       </td>
       
       <td className="px-3 xl:px-6 py-2 whitespace-nowrap text-right text-sm font-medium">

@@ -4,11 +4,11 @@ const DB = process.env.NEXT_PUBLIC_DATABASE_ID;
 const COL = process.env.NEXT_PUBLIC_COLLECTION_ID_ADMINS;
 
 // Create new admin
-export async function createNewTeamMember({ email, name, designation, description, img }) {
+export async function createNewTeamMember({ email, name, designation, description, link, img, role, password }) {
   const response = await fetch('/api/manage-role/add-team-member', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, name, designation, description, img })
+    body: JSON.stringify({ email, name, designation, description, link, img, role, password })
   });
   
   if (!response.ok) {
@@ -58,11 +58,10 @@ export async function deleteAdminUserByEmail(email) {
     const admins = await databases.listDocuments(
       DB,
       COL,
-      Query.and([
+      [
         Query.equal('email', email),
         Query.equal('role', 'team_member')
-      ])
-     
+      ]
     );
     
     if (admins.documents.length === 0) {
