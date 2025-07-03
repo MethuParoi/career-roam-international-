@@ -25,6 +25,7 @@ const BlogUploadForm = () => {
             author: '',
             slug: '',
             tags: '',
+            category: '',
             image: null,
             isPublished: false
         }
@@ -140,6 +141,7 @@ const BlogUploadForm = () => {
                 author: data.author.trim(),
                 slug: slug,
                 tags: data.tags,
+                category: data.category ? data.category.trim() : '',
                 featuredImage: imageUrl,
                 // featuredImage: data.featuredImage.trim(),
                 isPublished: data.isPublished,
@@ -210,6 +212,33 @@ const BlogUploadForm = () => {
                     />
                     {errors.title && (
                         <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                    )}
+                </div>
+                    {/* Region */}
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Region *
+                    </label>
+                    <select
+                        {...register('category', { 
+                        required: 'Region is required' 
+                        })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                        <option value="" disabled selected>
+                        Select a region
+                        </option>
+                        <option value="US">US</option>
+                        <option value="Europe">Europe</option>
+                        <option value="UK">UK</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Middle East">Middle East</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    {errors.region && (
+                        <p className="mt-1 text-sm text-red-600">{errors.region.message}</p>
                     )}
                 </div>
 

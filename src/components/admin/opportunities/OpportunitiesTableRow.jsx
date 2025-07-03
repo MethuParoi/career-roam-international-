@@ -34,7 +34,7 @@ const opportunityType = formatOpportunityType(data.opportunities);
       </td> */}
       <td className="px-4 py-3 text-right">
         <div className="hidden lg:inline-flex space-x-2">
-          <button onClick={()=>window.open(`/scholarships/${data.slug}`,'_blank')} className="p-2 hover:bg-neutral-100 rounded-lg"><Eye className="h-4 w-4"/></button>
+          <button onClick={()=>window.open(`/${data?.opportunities === "scholarship" ? "scholarships" : data?.opportunities === "visa-application" ? "visa-application" : "job"}/${data.slug}`,'_blank')} className="p-2 hover:bg-neutral-100 rounded-lg"><Eye className="h-4 w-4"/></button>
           <button onClick={()=>setEditOpen(true)} className="p-2 hover:bg-neutral-100 rounded-lg"><Edit className="h-4 w-4"/></button>
           <button onClick={()=>setDelOpen(true)} className="p-2 hover:bg-neutral-100 rounded-lg text-red-600"><Trash2 className="h-4 w-4"/></button>
         </div>
@@ -46,7 +46,7 @@ const opportunityType = formatOpportunityType(data.opportunities);
               {['View','Update','Delete'].map(act=>(
                 <button key={act}
                   onClick={()=>{
-                    if(act==='View') window.open(`/scholarships/${data.slug}`,'_blank');
+                    if(act==='View') window.open(`/${data?.opportunities === "scholarship" ? "scholarships" : data?.opportunities === "visa-application" ? "visa-application" : "job"}/${data.slug}`,'_blank');
                     if(act==='Update') setEditOpen(true);
                     if(act==='Delete') setDelOpen(true);
                     setMenu(false);
@@ -80,7 +80,7 @@ const opportunityType = formatOpportunityType(data.opportunities);
           </div>
           {menu && (
             <div className="mt-2 space-y-1">
-              <button onClick={()=>window.open(`/scholarships/${data.slug}`,'_blank')} className="flex items-center text-sm w-full py-1"><Eye className="h-4 w-4 mr-2"/>View</button>
+              <button onClick={()=>window.open(`/${data?.opportunities === "scholarship" ? "scholarships" : data?.opportunities === "visa-application" ? "visa-application" : "job"}/${data.slug}`,'_blank')} className="flex items-center text-sm w-full py-1"><Eye className="h-4 w-4 mr-2"/>View</button>
               <button onClick={()=>{setEditOpen(true);setMenu(false);}} className="flex items-center text-sm w-full py-1"><Edit className="h-4 w-4 mr-2"/>Update</button>
               <button onClick={()=>{setDelOpen(true);setMenu(false);}} className="flex items-center text-sm w-full py-1 text-red-600"><Trash2 className="h-4 w-4 mr-2"/>Delete</button>
             </div>
