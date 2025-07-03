@@ -38,7 +38,7 @@ const HeroSection = () => {
     <section className="relative w-full min-h-screen overflow-hidden">
       {/* Background texture overlay */}
       <div
-        className="fixed inset-0 opacity-100"
+        className="absolute inset-0 opacity-100"
         style={{
           backgroundImage: "url('/hero/hero.avif')",
           backgroundSize: 'cover',
