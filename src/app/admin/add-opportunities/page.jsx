@@ -28,6 +28,7 @@ const OpportunitiesUploadForm = () => {
             opportunities: '',
             country: '',
             scholarshipType: '',
+            region: '',
             image: null,
         }
     });
@@ -134,6 +135,7 @@ const OpportunitiesUploadForm = () => {
                 author: data.author.trim(),
                 country: data.country,
                 scholarshipType: data.scholarshipType,
+                region: data.region,
                 slug: slug,
                 tags: data.tags,
                 featuredImage: imageUrl,
@@ -298,6 +300,34 @@ const OpportunitiesUploadForm = () => {
                     )}
                 </div>
 
+                {/* Region */}
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Region *
+                    </label>
+                    <select
+                        {...register('region', { 
+                        required: 'Region is required' 
+                        })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    >
+                        <option value="" disabled selected>
+                        Select a region
+                        </option>
+                        <option value="US">US</option>
+                        <option value="Europe">Europe</option>
+                        <option value="UK">UK</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Middle East">Middle East</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    {errors.region && (
+                        <p className="mt-1 text-sm text-red-600">{errors.region.message}</p>
+                    )}
+                </div>
+
                 {/* Scholarship Type */}
                 <div className={`${watchedOpportunities !== 'scholarship' ? 'hidden' : ''}`}>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -312,8 +342,35 @@ const OpportunitiesUploadForm = () => {
                     <option value="" disabled selected>
                     Select Scholarship Type
                     </option>
-                    <option value="full-funded">Full Funded</option>
-                    <option value="partially-funded">Partially Funded</option>
+                    <option value="Fully Funded">Fully Funded</option>
+                    <option value="Partially Funded">Partially Funded</option>
+                    <option value="Other">Other</option>
+                    {/* <option value="Athletic">Athletic</option>
+                    <option value="Minority">Minority</option>
+                    <option value="International">International</option> */}
+                </select>
+                {errors.scholarshipType && (
+                    <p className="mt-1 text-sm text-red-600">{errors.scholarshipType.message}</p>
+                )}
+                </div>
+
+                {/* Job Type */}
+                <div className={`${watchedOpportunities !== 'job' ? 'hidden' : ''}`}>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Job Type *
+                </label>
+                <select
+                    {...register('scholarshipType', { 
+                    // required: 'Scholarship Type is required',
+                    })}
+                    className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                >
+                    <option value="" disabled selected>
+                    Select Job Type
+                    </option>
+                    <option value="Internship & Fellowship">Internship & Fellowship</option>
+                    <option value="Full Time">Full Time</option>
+                    <option value="Other">Other</option>
                     {/* <option value="Athletic">Athletic</option>
                     <option value="Minority">Minority</option>
                     <option value="International">International</option> */}
