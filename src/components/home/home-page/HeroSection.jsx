@@ -2,20 +2,43 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-// import img from 
+import { ArrowRight, MessageCircle, FileText, Rocket } from 'lucide-react';
 
 const HeroSection = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
+  // Process steps data
+  const processSteps = [
+    {
+      icon: MessageCircle,
+      title: "Consult",
+      description: "Free personalized consultation to identify your goals",
+      delay: "delay-100"
+    },
+    {
+      icon: FileText,
+      title: "Apply",
+      description: "Expert guidance through application processes",
+      delay: "delay-200"
+    },
+    {
+      icon: Rocket,
+      title: "Launch",
+      description: "Start your international career journey",
+      delay: "delay-300"
+    }
+  ];
+
   return (
-    <section className="relative w-full min-h-screen  overflow-hidden">
+    <section className="relative w-full min-h-screen overflow-hidden">
       {/* Background texture overlay */}
-      <div 
-        className="absolute inset-0 opacity-100 left-[-300px] sm:left-0"
+      <div
+        className="fixed inset-0 opacity-100"
         style={{
           backgroundImage: "url('/hero/hero.avif')",
           backgroundSize: 'cover',
@@ -23,90 +46,105 @@ const HeroSection = () => {
           backgroundRepeat: 'no-repeat'
         }}
       ></div>
-      
-      {/* Background decorative elements */}
-      <div className="absolute top-10 right-10 w-32 h-32 bg-primary-200 rounded-full opacity-30 animate-pulse"></div>
-      <div className="absolute bottom-20 left-10 w-24 h-24 bg-accent-200 rounded-full opacity-40 animate-bounce"></div>
-      <div className="absolute top-1/3 left-1/4 w-16 h-16 bg-secondary-200 rounded-full opacity-25 animate-float"></div>
-      
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between min-h-[80vh]">
-          
-          {/* Left Content */}
-          <div className={`flex-1 lg:pr-12 transition-all duration-1000 transform ${
-            isVisible ? 'translate-x-0 opacity-100' : '-translate-x-10 opacity-0'
-          }`}>
-            
-            {/* Badge/Announcement */}
-            <div className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-secondary-500 to-accent-500 text-white text-sm font-medium rounded-full mb-6 shadow-lg">
-              <span className="w-2 h-2 bg-primary-400 rounded-full mr-2 animate-ping"></span>
-              Your Study Abroad Dreams Start Here
-            </div>
 
-            {/* Main Headline */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-neutral-100 leading-tight mb-6">
-              Turn Your 
-              <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Education Dreams </span> 
+      {/* Enhanced cinematic gradient overlay for better contrast and depth */}
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-900/80 via-slate-800/60 to-slate-900/50"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40"></div>
+
+      {/* Background decorative elements - enhanced with better positioning and subtle effects */}
+      <div className="absolute top-20 right-20 w-32 h-32 bg-primary-400/15 rounded-full blur-2xl animate-pulse"></div>
+      <div className="absolute bottom-32 left-20 w-24 h-24 bg-accent-400/15 rounded-full blur-xl animate-bounce"></div>
+      <div className="absolute top-1/3 left-1/4 w-16 h-16 bg-secondary-400/15 rounded-full blur-lg animate-float"></div>
+      <div className="absolute top-2/3 right-1/3 w-20 h-20 bg-primary-300/10 rounded-full blur-xl animate-pulse"></div>
+
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8 relative z-10">
+        <div className="flex flex-col items-center justify-center min-h-screen text-center">
+
+          {/* Content Container */}
+          <div className={`max-w-4xl mx-auto transition-all duration-1000 transform ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+            }`}>
+
+            {/* Main Headline - Enhanced with better typography and text glow */}
+            <h1 className="text-4xl  md:text-5xl lg:text-6xl xl:text-7xl font-bold text-neutral-100 leading-tight mb-4 sm:mb-6 px-2">
+              Turn Your<br />
+              <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent">Career Abroad Dream</span>
               <br /> Into Reality
             </h1>
 
-            {/* Subheadline */}
-            <p className="text-lg md:text-xl text-teal-700 mb-8 leading-relaxed max-w-2xl">
-              Expert guidance for studying abroad with personalized counseling, university selection, 
-              visa assistance, and scholarship support. Your success is our mission.
+            {/* Subheadline - Enhanced readability with text shadow */}
+            <p className={`text-lg md:text-xl lg:text-2xl text-accent-500 mb-12 leading-relaxed max-w-3xl mx-auto transition-all duration-1000 delay-200 text-shadow ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+              Your one-stop solution for verified global opportunities. Expert support to help you study, work, and grow abroad.
             </p>
 
-            {/* Statistics */}
-            <div className="flex flex-wrap gap-6 mb-8">
-              <div className="text-center bg-white/20 backdrop-blur-sm rounded-lg p-4 shadow-sm">
-                <div className="text-2xl font-bold text-secondary-600">99%</div>
-                <div className="text-sm text-secondary-500">Visa Success Rate</div>
-              </div>
-              <div className="text-center bg-white/20 backdrop-blur-sm rounded-lg p-4 shadow-sm">
-                <div className="text-2xl font-bold text-accent-600">5000+</div>
-                <div className="text-sm text-accent-600">Students Placed</div>
-              </div>
-              <div className="text-center bg-white/20 backdrop-blur-sm rounded-lg p-4 shadow-sm">
-                <div className="text-2xl font-bold text-primary-600">200+</div>
-                <div className="text-sm text-primary-600">Partner Universities</div>
-              </div>
-            </div>
+            {/* Process Steps - Replacing the ambiguous "journey" container */}
+            <div className={`mb-12 transition-all duration-1000 delay-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+                {processSteps.map((step, index) => {
+                  const Icon = step.icon;
+                  return (
+                    <div
+                      key={index}
+                      className={`group relative backdrop-blur-xl bg-slate-800/50 border border-white/30 rounded-xl md:rounded-2xl p-4 md:p-6 hover:bg-slate-700/60 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-primary-500/20 ${step.delay} animate-fade-in-up cursor-pointer`}
+                    >
+                      {/* Step connector line */}
+                      {index < processSteps.length - 1 && (
+                        <div className="hidden md:block absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-white/60 to-transparent transform -translate-y-1/2"></div>
+                      )}
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link href="/consultation" 
-                className="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold hover:text-gray-100 rounded-lg  transition-all duration-300 text-sm md:text-base cursor-pointer shadow-lg hover:shadow-xl transform hover:-translate-y-1">
-                Start Free Consultation
-                <svg className="ml-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </Link>
-              
-              <Link href="/services" 
-                className="inline-flex items-center justify-center px-8 py-4 border-2 border-neutral-100 text-neutral-100 hover:bg-accent-100 hover:text-gray-500 font-semibold rounded-lg transition-all duration-300">
-                Explore Services
-              </Link>
-            </div>
+                      {/* Step number - Enhanced integration */}
+                      <div className="absolute -top-3 -left-3 md:-top-4 md:-left-4 w-8 h-8 md:w-10 md:h-10 bg-gradient-to-r from-secondary-500 to-accent-500 rounded-full flex items-center justify-center text-white font-bold text-sm md:text-lg shadow-lg border-2 border-white/20">
+                        {index + 1}
+                      </div>
 
-            {/* Trust indicators */}
-            <div className="mt-8 pt-8 border-t border-neutral-300">
-              <p className="text-sm text-teal-200 mb-4">Trusted by students worldwide</p>
-              {/* <div className="flex items-center space-x-4">
-                <div className="flex -space-x-2">
-                  {[1,2,3,4,5].map((i) => (
-                    <div key={i} className="w-8 h-8 bg-gradient-to-r from-primary-400 to-accent-400 rounded-full border-2 border-white shadow-sm flex items-center justify-between">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-icon lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      {/* Icon and Title container - Side by side on mobile, stacked on desktop */}
+                      <div className="flex flex-row md:flex-col justify-center items-center md:items-center gap-3 md:gap-0 mb-3 md:mb-4">
+                        {/* Icon */}
+                        <div className="flex-shrink-0">
+                          <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-primary-400/30 to-accent-400/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300 border border-white/20">
+                            <Icon className="w-6 h-6 md:w-8 md:h-8 text-white drop-shadow-lg" />
+                          </div>
+                        </div>
+
+                        {/* Title */}
+                        <h3 className="text-2xl md:text-xl font-semibold text-white md:mb-2 md:mt-3 group-hover:text-primary-300 transition-colors drop-shadow-sm">
+                          {step.title}
+                        </h3>
+                      </div>
+
+                      {/* Description */}
+                      <p className="text-white/90 text-sm md:text-lg leading-relaxed drop-shadow-sm">
+                        {step.description}
+                      </p>
+
+                      {/* Hover glow effect */}
+                      <div className="absolute inset-0 rounded-xl md:rounded-2xl bg-gradient-to-r from-secondary-500/0 via-accent-500/0 to-primary-500/0 group-hover:from-secondary-500/10 group-hover:via-accent-500/10 group-hover:to-primary-500/10 transition-all duration-500 pointer-events-none"></div>
                     </div>
-                  ))}
-                </div>
-                <div className="text-sm text-neutral-100">
-                  <span className="font-semibold">1000+</span> successful applications this year
-                </div>
-              </div> */}
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* CTA Buttons - Smaller and side by side on mobile */}
+            <div className={`flex flex-row gap-2 sm:gap-4 justify-center mb-12 transition-all duration-1000 delay-500 px-4 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+              <Link
+                href="/consultation"
+                className="group inline-flex items-center justify-center px-3 py-2 sm:px-8 sm:py-4 bg-gradient-to-r from-secondary-600 to-accent-600 text-white font-semibold rounded-lg sm:rounded-xl transition-all duration-300 text-xs sm:text-base shadow-lg hover:shadow-2xl hover:shadow-secondary-500/50 transform hover:-translate-y-1 hover:scale-105 border border-white/20 flex-1 sm:flex-none"
+              >
+                <span className="sm:hidden">Consultation</span>
+                <span className="hidden sm:inline">Start Free Consultation</span>
+                <ArrowRight className="ml-1 sm:ml-2 w-3 h-3 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
+
+              <Link
+                href="/services"
+                className="group inline-flex items-center justify-center px-3 py-2 sm:px-8 sm:py-4 bg-slate-800/80 border-2 border-white/60 text-white hover:bg-slate-700/90 hover:border-white/80 font-semibold rounded-lg sm:rounded-xl transition-all duration-300 backdrop-blur-sm hover:shadow-lg hover:scale-105 transform hover:-translate-y-0.5 text-xs sm:text-base flex-1 sm:flex-none"
+              >
+                <span className="sm:hidden">Services</span>
+                <span className="hidden sm:inline">Explore Services</span>
+                <ArrowRight className="ml-1 sm:ml-2 w-3 h-3 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </div>
-
-          
         </div>
       </div>
     </section>

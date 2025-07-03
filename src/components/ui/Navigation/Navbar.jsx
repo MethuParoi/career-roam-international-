@@ -80,11 +80,11 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-      ? 'bg-white/95 backdrop-blur-lg border-b border-neutral-200/60 shadow-lg shadow-black/10'
-      : 'bg-white/98 backdrop-blur-md border-b border-neutral-200/40'
+      ? 'bg-slate-800/70 backdrop-blur-xl border-b border-white/20 shadow-xl shadow-black/20'
+      : 'bg-slate-800/50 backdrop-blur-lg border-b border-white/10 shadow-lg shadow-black/10'
       }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-16' : 'h-18'
+        <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-14' : 'h-18'
           }`}>
           {/* Logo/Brand */}
           <Link href="/" className="flex items-center group">
@@ -93,10 +93,10 @@ const Navbar = () => {
                 <span className="text-white font-bold text-lg">CR</span>
               </div>
               <div className="hidden sm:block">
-                <span className="text-xl font-bold text-grey-800 group-hover:text-secondary-700 transition-colors duration-300">
+                <span className="text-xl font-bold text-white group-hover:text-secondary-300 transition-colors duration-300">
                   CareerRoam
                 </span>
-                <div className="text-xs text-grey-600 -mt-1">International</div>
+                <div className="text-xs text-white/80 -mt-1">International</div>
               </div>
             </div>
           </Link>
@@ -109,8 +109,8 @@ const Navbar = () => {
                   <div className="relative">
                     <button
                       className={`flex items-center space-x-2 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 ${pathname.startsWith(item.href)
-                        ? 'text-secondary-700 bg-secondary-100/90 shadow-sm shadow-secondary-500/20'
-                        : 'text-grey-800 hover:text-secondary-700 hover:bg-neutral-100/80 hover:shadow-sm hover:shadow-black/10'
+                        ? 'text-secondary-300 bg-secondary-900/50 shadow-sm shadow-secondary-500/20 border border-secondary-500/30'
+                        : 'text-white/90 hover:text-secondary-300 hover:bg-white/10 hover:shadow-sm hover:shadow-white/10'
                         }`}
                       onMouseEnter={() => setOpenDropdown(item.name)}
                       onClick={() => setOpenDropdown(openDropdown === item.name ? null : item.name)}
@@ -119,7 +119,7 @@ const Navbar = () => {
                     >
                       <span>{item.name}</span>
                       <ChevronDown
-                        className={`w-4 h-4 transition-all duration-300 ${openDropdown === item.name ? 'rotate-180 text-secondary-700' : 'text-grey-600'
+                        className={`w-4 h-4 transition-all duration-300 ${openDropdown === item.name ? 'rotate-180 text-secondary-300' : 'text-white/70'
                           }`}
                       />
                     </button>
@@ -127,23 +127,22 @@ const Navbar = () => {
                     {/* Enhanced Dropdown Menu */}
                     {openDropdown === item.name && (
                       <div
-                        className="absolute top-full left-0 mt-3 w-80 bg-white/98 backdrop-blur-xl rounded-2xl shadow-xl shadow-black/15 border border-neutral-200/60 py-3 z-50 animate-in slide-in-from-top-2 duration-200"
+                        className="absolute top-full left-0 mt-3 w-80 bg-slate-800/90 backdrop-blur-xl rounded-2xl shadow-xl shadow-black/25 border border-white/20 py-3 z-50 animate-in slide-in-from-top-2 duration-200"
                         onMouseLeave={() => setOpenDropdown(null)}
                       >
-                        {item.submenu.map((subItem, subIndex) => (
-                          <Link
-                            key={subIndex}
-                            href={subItem.href}
-                            className="flex flex-col px-5 py-4 hover:bg-neutral-100/70 transition-all duration-200 group mx-2 rounded-xl"
-                            onClick={() => setOpenDropdown(null)}
-                          >
-                            <span className="text-sm font-semibold text-grey-800 group-hover:text-secondary-700 transition-colors duration-200">
-                              {subItem.name}
-                            </span>
-                            <span className="text-xs text-grey-600 mt-1.5 group-hover:text-neutral-700 transition-colors duration-200">
-                              {subItem.description}
-                            </span>
-                          </Link>
+                        {item.submenu.map((subItem, subIndex) => (<Link
+                          key={subIndex}
+                          href={subItem.href}
+                          className="flex flex-col px-5 py-4 hover:bg-white/10 transition-all duration-200 group mx-2 rounded-xl"
+                          onClick={() => setOpenDropdown(null)}
+                        >
+                          <span className="text-sm font-semibold text-white group-hover:text-secondary-300 transition-colors duration-200">
+                            {subItem.name}
+                          </span>
+                          <span className="text-xs text-white/70 mt-1.5 group-hover:text-white/90 transition-colors duration-200">
+                            {subItem.description}
+                          </span>
+                        </Link>
                         ))}
                       </div>
                     )}
@@ -152,8 +151,8 @@ const Navbar = () => {
                   <Link
                     href={item.href}
                     className={`px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 ${pathname === item.href
-                      ? 'text-secondary-700 bg-secondary-100/90 shadow-sm shadow-secondary-500/20'
-                      : 'text-grey-800 hover:text-secondary-700 hover:bg-neutral-100/80 hover:shadow-sm hover:shadow-black/10'
+                      ? 'text-secondary-300 bg-secondary-900/50 shadow-sm shadow-secondary-500/20 border border-secondary-500/30'
+                      : 'text-white/90 hover:text-secondary-300 hover:bg-white/10 hover:shadow-sm hover:shadow-white/10'
                       }`}
                   >
                     {item.name}
@@ -182,7 +181,7 @@ const Navbar = () => {
             {/* Mobile menu button */}
             <button
               type="button"
-              className="lg:hidden p-2.5 text-neutral-700 hover:text-secondary-700 hover:bg-neutral-100/80 rounded-xl transition-all duration-300 hover:shadow-sm hover:shadow-black/10"
+              className="lg:hidden p-2.5 text-white/90 hover:text-secondary-300 hover:bg-white/10 rounded-xl transition-all duration-300 hover:shadow-sm hover:shadow-white/10"
               aria-controls="mobile-menu"
               aria-expanded={isMenuOpen}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -201,20 +200,20 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="lg:hidden border-t border-neutral-200/60 bg-white/95 backdrop-blur-sm" id="mobile-menu">
+          <div className="lg:hidden border-t border-white/20 bg-slate-800/90 backdrop-blur-xl" id="mobile-menu">
             <div className="py-6 space-y-2">
               {navItems.map((item, index) => (
                 <div key={index}>
                   {item.hasDropdown ? (
                     <div>
                       <button
-                        className="flex items-center justify-between w-full px-4 py-3.5 text-left text-base font-semibold text-grey-800 hover:text-secondary-700 hover:bg-neutral-100/80 rounded-xl transition-all duration-300 mx-2"
+                        className="flex items-center justify-between w-full px-4 py-3.5 text-left text-base font-semibold text-white/90 hover:text-secondary-300 hover:bg-white/10 rounded-xl transition-all duration-300 mx-2"
                         onClick={() => setOpenDropdown(openDropdown === item.name ? null : item.name)}
                         aria-expanded={openDropdown === item.name}
                       >
                         <span>{item.name}</span>
                         <ChevronDown
-                          className={`w-5 h-5 transition-all duration-300 ${openDropdown === item.name ? 'rotate-180 text-secondary-700' : 'text-grey-600'
+                          className={`w-5 h-5 transition-all duration-300 ${openDropdown === item.name ? 'rotate-180 text-secondary-300' : 'text-white/70'
                             }`}
                         />
                       </button>
@@ -226,14 +225,14 @@ const Navbar = () => {
                             <Link
                               key={subIndex}
                               href={subItem.href}
-                              className="flex flex-col px-4 py-3 text-sm text-neutral-700 hover:text-secondary-700 hover:bg-neutral-100/80 rounded-xl transition-all duration-300"
+                              className="flex flex-col px-4 py-3 text-sm text-white/80 hover:text-secondary-300 hover:bg-white/10 rounded-xl transition-all duration-300"
                               onClick={() => {
                                 setIsMenuOpen(false);
                                 setOpenDropdown(null);
                               }}
                             >
                               <span className="font-medium">{subItem.name}</span>
-                              <span className="text-xs text-grey-600 mt-1">{subItem.description}</span>
+                              <span className="text-xs text-white/60 mt-1">{subItem.description}</span>
                             </Link>
                           ))}
                         </div>
@@ -243,8 +242,8 @@ const Navbar = () => {
                     <Link
                       href={item.href}
                       className={`block px-4 py-3.5 mx-2 text-base font-semibold rounded-xl transition-all duration-300 ${pathname === item.href
-                        ? 'text-secondary-700 bg-secondary-100/90 shadow-sm'
-                        : 'text-grey-800 hover:text-secondary-700 hover:bg-neutral-100/80'
+                        ? 'text-secondary-300 bg-secondary-900/50 shadow-sm border border-secondary-500/30'
+                        : 'text-white/90 hover:text-secondary-300 hover:bg-white/10'
                         }`}
                       onClick={() => setIsMenuOpen(false)}
                     >
@@ -255,7 +254,7 @@ const Navbar = () => {
               ))}
 
               {/* Mobile Announcements Button */}
-              <div className="pt-6 mt-6 border-t border-neutral-200/60 mx-2">
+              <div className="pt-6 mt-6 border-t border-white/20 mx-2">
                 <Link
                   href="/all-blogs"
                   className="flex items-center justify-center space-x-2 w-full px-4 py-4 text-base font-semibold text-white bg-gradient-to-r from-secondary-600 via-secondary-700 to-secondary-800 hover:from-secondary-700 hover:via-secondary-800 hover:to-secondary-900 rounded-xl transition-all duration-500 shadow-lg shadow-secondary-500/30 hover:shadow-secondary-500/60 hover:shadow-2xl hover:scale-105 transform group relative overflow-hidden updates-button animate-float animate-glow"

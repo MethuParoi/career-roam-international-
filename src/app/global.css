@@ -131,23 +131,7 @@ body {
 
 /* -----------Admin Dashboard Custom Styles----------- */
 
-/* Custom scrollbar for sidebar */
-.sidebar-scroll::-webkit-scrollbar {
-  width: 4px;
-}
-
-.sidebar-scroll::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb {
-  background: #c1c1c1;
-  border-radius: 2px;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a8;
-}
+/* Removed sidebar-specific scrollbar - using global style */
 
 /* Custom focus states */
 .focus-ring:focus {
@@ -196,22 +180,7 @@ body {
     min-width: 700px;
   }
 
-  /* Custom scrollbar for tablet */
-  .responsive-table-container::-webkit-scrollbar {
-    height: 6px;
-  }
-
-  .responsive-table-container::-webkit-scrollbar-track {
-    @apply bg-neutral-100 rounded-full;
-  }
-
-  .responsive-table-container::-webkit-scrollbar-thumb {
-    @apply bg-neutral-300 rounded-full;
-  }
-
-  .responsive-table-container::-webkit-scrollbar-thumb:hover {
-    @apply bg-neutral-400;
-  }
+  /* Using global scrollbar style */
 }
 
 /* Desktop Full Table */
@@ -321,67 +290,116 @@ body {
   }
 } */
 
-/* Ultra Modern Slim Scrollbar Styles */
+/* Ultra-Slim Hyper-Animated Global Scrollbar */
 ::-webkit-scrollbar {
-  width: 2px;
-  height: 2px;
+  width: 1px;
+  height: 1px;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-track {
   background: transparent;
-  border-radius: 10px;
+  border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
-  border-radius: 10px;
+  border-radius: 50px;
   border: none;
-  box-shadow: 0 0 4px rgba(77, 168, 218, 0.3);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0.6;
+  box-shadow: 0 0 3px rgba(77, 168, 218, 0.3);
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+  opacity: 0.4;
+  min-height: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #1A6B94, #58CCB0, #2182B8);
-  box-shadow: 0 0 8px rgba(77, 168, 218, 0.6), 0 0 16px rgba(77, 168, 218, 0.3);
-  opacity: 1;
-  width: 4px;
+  box-shadow: 0 0 6px rgba(77, 168, 218, 0.6), 0 0 12px rgba(77, 168, 218, 0.3);
+  opacity: 0.9;
+  width: 2px;
   transform: scaleX(2);
 }
 
 ::-webkit-scrollbar-thumb:active {
   background: linear-gradient(135deg, #135470, #4AB89D, #1A6B94);
-  box-shadow: 0 0 12px rgba(77, 168, 218, 0.8), 0 0 24px rgba(77, 168, 218, 0.4);
+  box-shadow: 0 0 10px rgba(77, 168, 218, 0.8), 0 0 20px rgba(77, 168, 218, 0.4);
   transform: scaleX(3);
-  width: 6px;
+  width: 3px;
+  opacity: 1;
 }
 
-/* Enhanced animated scrollbar glow effect */
+/* Auto-hide scrollbar functionality */
+/* Hide scrollbar when not hovering or scrolling */
+html:not(.scrolling):not(:hover) ::-webkit-scrollbar-thumb {
+  opacity: 0;
+  transform: scaleX(0.5);
+}
+
+/* Show scrollbar on page hover */
+html:hover ::-webkit-scrollbar-thumb {
+  opacity: 0.4;
+}
+
+/* Enhanced scrollbar for mobile devices */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 0.5px;
+    height: 0.5px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    opacity: 0.3;
+    border-radius: 25px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    width: 1px;
+    opacity: 0.8;
+  }
+}
+
+/* Enhanced scrollbar for desktop */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 1px;
+    height: 1px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    width: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    width: 3px;
+  }
+}
+
+/* Hyper-Enhanced Scrollbar Animations */
 @keyframes scrollGlow {
 
   0%,
   100% {
-    box-shadow: 0 0 4px rgba(77, 168, 218, 0.3);
-    opacity: 0.6;
+    box-shadow: 0 0 3px rgba(77, 168, 218, 0.3);
+    opacity: 0.4;
     transform: scaleX(1);
   }
 
   25% {
-    box-shadow: 0 0 8px rgba(77, 168, 218, 0.5), 0 0 12px rgba(128, 216, 195, 0.3);
-    opacity: 0.8;
+    box-shadow: 0 0 6px rgba(77, 168, 218, 0.5), 0 0 10px rgba(128, 216, 195, 0.3);
+    opacity: 0.7;
     transform: scaleX(1.5);
   }
 
   50% {
-    box-shadow: 0 0 12px rgba(77, 168, 218, 0.7), 0 0 20px rgba(128, 216, 195, 0.5);
+    box-shadow: 0 0 10px rgba(77, 168, 218, 0.7), 0 0 16px rgba(128, 216, 195, 0.5);
     opacity: 1;
     transform: scaleX(2);
   }
 
   75% {
-    box-shadow: 0 0 16px rgba(77, 168, 218, 0.8), 0 0 24px rgba(128, 216, 195, 0.6);
+    box-shadow: 0 0 12px rgba(77, 168, 218, 0.8), 0 0 20px rgba(128, 216, 195, 0.6);
     opacity: 0.9;
-    transform: scaleX(2.5);
+    transform: scaleX(2.2);
   }
 }
 
@@ -391,27 +409,32 @@ body {
   100% {
     transform: scaleY(1) scaleX(1);
     background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
+    opacity: 0.4;
   }
 
   50% {
-    transform: scaleY(1.5) scaleX(2);
+    transform: scaleY(1.8) scaleX(2.5);
     background: linear-gradient(135deg, #1A6B94, #58CCB0, #2182B8);
+    opacity: 1;
   }
 }
 
 @keyframes scrollShimmer {
   0% {
     background-position: -200% center;
-    transform: translateY(-100%);
+    transform: translateY(-50%);
+    opacity: 0.3;
   }
 
   50% {
     transform: translateY(0%);
+    opacity: 1;
   }
 
   100% {
     background-position: 200% center;
-    transform: translateY(100%);
+    transform: translateY(50%);
+    opacity: 0.3;
   }
 }
 
@@ -419,48 +442,67 @@ body {
 
   0%,
   100% {
-    border-radius: 10px;
+    border-radius: 50px;
     background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
+    width: 1px;
   }
 
   25% {
-    border-radius: 5px 15px 5px 15px;
+    border-radius: 25px 50px 25px 50px;
     background: linear-gradient(135deg, #1A6B94, #58CCB0, #2182B8);
+    width: 1.5px;
   }
 
   50% {
-    border-radius: 15px 5px 15px 5px;
+    border-radius: 50px 25px 50px 25px;
     background: linear-gradient(135deg, #135470, #4AB89D, #1A6B94);
+    width: 2px;
   }
 
   75% {
-    border-radius: 8px 12px 8px 12px;
+    border-radius: 40px 60px 40px 60px;
     background: linear-gradient(135deg, #2182B8, #80D8C3, #2991CA);
+    width: 1.8px;
+  }
+}
+
+@keyframes scrollBreath {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scaleY(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scaleY(1.5);
   }
 }
 
 .scrolling ::-webkit-scrollbar-thumb {
   animation:
-    scrollGlow 0.8s ease-in-out infinite,
-    scrollPulse 1.2s ease-in-out infinite,
-    scrollShimmer 2s linear infinite,
-    scrollWave 1.5s ease-in-out infinite;
+    scrollGlow 0.6s ease-in-out infinite,
+    scrollPulse 1s ease-in-out infinite,
+    scrollShimmer 1.5s linear infinite,
+    scrollWave 1.2s ease-in-out infinite,
+    scrollBreath 2s ease-in-out infinite;
   background: linear-gradient(135deg, #2991CA, #80D8C3, #4DA8DA);
   background-size: 200% 100%;
   opacity: 1;
-  width: 4px;
+  width: 2px;
 }
 
-/* Firefox modern scrollbar */
+/* Firefox ultra-slim scrollbar */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(77, 168, 218, 0.8) transparent;
+  scrollbar-color: rgba(77, 168, 218, 0.6) transparent;
 }
 
-/* Custom scrollbar for specific containers */
+/* Custom scrollbar for specific containers (if needed) */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 3px;
-  height: 3px;
+  width: 1px;
+  height: 1px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
@@ -469,18 +511,18 @@ html {
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: linear-gradient(135deg, #FFD66B, #4DA8DA, #80D8C3);
-  border-radius: 10px;
+  border-radius: 50px;
   border: none;
-  box-shadow: 0 0 8px rgba(255, 214, 107, 0.5);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0.6;
+  box-shadow: 0 0 4px rgba(255, 214, 107, 0.4);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.5;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, #FFC738, #2991CA, #58CCB0);
-  box-shadow: 0 0 16px rgba(255, 214, 107, 0.7), 0 0 24px rgba(77, 168, 218, 0.4);
+  box-shadow: 0 0 8px rgba(255, 214, 107, 0.6), 0 0 12px rgba(77, 168, 218, 0.3);
   opacity: 1;
-  transform: scaleX(1.8);
+  transform: scaleX(2);
 }
 
 /* Smooth scrolling behavior */
@@ -493,163 +535,158 @@ body.scrolling {
   overflow-x: hidden;
 }
 
-/* Advanced Button Animations */
-@keyframes shimmer {
+/* Enhanced Hero Section Animations */
+@keyframes fade-in-up {
   0% {
-    transform: translateX(-100%);
+    opacity: 0;
+    transform: translateY(30px);
   }
 
   100% {
-    transform: translateX(100%);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@keyframes glow {
+@keyframes float-enhanced {
 
   0%,
   100% {
-    box-shadow: 0 0 5px rgba(77, 168, 218, 0.3), 0 0 10px rgba(77, 168, 218, 0.2), 0 0 15px rgba(77, 168, 218, 0.1);
+    transform: translateY(0px) rotate(0deg);
   }
 
-  50% {
-    box-shadow: 0 0 20px rgba(77, 168, 218, 0.6), 0 0 30px rgba(77, 168, 218, 0.4), 0 0 40px rgba(77, 168, 218, 0.2);
+  33% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+
+  66% {
+    transform: translateY(4px) rotate(-1deg);
   }
 }
 
-@keyframes float {
+@keyframes gradient-shift-enhanced {
 
   0%,
   100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-3px);
-  }
-}
-
-@keyframes wiggle {
-
-  0%,
-  7%,
-  14%,
-  21%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  3.5% {
-    transform: rotate(-3deg);
-  }
-
-  10.5% {
-    transform: rotate(3deg);
-  }
-
-  17.5% {
-    transform: rotate(-3deg);
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 2s infinite;
-}
-
-.animate-glow {
-  animation: glow 2s ease-in-out infinite;
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.animate-wiggle {
-  animation: wiggle 1s ease-in-out infinite;
-}
-
-.animation-delay-300 {
-  animation-delay: 300ms;
-}
-
-.animation-delay-600 {
-  animation-delay: 600ms;
-}
-
-/* Updates Button Special Effects */
-.updates-button {
-  position: relative;
-  overflow: hidden;
-  background-size: 300% 300%;
-  animation: gradientShift 4s ease infinite;
-}
-
-@keyframes gradientShift {
-  0% {
     background-position: 0% 50%;
+    transform: scale(1);
+  }
+
+  25% {
+    background-position: 25% 50%;
+    transform: scale(1.02);
   }
 
   50% {
     background-position: 100% 50%;
+    transform: scale(1);
   }
 
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* Enhanced gradient glow effect */
-.updates-button::after {
-  content: '';
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(45deg, #2991CA, #4DA8DA, #80D8C3);
-  border-radius: inherit;
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  filter: blur(8px);
-}
-
-.updates-button:hover::after {
-  opacity: 0.6;
-  animation: gradientGlow 2s ease infinite;
-}
-
-@keyframes gradientGlow {
-
-  0%,
-  100% {
-    filter: blur(8px) brightness(1);
-  }
-
-  50% {
-    filter: blur(12px) brightness(1.2);
+  75% {
+    background-position: 75% 50%;
+    transform: scale(1.01);
   }
 }
 
-.updates-button::before {
+/* Utility classes for hero animations */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-float-enhanced {
+  animation: float-enhanced 6s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  background-size: 300% 300%;
+  animation: gradient-shift-enhanced 4s ease-in-out infinite;
+}
+
+/* Responsive animation delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+/* Enhanced Contrast and Text Readability */
+.text-shadow {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.text-shadow-sm {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.text-shadow-lg {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced drop shadow for icons and elements */
+.drop-shadow-enhanced {
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+/* Enhanced card hover effects */
+.hero-card-glow:hover {
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Enhanced button animations */
+.cta-button-primary {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-button-primary::before {
   content: '';
   position: absolute;
   top: 0;
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-  transition: left 0.8s;
-  z-index: 10;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
 }
 
-.updates-button:hover::before {
+.cta-button-primary:hover::before {
   left: 100%;
 }
 
-.updates-button:hover .icon-sound {
-  animation: wiggle 0.8s ease-in-out infinite;
+/* Enhanced stepper card animations */
+@keyframes stepper-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.updates-button:hover {
-  animation: float 1s ease-in-out infinite, glow 1.5s ease-in-out infinite;
+.stepper-card {
+  animation: stepper-entrance 0.8s ease-out forwards;
+}
+
+/* Improved mobile responsiveness for hero section */
+@media (max-width: 640px) {
+  .hero-text-shadow {
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .mobile-enhanced-contrast {
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(10px);
+  }
 }
