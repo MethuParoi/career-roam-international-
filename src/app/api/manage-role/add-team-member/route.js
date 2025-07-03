@@ -6,7 +6,7 @@ const COL = process.env.NEXT_PUBLIC_COLLECTION_ID_ADMINS;
 
 export async function POST(request) {
   try {
-    const { email, name, designation, description, img } = await request.json();
+    const { email, name, designation, description, link, img, role, password } = await request.json();
     
     // Initialize Appwrite client
     const client = new Client()
@@ -14,14 +14,22 @@ export async function POST(request) {
       .setProject(process.env.NEXT_PUBLIC_PROJECT_ID);
     
     const databases = new Databases(client);
-    const account = new Account(client);
+    // const account = new Account(client);
 
-    // Create Appwrite user account
-    const userAccount = await account.create(
-      ID.unique(), 
-      email, name, designation, description, img
-    );
     
+    // Create Appwrite user account
+    // const userAccount = await account.create(
+      //   ID.unique(), 
+      //   email,         // email
+      //   password,      // **password**
+      //   name     // name
+      // );
+      
+      function generateUniqueUserId() {
+      const timestamp = Date.now().toString(16); // Convert current timestamp to hexadecimal
+      const random = Math.random().toString(16).substring(2, 10); // Generate random hexadecimal string
+      return `${timestamp}${random}`.substring(0, 20); // Ensure the ID is 20 characters long
+    }
     
     // Create admin document with server-side permissions
     await databases.createDocument(
@@ -29,13 +37,15 @@ export async function POST(request) {
       COL,
       ID.unique(),
       {
-        userId: userAccount.$id,
+        userId: generateUniqueUserId(),
         email,
         name,
         designation, 
         description, 
+        link,
         img,
-        role: 'team_member', // Set role as team member
+        role, 
+        password,
         createdAt: new Date().toISOString()
       },
       [

@@ -75,13 +75,13 @@ export async function deleteAdminUserByEmail(email) {
     const admins = await databases.listDocuments(
       DB,
       COL,
-      Query.and([
+      [
         Query.equal('email', email),
         Query.or([
         Query.equal('role', 'admin'),
         Query.equal('role', 'moderator')
       ])
-      ])
+      ]
     );
     
     if (admins.documents.length === 0) {

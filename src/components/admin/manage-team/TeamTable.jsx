@@ -2,9 +2,15 @@
 import { useState } from 'react';
 import TeamTableRow from './TeamTableRow';
 
-export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelectedUser, setShowDeleteModal }) {
+export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelectedUser, setShowDeleteModal, setShowEditModal }) {
   const [currentPage, setCurrentPage] = useState(1);
   const [usersPerPage] = useState(10);
+  
+
+  const handleEdit = (admin) => {
+    setSelectedUser(admin);
+    setShowEditModal(true);
+  };
 
   // Pagination logic
   const indexOfLastUser = currentPage * usersPerPage;
@@ -22,12 +28,12 @@ export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelected
       {/* Mobile Card View (Hidden on larger screens) */}
       <div className="block lg:hidden">
         {currentUsers.map((admin, index) => (
-          <div key={admin.$id} className="border-b border-neutral-200 p-4">
+          <div key={admin?.$id} className="border-b border-neutral-200 p-4">
             <div className="flex items-start space-x-3">
               {/* Mobile User Avatar */}
               <div className="flex-shrink-0 h-12 w-12 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                 <span className="text-sm font-medium text-white">
-                  {admin.name?.charAt(0).toUpperCase() || 'U'}
+                  {admin?.name?.charAt(0).toUpperCase() || 'U'}
                 </span>
               </div>
 
@@ -35,22 +41,22 @@ export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelected
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-2">
                   <h3 className="text-sm font-medium text-gray-900 truncate">
-                    {admin.name || 'Unnamed User'}
+                    {admin?.name || 'Unnamed User'}
                   </h3>
                   <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-secondary text-white`}>
                     Team Member
                   </span>
                 </div>
                 
-                <p className="text-xs text-gray-600 mb-2 break-all">{admin.email}</p>
+                <p className="text-xs text-gray-600 mb-2 break-all">{admin?.email}</p>
                 
                 <div className="flex items-center justify-between">
                   <span className="text-xs text-gray-500">
-                    #{indexOfFirstUser + index + 1} • Created: {new Date(admin.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    #{indexOfFirstUser + index + 1} • Created: {new Date(admin?.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                   </span>
                   
                   <button
-                    onClick={() => onDeleteUser(admin.$id)}
+                    onClick={() => onDeleteUser(admin?.$id)}
                     className="inline-flex items-center px-2 py-1 text-xs text-red-600 hover:bg-red-50 rounded transition-colors"
                   >
                     <svg className="h-3 w-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,7 +105,7 @@ export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelected
           <tbody className="bg-white divide-y divide-neutral-200">
             {currentUsers.map((admin, index) => (
               <TeamTableRow
-                key={admin.$id}
+                key={admin?.$id}
                 admin={admin}
                 serialNumber={indexOfFirstUser + index + 1}
                 onRefresh={onRefresh}
@@ -107,6 +113,7 @@ export default function TeamTable({ admins, onDeleteUser, onRefresh, setSelected
                 //props passed to AdminTableRow from AdminManagement.jsx
                 setSelectedUser={setSelectedUser}
                 setShowDeleteModal={setShowDeleteModal}
+                onEdit={() => handleEdit(admin)}
               />
             ))}
           </tbody>

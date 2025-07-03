@@ -28,7 +28,7 @@ export default function AdminManagement() {
     try {
       setLoading(true);
       const data = await fetchAllAdmins();
-      console.log('Fetched admins:', data);
+      // console.log('Fetched admins:', data);
       setAdmins(data);
     } catch (error) {
       toast.error('Failed to load admin users');

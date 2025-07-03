@@ -3,10 +3,11 @@ import { useState, useEffect } from 'react';
 import { Plus, Users, Shield, UserPlus } from 'lucide-react';
 import { toast } from 'react-toastify';
 import Loader from '@/components/ui/Loader/Loader';
-import { deleteAdminUser, deleteAdminUserByEmail, fetchAllAdmins } from '@/lib/teamManagement';
+import { deleteAdminUser, deleteAdminUserByEmail, fetchAllAdmins, updateTeam } from '@/lib/teamManagement';
 import DeleteAdminConfirmModal from '../manage-role/DeleteAdminConfirmModal';
 import AddTeamModal from './AddTeamModal';
 import TeamTable from './TeamTable';
+import EditTeamModal from './EditTeamModal';
 
 export default function TeamManagement() {
   const [reloadAdmins, setReloadAdmins] = useState(false);
@@ -15,8 +16,7 @@ export default function TeamManagement() {
   const [showAddModeratorModal, setShowAddModeratorModal] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [roleFilter, setRoleFilter] = useState('all');
+  const [showEditModal, setShowEditModal] = useState(false);
 
   useEffect(() => {
     loadAdmins();
@@ -26,7 +26,7 @@ export default function TeamManagement() {
     try {
       setLoading(true);
       const data = await fetchAllAdmins();
-      console.log('Fetched admins:', data);
+      // console.log('Fetched admins:', data);
       setAdmins(data);
     } catch (error) {
       toast.error('Failed to load admin users');
@@ -42,6 +42,20 @@ export default function TeamManagement() {
     setShowAddModeratorModal(false);
     // toast.success('Moderator created successfully');
   };
+
+  const handleUpdateTeam = async (updatedData) => {
+      try {
+        const updatedTeam = await updateTeam(selectedUser.$id, updatedData);
+        setAdmins(admins.map(p => p.$id === selectedUser.$id ? updatedTeam : p));
+        toast.success('Profile updated successfully!');
+        loadAdmins();
+        setShowEditModal(false);
+        setSelectedUser(null);
+      } catch (error) {
+        console.error('Error updating service:', error);
+        toast.error('Failed to update service. Please try again.');
+      }
+    };
 
 
 const handleDeleteAdmin = async () => {
@@ -63,14 +77,14 @@ const handleDeleteAdmin = async () => {
       setSelectedUser(null);
       
       if (response.success === true) {
-        toast.success('Admin deleted successfully.');
+        toast.success('Team member deleted successfully.');
       }
     } catch (error) {
-      console.error('Error deleting admin:', error);
-      toast.error('Failed to delete admin. Please try again.');
+      console.error('Error deleting team member:', error);
+      toast.error('Failed to delete team member. Please try again.');
     }
   } else {
-    toast.error('No user selected for deletion');
+    toast.error('No team member selected for deletion');
   }
 };
 
@@ -143,9 +157,22 @@ const handleDeleteAdmin = async () => {
         //props passed to AdminTableRow for delete functionality
         setSelectedUser={setSelectedUser}
         setShowDeleteModal={setShowDeleteModal}
+        setShowEditModal={setShowEditModal}
       />
 
       {/* Modals */}
+  
+      {showEditModal && (
+        <EditTeamModal
+        // Pass the selected service to the modal as project prop
+          team={selectedUser}
+          onSave={handleUpdateTeam}
+          onClose={() => {
+            setShowEditModal(false);
+            setSelectedUser(null);
+          }}
+        />
+      )}
     
 
       {showAddModeratorModal && (

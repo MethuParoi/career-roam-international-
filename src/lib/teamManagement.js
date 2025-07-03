@@ -4,11 +4,11 @@ const DB = process.env.NEXT_PUBLIC_DATABASE_ID;
 const COL = process.env.NEXT_PUBLIC_COLLECTION_ID_ADMINS;
 
 // Create new admin
-export async function createNewTeamMember({ email, name, designation, description, img }) {
+export async function createNewTeamMember({ email, name, designation, description, link, img, role, password }) {
   const response = await fetch('/api/manage-role/add-team-member', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, name, designation, description, img })
+    body: JSON.stringify({ email, name, designation, description, link, img, role, password })
   });
   
   if (!response.ok) {
@@ -31,6 +31,78 @@ export async function fetchAllAdmins() {
   } catch (error) {
     console.error('Error fetching members:', error);
     return [];
+  }
+}
+
+export async function updateTeam(teamId, updatedData) {
+  try {
+    const databaseId = process.env.NEXT_PUBLIC_DATABASE_ID;
+    const collectionId = process.env.NEXT_PUBLIC_COLLECTION_ID_ADMINS;
+    
+    if (!databaseId || !collectionId) {
+      throw new Error('Missing required environment variables');
+    }
+    
+    if (!teamId) {
+      throw new Error('Service ID is required for update operation');
+    }
+
+    const updatePayload = {};
+    
+    if (updatedData.name && updatedData.name.trim() !== '') {
+      updatePayload.name = updatedData.name.trim();
+    }
+    
+    if (updatedData.email && updatedData.email.trim() !== '') {
+      updatePayload.email = updatedData.email.trim();
+    }
+    
+    if (updatedData.designation && updatedData.designation.trim() !== '') {
+      updatePayload.designation = updatedData.designation.trim();
+    }
+    
+    if (updatedData.link && updatedData.link.trim() !== '') {
+      updatePayload.link = updatedData.link.trim();
+    }
+    
+    
+    if (updatedData.description && updatedData.description.trim() !== '') {
+      updatePayload.description = updatedData.description.trim();
+    }
+    
+    if (updatedData.img !== undefined) {
+      updatePayload.img = updatedData.img;
+    }
+
+ 
+    
+    // updatePayload.updatedAt = new Date().toISOString();
+
+    if (Object.keys(updatePayload).length === 0) {
+      throw new Error('No valid data provided for update');
+    }
+    
+    const response = await databases.updateDocument(
+      databaseId,
+      collectionId,
+      teamId,
+      updatePayload
+    );
+    
+    console.log('✅ Project updated successfully:', {
+      serviceId: response.$id,
+      name: response.name,
+    });
+    
+    return {
+      success: true,
+      message: 'Profile updated successfully',
+      service: response
+    };
+    
+  } catch (error) {
+    console.error('❌ Error updating profile:', error);
+    throw new Error(`Failed to update profile: ${error.message || 'Unknown error occurred'}`);
   }
 }
 
@@ -58,11 +130,10 @@ export async function deleteAdminUserByEmail(email) {
     const admins = await databases.listDocuments(
       DB,
       COL,
-      Query.and([
+      [
         Query.equal('email', email),
         Query.equal('role', 'team_member')
-      ])
-     
+      ]
     );
     
     if (admins.documents.length === 0) {

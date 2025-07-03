@@ -24,7 +24,7 @@ const TeamMemberCard = ({
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         
         {/* Social links overlay */}
-        {Object.keys(socialLinks).length > 0 && (
+        {/* {Object?.keys(socialLinks).length > 0 && (
           <div className="absolute bottom-4 left-4 right-4 flex justify-center space-x-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             {socialLinks.linkedin && (
               <a
@@ -49,8 +49,8 @@ const TeamMemberCard = ({
               </a>
             )}
           </div>
-        )}
-      </div>
+        )} */}
+      </div> 
 
       {/* Card Content */}
       <div className="p-4 md:p-6">
@@ -66,14 +66,16 @@ const TeamMemberCard = ({
 
         {/* Background/Bio */}
         <div className="text-center">
-          <p className="text-xs md:text-sm text-neutral-700 leading-relaxed line-clamp-4">
+          <p className="text-xs md:text-sm text-gray-500 leading-relaxed line-clamp-4">
             {background}
           </p>
         </div>
 
         {/* View Profile Button */}
         <div className="mt-4 text-center">
-          <button className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-secondary-500 to-accent-500 text-white text-sm font-medium rounded-full hover:from-secondary-600 hover:to-accent-600 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+          <button
+          onClick={() => window.open(socialLinks, '_blank')}
+          className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-secondary-500 to-accent-500 text-white text-sm font-medium rounded-full hover:from-secondary-600 hover:to-accent-600 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl cursor-pointer">
             View Profile
             <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
