@@ -14,7 +14,7 @@ export default function BlogSection() {
   useEffect(() => {
     const loadBlogs = async () => {
       try {
-        const data = await fetchBlogs(4); // Make sure this function is available client-side or fetch from an API route
+        const data = await fetchBlogs(3); // Make sure this function is available client-side or fetch from an API route
         console.log("Fetched blogs:", data);
         setBlogs(data);
         // console.log("Blogs state updated:", blogs);

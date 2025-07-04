@@ -28,6 +28,7 @@ const OpportunitiesUploadForm = () => {
             opportunities: '',
             country: '',
             scholarshipType: '',
+            jobType: '',
             region: '',
             image: null,
         }
@@ -134,7 +135,7 @@ const OpportunitiesUploadForm = () => {
                 content: data.content,
                 author: data.author.trim(),
                 country: data.country,
-                scholarshipType: data.scholarshipType,
+                scholarshipType: data.scholarshipType || data.jobType || '',
                 region: data.region,
                 slug: slug,
                 tags: data.tags,
@@ -214,8 +215,8 @@ const OpportunitiesUploadForm = () => {
                     <option value="job">Job</option>
                    
                 </select>
-                {errors.scholarshipType && (
-                    <p className="mt-1 text-sm text-red-600">{errors.scholarshipType.message}</p>
+                {errors.opportunities && (
+                    <p className="mt-1 text-sm text-red-600">{errors.opportunities.message}</p>
                 )}
                 </div>
                 {/* Title Field */}
@@ -329,7 +330,7 @@ const OpportunitiesUploadForm = () => {
                 </div>
 
                 {/* Scholarship Type */}
-                <div className={`${watchedOpportunities !== 'scholarship' ? 'hidden' : ''}`}>
+                {/* <div className={`${watchedOpportunities !== 'scholarship' ? 'hidden' : ''}`}>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                     Scholarship Type *
                 </label>
@@ -339,7 +340,7 @@ const OpportunitiesUploadForm = () => {
                     })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                    <option value="" disabled selected>
+                    <option value="" disabled>
                     Select Scholarship Type
                     </option>
                     <option value="Fully Funded">Fully Funded</option>
@@ -347,15 +348,43 @@ const OpportunitiesUploadForm = () => {
                     <option value="Other">Other</option>
                     {/* <option value="Athletic">Athletic</option>
                     <option value="Minority">Minority</option>
-                    <option value="International">International</option> */}
+                    <option value="International">International</option> }
                 </select>
                 {errors.scholarshipType && (
                     <p className="mt-1 text-sm text-red-600">{errors.scholarshipType.message}</p>
                 )}
+                </div> */}
+
+                {/* Scholarship Type */}
+                {watchedOpportunities === 'scholarship' && (
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Scholarship Type *
+                    </label>
+                    <select
+                    defaultValue=""
+                    {...register('scholarshipType', {
+                        required: 'Scholarship Type is required',
+                    })}
+                    className="w-full px-4 py-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                    >
+                    <option value="" disabled>
+                        Select Scholarship Type
+                    </option>
+                    <option value="Fully Funded">Fully Funded</option>
+                    <option value="Partially Funded">Partially Funded</option>
+                    <option value="Other">Other</option>
+                    </select>
+                    {errors.scholarshipType && (
+                    <p className="mt-1 text-sm text-red-600">
+                        {errors.scholarshipType.message}
+                    </p>
+                    )}
                 </div>
+                )}
 
                 {/* Job Type */}
-                <div className={`${watchedOpportunities !== 'job' ? 'hidden' : ''}`}>
+                {/* <div className={`${watchedOpportunities !== 'job' ? 'hidden' : ''}`}>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                     Job Type *
                 </label>
@@ -365,7 +394,7 @@ const OpportunitiesUploadForm = () => {
                     })}
                     className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                    <option value="" disabled selected>
+                    <option value="" disabled>
                     Select Job Type
                     </option>
                     <option value="Internship & Fellowship">Internship & Fellowship</option>
@@ -373,12 +402,40 @@ const OpportunitiesUploadForm = () => {
                     <option value="Other">Other</option>
                     {/* <option value="Athletic">Athletic</option>
                     <option value="Minority">Minority</option>
-                    <option value="International">International</option> */}
+                    <option value="International">International</option> }
                 </select>
                 {errors.scholarshipType && (
                     <p className="mt-1 text-sm text-red-600">{errors.scholarshipType.message}</p>
                 )}
+                </div> */}
+
+                {/* Job Type */}
+                {watchedOpportunities === 'job' && (
+                <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Job Type *
+                    </label>
+                    <select
+                    defaultValue=""
+                    {...register('jobType', {
+                        required: 'Job Type is required',
+                    })}
+                    className="w-full px-4 py-3 border rounded-md focus:ring-2 focus:ring-blue-500"
+                    >
+                    <option value="" disabled>
+                        Select Job Type
+                    </option>
+                    <option value="Internship & Fellowship">Internship & Fellowship</option>
+                    <option value="Full Time">Full Time</option>
+                    <option value="Other">Other</option>
+                    </select>
+                    {errors.jobType && (
+                    <p className="mt-1 text-sm text-red-600">
+                        {errors.jobType.message}
+                    </p>
+                    )}
                 </div>
+                )}
 
                 {/* Rich Text Content */}
                 <div>

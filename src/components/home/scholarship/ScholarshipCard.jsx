@@ -9,12 +9,12 @@ export default function ScholarshipCard({ scholarship }) {
   const router = useRouter();
   const [imageError, setImageError] = useState(false);
 
-  const formatScholarshipType = (type) => {
-  return type
-    .split('-') // Split the string by hyphens
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
-    .join(' '); // Join the words with spaces
-};
+//   const formatScholarshipType = (type) => {
+//   return type
+//     .split('-') // Split the string by hyphens
+//     .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
+//     .join(' '); // Join the words with spaces
+// };
 
   const handleCardClick = () => {
     // Generate slug from title if scholarshipSlug doesn't exist
@@ -46,15 +46,7 @@ export default function ScholarshipCard({ scholarship }) {
             // onError={() => setImageError(true)}
           />
         
-        
-        {/* Overlay with hover effect */}
-        {/* <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <button className="bg-white text-gray-800 px-4 py-2 rounded-lg font-medium shadow-lg">
-              View Details
-            </button>
-          </div>
-        </div> */}
+       
       </div> 
 
       {/* scholarship Content */}
@@ -64,16 +56,11 @@ export default function ScholarshipCard({ scholarship }) {
         </h3>
 
         <div className='flex items-center gap-x-2 my-2'>
-            <p className='text-lg font-semibold bg-secondary py-1 px-2 rounded-xl text-gray-100'>{formatScholarshipType(scholarship.scholarshipType)}</p>
+            <p className='text-lg font-semibold bg-secondary py-1 px-2 rounded-xl text-gray-100'>{scholarship.scholarshipType}</p>
             <p className='text-lg font-semibold bg-accent-400 py-1 px-2 rounded-xl text-gray-50'>{scholarship?.country}</p>
         </div>
         
-        {/* <p className="text-gray-600 text-sm mb-4 flex-1 line-clamp-3 min-h-[4rem]">
-          {scholarship?.content.length > 120 
-            ? `${scholarship?.content.substring(0, 120)}...` 
-            : scholarship?.content
-          }
-        </p>   */}
+        
       </div>
 
       {/* Author and button */}
