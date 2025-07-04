@@ -59,13 +59,13 @@ export default function VisaCard({ visa }) {
 
       {/* visa Content */}
       <div className="p-6 flex-1 flex flex-col">
-        <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
+        <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors duration-300 line-clamp-2">
           {visa?.title}
         </h3>
 
         <div className='flex items-center gap-x-2 my-2'>
             {/* <p className='text-lg font-semibold bg-secondary py-1 px-2 rounded-xl text-gray-100'>{formatvisaType(visa.visaType)}</p> */}
-            <p className='text-lg font-semibold bg-accent-400 py-1 px-2 rounded-xl text-gray-50'>{visa?.country}</p>
+            <p className='text-lg font-semibold bg-accent-400 py-1 px-2 rounded-xl text-gray-50'>{visa?.region}</p>
         </div>
         
         {/* <p className="text-gray-600 text-sm mb-4 flex-1 line-clamp-3 min-h-[4rem]">
