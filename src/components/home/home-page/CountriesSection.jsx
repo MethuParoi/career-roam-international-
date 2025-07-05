@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import CountryCard from '@/components/home/pick-a-study-destination/CountryCard';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import ScheduleMeet from '@/components/ui/ScheduleMeet';
 
 const CountriesSection = () => {
   const countries = [
@@ -88,7 +87,7 @@ const CountriesSection = () => {
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [screenSize, setScreenSize] = useState('xl');
-  
+
   // Responsive card counts
   const getCardsPerView = () => {
     if (typeof window !== 'undefined') {
@@ -134,7 +133,7 @@ const CountriesSection = () => {
       <div className="absolute top-16 md:top-20 right-10 md:right-20 w-24 h-24 md:w-40 md:h-40 bg-primary-200 rounded-full opacity-20 animate-pulse"></div>
       <div className="absolute bottom-20 md:bottom-32 left-8 md:left-16 w-20 h-20 md:w-32 md:h-32 bg-accent-200 rounded-full opacity-30 animate-bounce"></div>
       <div className="absolute top-1/2 left-1/4 md:left-1/3 w-12 h-12 md:w-20 md:h-20 bg-secondary-200 rounded-full opacity-25 animate-float"></div>
-      
+
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center ">
@@ -142,12 +141,12 @@ const CountriesSection = () => {
             <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-primary-400 rounded-full mr-2 animate-ping"></span>
             Study Destinations
           </div>
-          
+
           <h2 className="text-2xl md:text-4xl lg:text-5xl font-bold text-neutral-900 leading-tight mb-4 md:mb-6 px-4">
-            Choose Your Dream 
+            Choose Your Dream
             <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Study Destination</span>
           </h2>
-          
+
           <p className="text-base md:text-lg lg:text-xl text-neutral-700 max-w-3xl mx-auto leading-relaxed mb-6 md:mb-8 px-4">
             Explore world-class education opportunities across the globe. From prestigious universities to cultural experiences, find the perfect country for your academic journey.
           </p>
@@ -164,22 +163,20 @@ const CountriesSection = () => {
             <button
               onClick={() => slide('left')}
               disabled={currentIndex === 0}
-              className={`p-3 rounded-full shadow-lg transition-all duration-300 ${
-                currentIndex === 0 
-                  ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed' 
-                  : 'bg-white text-neutral-700 hover:bg-secondary-50 hover:text-secondary-600 hover:shadow-xl'
-              }`}
+              className={`p-3 rounded-full shadow-lg transition-all duration-300 ${currentIndex === 0
+                ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
+                : 'bg-white text-neutral-700 hover:bg-secondary-50 hover:text-secondary-600 hover:shadow-xl'
+                }`}
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={() => slide('right')}
               disabled={currentIndex >= maxIndex}
-              className={`p-3 rounded-full shadow-lg transition-all duration-300 ${
-                currentIndex >= maxIndex 
-                  ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed' 
-                  : 'bg-white text-neutral-700 hover:bg-secondary-50 hover:text-secondary-600 hover:shadow-xl'
-              }`}
+              className={`p-3 rounded-full shadow-lg transition-all duration-300 ${currentIndex >= maxIndex
+                ? 'bg-neutral-200 text-neutral-400 cursor-not-allowed'
+                : 'bg-white text-neutral-700 hover:bg-secondary-50 hover:text-secondary-600 hover:shadow-xl'
+                }`}
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -188,7 +185,7 @@ const CountriesSection = () => {
 
         {/* Cards Slider Container */}
         <div className="overflow-hidden mb-8 md:mb-12 py-5 px-4 md:pl-5 md:pr-16 relative">
-          <div 
+          <div
             className="flex transition-transform duration-500 ease-in-out gap-4 md:gap-6"
             style={{
               transform: `translateX(-${currentIndex * (100 / cardsPerView)}%)`
@@ -217,17 +214,13 @@ const CountriesSection = () => {
             <button
               key={index}
               onClick={() => setCurrentIndex(index * cardsPerView)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                Math.floor(currentIndex / cardsPerView) === index
-                  ? 'bg-secondary-500 w-6'
-                  : 'bg-neutral-300 hover:bg-neutral-400'
-              }`}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${Math.floor(currentIndex / cardsPerView) === index
+                ? 'bg-secondary-500 w-6'
+                : 'bg-neutral-300 hover:bg-neutral-400'
+                }`}
             />
           ))}
         </div>
-
-        {/* Bottom CTA Section */}
-        <ScheduleMeet/>
       </div>
     </section>
   );
