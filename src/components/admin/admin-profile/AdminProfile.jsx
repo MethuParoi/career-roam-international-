@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Edit, MapPin, Mail, Phone, Globe, Shield, Calendar, User } from 'lucide-react';
 import EditProfileModal from './EditProfileModal';
-import { getAdminProfile, logoutAdmin } from '@/lib/adminService';
+import { getAdminProfile} from '@/lib/adminService';
 import { toast } from 'react-toastify';
 import Loader from '@/components/ui/Loader/Loader';
 import { Button } from '@/components/ui/Navigation/Button';
@@ -39,16 +39,16 @@ export default function AdminProfile({role}) {
     }
   };
 
-  const handleLogout = async () => {
-    try {
-      await logoutAdmin();
-      document.cookie = 'admin=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT';
-      router.push('/admin-login');
-      toast.success('Logged out successfully');
-    } catch (error) {
-      console.error('Logout error:', error);
-    }
-  };
+  // const handleLogout = async () => {
+  //   try {
+  //     await logoutAdmin();
+  //     document.cookie = 'admin=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT';
+  //     router.push('/admin-login');
+  //     toast.success('Logged out successfully');
+  //   } catch (error) {
+  //     console.error('Logout error:', error);
+  //   }
+  // };
 
   const handleProfileUpdate = (updatedProfile) => {
     setProfile(updatedProfile);

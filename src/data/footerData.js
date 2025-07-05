@@ -1,18 +1,18 @@
 export const footerData = {
   contactHeadline:
-    "Looking for a Neurologists Doctor? Get in touch and let's chat!",
+    "Ready to Start Your International Career Journey? Get in touch and let's chat!",
   contactDesc:
-    "Donec in bibendum risus. Cras eget imperdiet sapien. Donec sollicitudin maximus augue, non elementum quam ultrices non.",
+    "Connect with our expert team to explore study abroad opportunities, visa guidance, and career development programs tailored to your goals.",
   getInTouchLabel: "Get In Touch",
   location: {
-    address: "4517 Washington Ave.",
-    city: "Manchester, Kentucky 39495",
+    address: "CareerRoam International",
+    city: "Education & Career Services",
   },
   quickLinks: [
     { label: "About", href: "/about" },
-    { label: "CV", href: "/cv", highlight: true },
-    { label: "Events", href: "/events" },
-    { label: "Article", href: "/article" },
+    { label: "Courses", href: "/all-courses", highlight: true },
+    { label: "Scholarships", href: "/scholarships" },
+    { label: "Blogs", href: "/all-blogs" },
     { label: "Contact", href: "/contact" },
   ],
   socialLinks: [
@@ -21,11 +21,10 @@ export const footerData = {
     { label: "LinkedIn", icon: "linkedin", href: "#", highlight: true },
     { label: "Instagram", icon: "instagram", href: "#" },
     { label: "WhatsApp", icon: "whatsapp", href: "#" },
-    { label: "Flickr", icon: "flickr", href: "#" },
   ],
   copyright:
-    "All content © 2006-Current Winston Potter and respective copyright holders.",
+    "© 2024 CareerRoam International. All rights reserved. Empowering global careers through education.",
   logo: {
-    text: "RALPH EDWARDS.",
+    text: "CAREERROAM.",
   },
 };
