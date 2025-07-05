@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Eye, EyeOff, Trash2, MoreVertical, UserCheck, UserX } from 'lucide-react';
-import { deleteAdminUser, updateAdminStatus } from '@/lib/roleManagement';
+import { deleteAdminUser } from '@/lib/roleManagement';
 import { toast } from 'react-toastify';
 
 export default function AdminTableRow({ admin, serialNumber, onDelete, onRefresh, setSelectedUser, setShowDeleteModal }) {
@@ -41,19 +41,19 @@ export default function AdminTableRow({ admin, serialNumber, onDelete, onRefresh
     }
   };
 
-  const handleStatusToggle = async () => {
-    try {
-      setLoading(true);
-      const newStatus = admin.status === 'active' ? 'inactive' : 'active';
-      await updateAdminStatus(admin.$id, newStatus);
-      onRefresh();
-      toast.success(`User ${newStatus === 'active' ? 'activated' : 'deactivated'} successfully`);
-    } catch (error) {
-      toast.error('Failed to update user status');
-    } finally {
-      setLoading(false);
-    }
-  };
+  // const handleStatusToggle = async () => {
+  //   try {
+  //     setLoading(true);
+  //     const newStatus = admin.status === 'active' ? 'inactive' : 'active';
+  //     await updateAdminStatus(admin.$id, newStatus);
+  //     onRefresh();
+  //     toast.success(`User ${newStatus === 'active' ? 'activated' : 'deactivated'} successfully`);
+  //   } catch (error) {
+  //     toast.error('Failed to update user status');
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
   const maskedPassword = admin.password ? '*'.repeat(12) : 'N/A';
   const displayPassword = showPassword ? admin.password : maskedPassword;
