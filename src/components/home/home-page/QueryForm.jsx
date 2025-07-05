@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import {Button} from "@/components/ui/Navigation/Button";
 import { Mail, MapPinHouse, Phone } from "lucide-react";
+import { toast } from "react-toastify";
 
 export default function QueryForm() {
   const formRef = useRef(null);
@@ -28,6 +29,7 @@ export default function QueryForm() {
       if (json.success) {
         setFormStatus("success");
         setFormMessage("Your query has been sent successfully.");
+        toast.success("Your query has been sent successfully.");
         formRef.current?.reset();
       } else {
         setFormStatus("error");
