@@ -198,8 +198,8 @@ const CountriesSection = () => {
                     key={destination.id}
                     onClick={() => setSelectedCountry(destination)}
                     className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 ${selectedCountry?.id === destination.id
-                      ? 'bg-blue-600 text-white shadow-lg'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? 'bg-gradient-to-r from-secondary-600 to-accent-600 text-white shadow-lg transform scale-105'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:shadow-md'
                       }`}
                   >
                     {destination.country}
@@ -213,11 +213,46 @@ const CountriesSection = () => {
           <div className="xl:col-span-2 order-1 xl:order-2 flex">
             <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden xl:sticky xl:top-8 w-full flex flex-col xl:max-h-screen">
               {/* Country Header */}
-              <div className="relative h-32 sm:h-40 bg-gradient-to-br from-primary-100 to-secondary-100">
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                <div className="absolute bottom-4 left-4 sm:left-6 text-white">
-                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">{selectedCountry.country}</h3>
-                  <p className="text-xs sm:text-sm opacity-90">Study Destination</p>
+              <div className="relative h-40 sm:h-48 lg:h-52 bg-gradient-to-br from-secondary-600 via-primary-600 to-accent-600 overflow-hidden">
+                {/* World Map Background */}
+                <div className="absolute inset-0 opacity-50">
+                  <img
+                    src="/countries/world.svg"
+                    alt="World Map"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
+
+                {/* Country Flag and Info */}
+                <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+                  <div className="flex items-end justify-between">
+                    <div className="flex-1">
+                      {/* Country Code Badge */}
+                      <div className="inline-flex items-center px-3 py-1 bg-white/90 backdrop-blur-sm text-secondary-700 text-xs font-bold rounded-full mb-3 shadow-lg">
+                        <Globe className="w-3 h-3 mr-1.5" />
+                        {selectedCountry.code}
+                      </div>
+
+                      {/* Country Name */}
+                      <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-1 drop-shadow-lg">
+                        {selectedCountry.country}
+                      </h3>
+
+                      {/* Subtitle with enhanced styling */}
+                      <div className="flex items-center text-white drop-shadow-md">
+                        <MapPin className="w-4 h-4 mr-2" />
+                        <span className="text-sm sm:text-base font-semibold">Premier Study Destination</span>
+                      </div>
+                    </div>
+
+                    {/* Decorative Element */}
+                    <div className="hidden sm:flex items-center justify-center w-16 h-16 bg-white/90 backdrop-blur-sm rounded-full shadow-lg">
+                      <GraduationCap className="w-8 h-8 text-secondary-600" />
+                    </div>
+                  </div>
                 </div>
               </div>
 
