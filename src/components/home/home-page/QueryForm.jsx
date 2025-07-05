@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { Mail, MapPin, Phone, MessageSquare, CheckCircle, X } from "lucide-react";
+import { fetchAllAdmins } from '@/lib/teamManagement';
 
 export default function QueryForm() {
   const formRef = useRef(null);
@@ -9,6 +10,32 @@ export default function QueryForm() {
   const [formMessage, setFormMessage] = useState("");
   const [formErrors, setFormErrors] = useState({});
   const [showSuccess, setShowSuccess] = useState(false);
+  const [teamMembers, setTeamMembers] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  // Fetch team members
+  const fetchTeamMembers = async () => {
+    try {
+      setLoading(true);
+      const allTeamMembers = await fetchAllAdmins();
+      // Show only first 3 members
+      setTeamMembers(allTeamMembers.slice(0, 3));
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+      // Fallback to static data if fetch fails
+      setTeamMembers([
+        { name: "Sarah Johnson", role: "Lead Consultant" },
+        { name: "Michael Chen", role: "Student Advisor" },
+        { name: "Emma Davis", role: "Visa Specialist" }
+      ]);
+      console.error('Error fetching team members:', error);
+    }
+  }
+
+  useEffect(() => {
+    fetchTeamMembers();
+  }, []);
 
   // Form validation
   const validateForm = (formData) => {
@@ -138,12 +165,6 @@ export default function QueryForm() {
     );
   };
 
-  const teamMembers = [
-    { name: "Sarah Johnson", role: "Lead Consultant" },
-    { name: "Michael Chen", role: "Student Advisor" },
-    { name: "Emma Davis", role: "Visa Specialist" }
-  ];
-
   // Success component
   const SuccessMessage = () => (
     <div className="text-center py-16">
@@ -195,17 +216,49 @@ export default function QueryForm() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {teamMembers.map((member, index) => (
-                <div key={index} className="flex items-center space-x-3 p-3 rounded-xl bg-slate-700/30 hover:bg-slate-700/50 transition-all duration-300 border border-white/10 group">
-                  <div className="w-12 h-12 bg-gradient-to-br from-secondary-500 to-accent-500 rounded-full flex items-center justify-center text-white font-bold text-base border-2 border-white/20 group-hover:scale-110 transition-all duration-300 shadow-lg flex-shrink-0">
-                    {member.name.split(' ').map(n => n[0]).join('')}
+              {loading ? (
+                // Loading placeholder
+                Array.from({ length: 3 }).map((_, index) => (
+                  <div key={index} className="flex items-center space-x-3 p-3 rounded-xl bg-slate-700/30 border border-white/10 animate-pulse">
+                    <div className="w-12 h-12 bg-slate-600/50 rounded-full flex-shrink-0"></div>
+                    <div>
+                      <div className="h-4 bg-slate-600/50 rounded mb-1"></div>
+                      <div className="h-3 bg-slate-600/50 rounded w-20"></div>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-white font-semibold text-base">{member.name}</p>
-                    <p className="text-white/70 text-xs">{member.role}</p>
+                ))
+              ) : (
+                teamMembers.map((member, index) => (
+                  <div key={member.id || index} className="flex items-center space-x-3 p-3 rounded-xl bg-slate-700/30 hover:bg-slate-700/50 transition-all duration-300 border border-white/10 group">
+                    {member.img ? (
+                      <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-white/20 group-hover:scale-110 transition-all duration-300 shadow-lg flex-shrink-0 relative">
+                        <img 
+                          src={member.img} 
+                          alt={member.name || 'Team Member'} 
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            // Fallback to initials if image fails to load
+                            const fallback = e.target.parentElement.querySelector('.fallback-initials');
+                            e.target.style.display = 'none';
+                            if (fallback) fallback.style.display = 'flex';
+                          }}
+                        />
+                        <div className="fallback-initials absolute inset-0 w-full h-full bg-gradient-to-br from-secondary-500 to-accent-500 rounded-full items-center justify-center text-white font-bold text-base hidden">
+                          {(member.name || 'N A').split(' ').map(n => n[0]).join('')}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="w-12 h-12 bg-gradient-to-br from-secondary-500 to-accent-500 rounded-full flex items-center justify-center text-white font-bold text-base border-2 border-white/20 group-hover:scale-110 transition-all duration-300 shadow-lg flex-shrink-0">
+                        {(member.name || 'N A').split(' ').map(n => n[0]).join('')}
+                      </div>
+                    )}
+                    <div>
+                      <p className="text-white font-semibold text-base">{member.name || 'Team Member'}</p>
+                      <p className="text-white/70 text-xs">{member.designation || member.role || 'Team Member'}</p>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))
+              )}
             </div>
 
             <div className="mt-6 p-4 bg-gradient-to-r from-secondary-900/30 to-accent-900/30 rounded-2xl border border-secondary-500/20">
