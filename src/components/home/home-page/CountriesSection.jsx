@@ -2,25 +2,21 @@
 
 import React, { useState, useEffect } from 'react';
 import { GraduationCap, DollarSign, MapPin, Users, Star, Award, Globe, Briefcase } from 'lucide-react';
-import countryList from '../../../../public/countries/countryList.json';
+import PhotoCarousel from '@/components/ui/PhotoCarousel';
 
 const CountriesSection = () => {
-  const [mapSvg, setMapSvg] = useState('');
-
-  useEffect(() => {
-    fetch('/countries/world.svg')
-      .then((res) => res.text())
-      .then((text) => setMapSvg(text));
-  }, []);
-
   // Study destination countries with enhanced data
   const studyDestinations = [
     {
       id: "United States",
       code: "US",
-      svgClass: "United States",
       country: "United States",
-      image: "/pick-a-study-destination/usa-students.jpg",
+      image: "/pick-a-study-destination/usa.jpg",
+      carouselImages: [
+        { src: "/pick-a-study-destination/usa.jpg", alt: "University Campus", caption: "World-Class Universities", description: "Harvard, MIT, Stanford and more" },
+        { src: "/hero/hero.avif", alt: "Student Life", caption: "Vibrant Student Life", description: "Diverse campus communities" },
+        { src: "/pick-a-study-destination/usa.jpg", alt: "Innovation Hub", caption: "Innovation Centers", description: "Silicon Valley and tech hubs" }
+      ],
       keyBenefits: [
         "Home to world's top-ranked universities (Harvard, MIT, Stanford)",
         "Cutting-edge research opportunities and innovation hubs",
@@ -43,9 +39,12 @@ const CountriesSection = () => {
     {
       id: "United Kingdom",
       code: "GB",
-      svgClass: "United Kingdom",
       country: "United Kingdom",
-      image: "/pick-a-study-destination/uk-students.jpg",
+      image: "/pick-a-study-destination/uk.jpg",
+      carouselImages: [
+        { src: "/pick-a-study-destination/uk.jpg", alt: "Historic Universities", caption: "Historic Excellence", description: "Oxford, Cambridge heritage" },
+        { src: "/pick-a-study-destination/uk.jpg", alt: "Modern Campus", caption: "Modern Facilities", description: "State-of-the-art research centers" }
+      ],
       keyBenefits: [
         "Rich academic heritage with world-renowned institutions",
         "Shorter degree programs (1-year Masters)",
@@ -68,9 +67,12 @@ const CountriesSection = () => {
     {
       id: "Canada",
       code: "CA",
-      svgClass: "Canada",
       country: "Canada",
-      image: "/pick-a-study-destination/canada-students.jpg",
+      image: "/pick-a-study-destination/canada.jpg",
+      carouselImages: [
+        { src: "/pick-a-study-destination/canada.jpg", alt: "Beautiful Landscapes", caption: "Beautiful Canada", description: "Stunning natural landscapes" },
+        { src: "/pick-a-study-destination/canada.jpg", alt: "Multicultural Cities", caption: "Multicultural Cities", description: "Toronto, Vancouver, Montreal" }
+      ],
       keyBenefits: [
         "Affordable quality education with excellent value",
         "Clear pathway to permanent residence",
@@ -93,9 +95,12 @@ const CountriesSection = () => {
     {
       id: "Australia",
       code: "AU",
-      svgClass: "Australia",
       country: "Australia",
-      image: "/pick-a-study-destination/australia-students.jpg",
+      image: "/pick-a-study-destination/australia.jpg",
+      carouselImages: [
+        { src: "/pick-a-study-destination/australia.jpg", alt: "Australian Cities", caption: "Modern Australia", description: "Sydney, Melbourne, Brisbane" },
+        { src: "/pick-a-study-destination/australia.jpg", alt: "Beach Lifestyle", caption: "Lifestyle Balance", description: "Beach culture and academics" }
+      ],
       keyBenefits: [
         "High-quality education with excellent global rankings",
         "Work while you study opportunities",
@@ -118,9 +123,12 @@ const CountriesSection = () => {
     {
       id: "Germany",
       code: "DE",
-      svgClass: "Germany",
       country: "Germany",
-      image: "/pick-a-study-destination/germany-students.jpg",
+      image: "/pick-a-study-destination/europe.webp",
+      carouselImages: [
+        { src: "/pick-a-study-destination/europe.webp", alt: "German Engineering", caption: "Engineering Excellence", description: "World-renowned technical education" },
+        { src: "/pick-a-study-destination/europe.webp", alt: "Historic Cities", caption: "Rich Culture", description: "Berlin, Munich, Hamburg" }
+      ],
       keyBenefits: [
         "Low or no tuition fees at public universities",
         "World-leading engineering and technology programs",
@@ -143,105 +151,6 @@ const CountriesSection = () => {
   ];
 
   const [selectedCountry, setSelectedCountry] = useState(studyDestinations[0]);
-  const [hoveredCountry, setHoveredCountry] = useState(null);
-  const [worldMapLoaded, setWorldMapLoaded] = useState(false);
-
-  // Handle country selection from map
-  const handleCountryClick = (countryClass) => {
-    const country = studyDestinations.find(dest => dest.svgClass === countryClass);
-    if (country) {
-      setSelectedCountry(country);
-    }
-  };
-
-  // Handle country hover
-  const handleCountryHover = (countryClass, isHovering) => {
-    const allCountryNames = Object.values(countryList);
-    const isCountryOnMap = allCountryNames.includes(countryClass);
-
-    if (isHovering) {
-      if (isCountryOnMap) {
-        setHoveredCountry(countryClass);
-      }
-    } else {
-      setHoveredCountry(null);
-    }
-  };
-
-  // Setup map interactions after component mounts
-  useEffect(() => {
-    if (!mapSvg) return;
-
-    const setupMapInteractions = () => {
-      // Get all country paths
-      const countryPaths = document.querySelectorAll('#world-map path');
-      const allCountryNames = Object.values(countryList);
-
-      countryPaths.forEach(path => {
-        const countryClass = path.getAttribute('class');
-        const isCountryOnMap = allCountryNames.includes(countryClass);
-
-        if (isCountryOnMap) {
-          // Make study destinations interactive
-          path.style.cursor = 'pointer';
-          path.style.transition = 'all 0.3s ease';
-
-          // Add click handler
-          path.addEventListener('click', () => handleCountryClick(countryClass));
-
-          // Add hover handlers
-          path.addEventListener('mouseenter', () => handleCountryHover(countryClass, true));
-          path.addEventListener('mouseleave', () => handleCountryHover(countryClass, false));
-        }
-      });
-
-      setWorldMapLoaded(true);
-    };
-
-    // Setup interactions when map is loaded
-    const timer = setTimeout(setupMapInteractions, 100);
-    return () => clearTimeout(timer);
-  }, [mapSvg]);
-
-  // Update map styling based on selection/hover
-  useEffect(() => {
-    if (!worldMapLoaded) return;
-    const updateMapStyling = () => {
-      const countryPaths = document.querySelectorAll('#world-map path');
-      const allCountryNames = Object.values(countryList);
-
-      countryPaths.forEach(path => {
-        const countryClass = path.getAttribute('class');
-        const isCountryOnMap = allCountryNames.includes(countryClass);
-
-        if (isCountryOnMap) {
-          // Reset styles
-          path.style.fill = '';
-          path.style.stroke = '';
-          path.style.strokeWidth = '';
-
-          if (selectedCountry?.svgClass === countryClass) {
-            // Selected country styling
-            path.style.fill = '#3b82f6';
-            path.style.stroke = '#1d4ed8';
-            path.style.strokeWidth = '2';
-          } else if (hoveredCountry === countryClass) {
-            // Hovered country styling
-            path.style.fill = '#60a5fa';
-            path.style.stroke = '#3b82f6';
-            path.style.strokeWidth = '1.5';
-          } else {
-            // Default study destination styling
-            path.style.fill = '#e2e8f0';
-            path.style.stroke = '#94a3b8';
-            path.style.strokeWidth = '1';
-          }
-        }
-      });
-    };
-
-    updateMapStyling();
-  }, [selectedCountry, hoveredCountry, worldMapLoaded]);
 
   return (
     <section className="relative py-16 md:py-20 lg:py-24 bg-gradient-to-br from-primary-50 via-neutral-50 to-secondary-50 overflow-hidden">
@@ -268,80 +177,74 @@ const CountriesSection = () => {
         </div>
 
         {/* Main Interactive Container */}
-        <div className="grid lg:grid-cols-5 gap-8 items-start">
+        <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 lg:gap-8 items-stretch">
 
-          {/* Interactive World Map */}
-          <div className="lg:col-span-3 relative">
-            <div className="bg-white rounded-3xl shadow-xl p-8 border border-gray-100">
-              <div className="relative w-full aspect-[7/4] bg-gradient-to-br from-slate-100 to-slate-200 rounded-2xl overflow-hidden">
-                {/* Ocean/Water background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-blue-100"></div>
-
-                {/* Real World Map SVG */}
-                <div
-                  id="world-map"
-                  className="w-full h-full absolute inset-0"
-                  dangerouslySetInnerHTML={{
-                    __html: mapSvg
-                  }}
+          {/* Photo Carousel */}
+          <div className="xl:col-span-3 order-2 xl:order-1 flex">
+            <div className="bg-white rounded-3xl shadow-xl p-4 lg:p-6 border border-gray-100 flex flex-col w-full">
+              {/* Photo Carousel - Takes up available space */}
+              <div className="flex-1 flex flex-col min-h-0">
+                <PhotoCarousel
+                  images={selectedCountry.carouselImages}
+                  autoSlide={true}
+                  autoSlideInterval={4000}
                 />
+              </div>
 
-                {/* Interactive destination markers */}
+              {/* Country Selection */}
+              <div className="flex flex-wrap gap-2 justify-center mt-4 lg:mt-6 flex-shrink-0">
                 {studyDestinations.map((destination) => (
-                  <div
+                  <button
                     key={destination.id}
-                    className={`absolute pointer-events-none transition-all duration-300 ${selectedCountry?.id === destination.id ? 'z-30' : 'z-20'
+                    onClick={() => setSelectedCountry(destination)}
+                    className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 ${selectedCountry?.id === destination.id
+                      ? 'bg-blue-600 text-white shadow-lg'
+                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                   >
-                    {/* Tooltip */}
-                    <div className={`absolute bottom-full left-1/2 transform -translate-x-1/2 mb-3 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg whitespace-nowrap transition-all duration-200 shadow-lg ${hoveredCountry === destination.svgClass || selectedCountry?.id === destination.id
-                      ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-2 pointer-events-none'
-                      }`}>
-                      {destination.country}
-                      <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-2 h-2 bg-gray-900 rotate-45"></div>
-                    </div>
-                  </div>
+                    {destination.country}
+                  </button>
                 ))}
               </div>
             </div>
           </div>
 
           {/* Country Information Panel */}
-          <div className="lg:col-span-2">
-            <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden sticky top-8">
-              {/* Country Image */}
-              <div className="relative h-48 bg-gradient-to-br from-primary-100 to-secondary-100">
+          <div className="xl:col-span-2 order-1 xl:order-2 flex">
+            <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden xl:sticky xl:top-8 w-full flex flex-col xl:max-h-screen">
+              {/* Country Header */}
+              <div className="relative h-32 sm:h-40 bg-gradient-to-br from-primary-100 to-secondary-100">
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-                <div className="absolute bottom-4 left-6 text-white">
-                  <h3 className="text-2xl font-bold">{selectedCountry.country}</h3>
+                <div className="absolute bottom-4 left-4 sm:left-6 text-white">
+                  <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold">{selectedCountry.country}</h3>
+                  <p className="text-xs sm:text-sm opacity-90">Study Destination</p>
                 </div>
               </div>
 
-              <div className="p-6">
+              <div className="p-4 sm:p-6 xl:overflow-y-auto xl:max-h-[calc(100vh-16rem)] flex-1 flex flex-col">
                 {/* Key Benefits */}
-                <div className="mb-6">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3">Why Choose {selectedCountry.country}?</h4>
+                <div className="mb-4 sm:mb-6 flex-1">
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-3">Why Choose {selectedCountry.country}?</h4>
                   <ul className="space-y-2">
                     {selectedCountry.keyBenefits.map((benefit, index) => (
                       <li key={index} className="flex items-start">
                         <div className="w-2 h-2 bg-secondary-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
-                        <span className="text-gray-700 text-sm leading-relaxed">{benefit}</span>
+                        <span className="text-gray-700 text-xs sm:text-sm leading-relaxed">{benefit}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Key Highlights */}
-                <div className="mb-6">
-                  <h4 className="text-lg font-semibold text-gray-900 mb-3">Key Highlights</h4>
-                  <div className="grid grid-cols-2 gap-2">
+                <div className="mb-4 sm:mb-6 flex-shrink-0">
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-900 mb-3">Key Highlights</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {selectedCountry.highlights.map((highlight, index) => {
                       const IconComponent = highlight.icon;
                       return (
-                        <div key={index} className={`flex items-center px-3 py-2 rounded-lg text-xs font-medium ${highlight.color}`}>
-                          <IconComponent className="w-4 h-4 mr-2" />
-                          {highlight.text}
+                        <div key={index} className={`flex items-center px-2 sm:px-3 py-2 rounded-lg text-xs font-medium ${highlight.color}`}>
+                          <IconComponent className="w-3 sm:w-4 h-3 sm:h-4 mr-2 flex-shrink-0" />
+                          <span className="truncate">{highlight.text}</span>
                         </div>
                       );
                     })}
@@ -349,36 +252,38 @@ const CountriesSection = () => {
                 </div>
 
                 {/* Quick Stats */}
-                <div className="mb-6 p-4 bg-gray-50 rounded-xl">
-                  <div className="grid grid-cols-3 gap-4 text-center">
-                    <div>
-                      <div className="text-lg font-bold text-secondary-600">{selectedCountry.stats.universities}</div>
+                <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gray-50 rounded-xl flex-shrink-0">
+                  <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-lg font-bold text-secondary-600 truncate">{selectedCountry.stats.universities}</div>
                       <div className="text-xs text-gray-600">Universities</div>
                     </div>
-                    <div>
-                      <div className="text-lg font-bold text-secondary-600">{selectedCountry.stats.visaSuccessRate}%</div>
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-lg font-bold text-secondary-600">{selectedCountry.stats.visaSuccessRate}%</div>
                       <div className="text-xs text-gray-600">Visa Success</div>
                     </div>
-                    <div>
-                      <div className="text-lg font-bold text-secondary-600">{selectedCountry.stats.averageCost}</div>
+                    <div className="min-w-0">
+                      <div className="text-sm sm:text-lg font-bold text-secondary-600 truncate">{selectedCountry.stats.averageCost}</div>
                       <div className="text-xs text-gray-600">Annual Cost</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Scholarships Info */}
-                <div className="mb-6 p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
-                  <h5 className="font-semibold text-gray-900 mb-2 flex items-center">
-                    <Award className="w-4 h-4 mr-2 text-yellow-600" />
+                <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200 flex-shrink-0">
+                  <h5 className="font-semibold text-gray-900 mb-2 flex items-center text-sm sm:text-base">
+                    <Award className="w-4 h-4 mr-2 text-yellow-600 flex-shrink-0" />
                     Scholarship Opportunities
                   </h5>
-                  <p className="text-sm text-gray-700">{selectedCountry.scholarships}</p>
+                  <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{selectedCountry.scholarships}</p>
                 </div>
 
                 {/* CTA Button */}
-                <button className="w-full bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl">
-                  Explore {selectedCountry.country} Programs →
-                </button>
+                <div className="mt-auto flex-shrink-0">
+                  <button className="w-full bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl text-sm sm:text-base">
+                    Explore {selectedCountry.country} Programs →
+                  </button>
+                </div>
               </div>
             </div>
           </div>
