@@ -104,6 +104,7 @@ export default function QueryForm() {
         setFormStatus("success");
         setShowSuccess(true);
         setFormMessage("Your message has been sent successfully! We'll get back to you within 24 hours.");
+        toast.success("Your message has been sent successfully.");
         formRef.current?.reset();
       } else {
         setFormStatus("error");

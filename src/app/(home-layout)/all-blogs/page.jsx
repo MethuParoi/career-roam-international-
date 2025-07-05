@@ -92,7 +92,7 @@ export default function BlogSection() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search visa guidelines..."
+                placeholder="Search blogs..."
                 className="border-2 border-accent-300 rounded px-3 py-2 w-full sm:w-64"
               />
               <button
