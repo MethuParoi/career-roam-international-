@@ -109,8 +109,8 @@ const Navbar = () => {
                   <div className="relative">
                     <button
                       className={`flex items-center space-x-2 px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 ${pathname.startsWith(item.href)
-                        ? 'text-secondary-300 bg-secondary-900/50 shadow-sm shadow-secondary-500/20 border border-secondary-500/30'
-                        : 'text-white/90 hover:text-secondary-300 hover:bg-white/10 hover:shadow-sm hover:shadow-white/10'
+                        ? 'text-white bg-secondary-600/40 shadow-md shadow-secondary-500/25 border border-secondary-400/40 hover:bg-secondary-600/50 hover:text-white hover:shadow-lg hover:shadow-secondary-500/30'
+                        : 'text-white/90 hover:text-white hover:bg-white/10 hover:shadow-sm hover:shadow-white/10'
                         }`}
                       onMouseEnter={() => setOpenDropdown(item.name)}
                       onClick={() => setOpenDropdown(openDropdown === item.name ? null : item.name)}
@@ -119,7 +119,7 @@ const Navbar = () => {
                     >
                       <span>{item.name}</span>
                       <ChevronDown
-                        className={`w-4 h-4 transition-all duration-300 ${openDropdown === item.name ? 'rotate-180 text-secondary-300' : 'text-white/70'
+                        className={`w-4 h-4 transition-all duration-300 ${openDropdown === item.name ? 'rotate-180 text-white' : pathname.startsWith(item.href) ? 'text-white' : 'text-white/70'
                           }`}
                       />
                     </button>
@@ -136,7 +136,7 @@ const Navbar = () => {
                           className="flex flex-col px-5 py-4 hover:bg-white/10 transition-all duration-200 group mx-2 rounded-xl"
                           onClick={() => setOpenDropdown(null)}
                         >
-                          <span className="text-sm font-semibold text-white group-hover:text-secondary-300 transition-colors duration-200">
+                          <span className="text-sm font-semibold text-white group-hover:text-yellow-200 transition-colors duration-200">
                             {subItem.name}
                           </span>
                           <span className="text-xs text-white/70 mt-1.5 group-hover:text-white/90 transition-colors duration-200">
@@ -151,8 +151,8 @@ const Navbar = () => {
                   <Link
                     href={item.href}
                     className={`px-4 py-2.5 text-sm font-medium rounded-xl transition-all duration-300 ${pathname === item.href
-                      ? 'text-secondary-300 bg-secondary-900/50 shadow-sm shadow-secondary-500/20 border border-secondary-500/30'
-                      : 'text-white/90 hover:text-secondary-300 hover:bg-white/10 hover:shadow-sm hover:shadow-white/10'
+                      ? 'text-white bg-secondary-600/40 shadow-md shadow-secondary-500/25 border border-secondary-400/40 hover:bg-secondary-600/50 hover:text-white hover:shadow-lg hover:shadow-secondary-500/30'
+                      : 'text-white/90 hover:text-white hover:bg-white/10 hover:shadow-sm hover:shadow-white/10'
                       }`}
                   >
                     {item.name}
@@ -207,7 +207,7 @@ const Navbar = () => {
                   {item.hasDropdown ? (
                     <div>
                       <button
-                        className="flex items-center justify-between w-full px-4 py-3.5 text-left text-base font-semibold text-white/90 hover:text-secondary-300 hover:bg-white/10 rounded-xl transition-all duration-300 mx-2"
+                        className="flex items-center justify-between w-full px-4 py-3.5 text-left text-base font-semibold text-white/90 hover:text-white hover:bg-white/10 rounded-xl transition-all duration-300 mx-2"
                         onClick={() => setOpenDropdown(openDropdown === item.name ? null : item.name)}
                         aria-expanded={openDropdown === item.name}
                       >
@@ -225,7 +225,7 @@ const Navbar = () => {
                             <Link
                               key={subIndex}
                               href={subItem.href}
-                              className="flex flex-col px-4 py-3 text-sm text-white/80 hover:text-secondary-300 hover:bg-white/10 rounded-xl transition-all duration-300"
+                              className="flex flex-col px-4 py-3 text-sm text-white/80 hover:text-yellow-200 hover:bg-white/10 rounded-xl transition-all duration-300"
                               onClick={() => {
                                 setIsMenuOpen(false);
                                 setOpenDropdown(null);
@@ -242,8 +242,8 @@ const Navbar = () => {
                     <Link
                       href={item.href}
                       className={`block px-4 py-3.5 mx-2 text-base font-semibold rounded-xl transition-all duration-300 ${pathname === item.href
-                        ? 'text-secondary-300 bg-secondary-900/50 shadow-sm border border-secondary-500/30'
-                        : 'text-white/90 hover:text-secondary-300 hover:bg-white/10'
+                        ? 'text-white bg-secondary-600/40 shadow-md shadow-secondary-500/25 border border-secondary-400/40'
+                        : 'text-white/90 hover:text-white hover:bg-white/10'
                         }`}
                       onClick={() => setIsMenuOpen(false)}
                     >
