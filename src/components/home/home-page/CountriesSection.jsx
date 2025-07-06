@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { GraduationCap, DollarSign, MapPin, Users, Star, Award, Globe, Briefcase } from 'lucide-react';
 import PhotoCarousel from '@/components/ui/PhotoCarousel';
 import { useAppContext } from '@/context-api/appContext';
@@ -15,13 +15,7 @@ const CountriesSection = () => {
     {
       id: "US",
       code: "US",
-      country: "US",
-      image: "/pick-a-study-destination/usa.jpg",
-      carouselImages: [
-        { src: "/pick-a-study-destination/usa.jpg", alt: "University Campus", caption: "World-Class Universities", description: "Harvard, MIT, Stanford and more" },
-        { src: "/hero/hero.avif", alt: "Student Life", caption: "Vibrant Student Life", description: "Diverse campus communities" },
-        { src: "/pick-a-study-destination/usa.jpg", alt: "Innovation Hub", caption: "Innovation Centers", description: "Silicon Valley and tech hubs" }
-      ],
+      country: "United States",
       keyBenefits: [
         "Home to world's top-ranked universities (Harvard, MIT, Stanford)",
         "Cutting-edge research opportunities and innovation hubs",
@@ -44,12 +38,7 @@ const CountriesSection = () => {
     {
       id: "Uk",
       code: "GB",
-      country: "Uk",
-      image: "/pick-a-study-destination/uk.jpg",
-      carouselImages: [
-        { src: "/pick-a-study-destination/uk.jpg", alt: "Historic Universities", caption: "Historic Excellence", description: "Oxford, Cambridge heritage" },
-        { src: "/pick-a-study-destination/uk.jpg", alt: "Modern Campus", caption: "Modern Facilities", description: "State-of-the-art research centers" }
-      ],
+      country: "United Kingdom",
       keyBenefits: [
         "Rich academic heritage with world-renowned institutions",
         "Shorter degree programs (1-year Masters)",
@@ -73,11 +62,6 @@ const CountriesSection = () => {
       id: "Canada",
       code: "CA",
       country: "Canada",
-      image: "/pick-a-study-destination/canada.jpg",
-      carouselImages: [
-        { src: "/pick-a-study-destination/canada.jpg", alt: "Beautiful Landscapes", caption: "Beautiful Canada", description: "Stunning natural landscapes" },
-        { src: "/pick-a-study-destination/canada.jpg", alt: "Multicultural Cities", caption: "Multicultural Cities", description: "Toronto, Vancouver, Montreal" }
-      ],
       keyBenefits: [
         "Affordable quality education with excellent value",
         "Clear pathway to permanent residence",
@@ -101,11 +85,6 @@ const CountriesSection = () => {
       id: "Australia",
       code: "AU",
       country: "Australia",
-      image: "/pick-a-study-destination/australia.jpg",
-      carouselImages: [
-        { src: "/pick-a-study-destination/australia.jpg", alt: "Australian Cities", caption: "Modern Australia", description: "Sydney, Melbourne, Brisbane" },
-        { src: "/pick-a-study-destination/australia.jpg", alt: "Beach Lifestyle", caption: "Lifestyle Balance", description: "Beach culture and academics" }
-      ],
       keyBenefits: [
         "High-quality education with excellent global rankings",
         "Work while you study opportunities",
@@ -134,6 +113,9 @@ const CountriesSection = () => {
         { src: "/pick-a-study-destination/europe.webp", alt: "German Engineering", caption: "Engineering Excellence", description: "World-renowned technical education" },
         { src: "/pick-a-study-destination/europe.webp", alt: "Historic Cities", caption: "Rich Culture", description: "Berlin, Munich, Hamburg" }
       ],
+      id: "Germany",
+      code: "DE",
+      country: "Germany",
       keyBenefits: [
         "Affordable or no tuition fees in many countries",
         "High-quality education with strong industry links",
@@ -152,72 +134,114 @@ const CountriesSection = () => {
         averageCost: "€500-3K"
       },
       scholarships: "DAAD Scholarships available. Erasmus+ covers tuition and living costs."
-    },
-    { 
-      id: "Middle East",
-      code: "ME",
-      country: "Middle East",
-      image: "/pick-a-study-destination/middle-east.jpg",
-      carouselImages: [
-        { src: "/pick-a-study-destination/middle-east.jpg", alt: "Modern Campuses", caption: "Modern Campuses", description: "Innovative education facilities" },
-        { src: "/pick-a-study-destination/middle-east.jpg", alt: "Cultural Heritage", caption: "Cultural Heritage", description: "Rich history and traditions" }
-      ],
-      keyBenefits: [
-        "Rapidly growing education sector",
-        "Strong focus on research and innovation",
-        "Cultural diversity and rich heritage",
-        "Strategic location for global business"
-      ],
-      highlights: [
-        { icon: Globe, text: "Cultural Diversity", color: "bg-yellow-100 text-yellow-800" },
-        { icon: Award, text: "Research Focus", color: "bg-blue-100 text-blue-800" },
-        { icon: Briefcase, text: "Global Business Hub", color: "bg-purple-100 text-purple-800" },
-        { icon: Users, text: "Heritage & Tradition", color: "bg-green-100 text-green-800" }
-      ],
-      stats: {
-        universities: "200+",
-        visaSuccessRate: 90,
-        averageCost: "AED 30-80K"
-      },
-      scholarships: "Sheikh Mohammed bin Rashid Al Maktoum Foundation offers scholarships for top students. Qatar University provides full tuition coverage."
+    }
+  ];
+
+  const carouselImages = [
+    {
+      src: "/study-destination/generated-image.png",
+      alt: "Study Abroad Experience",
+      caption: "World-Class Education",
+      description: "Discover amazing learning opportunities"
     },
     {
-      id: "Asia",
-      code: "AS",
-      country: "Asia",
-      image: "/pick-a-study-destination/asia.jpg",
-      carouselImages: [
-        { src: "/pick-a-study-destination/asia.jpg", alt: "Technological Innovation", caption: "Tech Innovation", description: "Leading in technology and research" },
-        { src: "/pick-a-study-destination/asia.jpg", alt: "Cultural Richness", caption: "Cultural Richness", description: "Diverse cultures and traditions" }
-      ],
-      keyBenefits: [
-        "Rapidly growing education sector with global recognition",
-        "Strong focus on technology and innovation",
-        "Affordable tuition fees compared to Western countries",
-        "Diverse cultural experiences"
-      ],
-      highlights: [
-        { icon: Star, text: "Tech Innovation", color: "bg-yellow-100 text-yellow-800" },
-        { icon: Award, text: "Global Recognition", color: "bg-blue-100 text-blue-800" },
-        { icon: Globe, text: "Cultural Diversity", color: "bg-green-100 text-green-800" },
-        { icon: Users, text: "Affordable Fees", color: "bg-purple-100 text-purple-800" }
-      ],
-      stats: {
-        universities: "300+",
-        visaSuccessRate: 85,
-        averageCost: "$10-30K"
-      },
-      scholarships: "Asian Development Bank-Japan Scholarship Program offers full funding. Various national scholarships available."
+      src: "/study-destination/generated-image_1.png",
+      alt: "Campus Life",
+      caption: "Vibrant Campus Culture",
+      description: "Experience diverse student communities"
+    },
+    {
+      src: "/study-destination/generated-image_2.png",
+      alt: "Academic Excellence",
+      caption: "Academic Excellence",
+      description: "Access top-tier universities worldwide"
+    },
+    {
+      src: "/study-destination/generated-image_3.png",
+      alt: "Global Opportunities",
+      caption: "Global Opportunities",
+      description: "Build your international career"
     }
   ];
 
   const [selectedCountry, setSelectedCountry] = useState(studyDestinations[0]);
+  const [mapSvg, setMapSvg] = useState(null);
+  const [countryList, setCountryList] = useState({});
+  const mapRef = useRef(null);
+
+  useEffect(() => {
+    fetch('/countries/world.svg')
+      .then(res => res.text())
+      .then(setMapSvg);
+
+    fetch('/countries/countryList.json')
+      .then(res => res.json())
+      .then(setCountryList);
+  }, []);
+
+  const handleCountryClick = (countryCode) => {
+    const destination = studyDestinations.find(d => d.code === countryCode);
+    if (destination) {
+      setSelectedCountry(destination);
+    }
+  };
+
+  useEffect(() => {
+    if (mapRef.current) {
+      const paths = mapRef.current.querySelectorAll('path');
+      paths.forEach(path => {
+        const countryCode = path.getAttribute('id');
+        const destination = studyDestinations.find(d => d.code === countryCode);
+
+        path.style.cursor = destination ? 'pointer' : 'default';
+        path.style.transition = 'fill 0.3s ease';
+        path.style.fill = selectedCountry.code === countryCode ? '#fbbf24' : (destination ? '#a5b4fc' : '#d1d5db');
+
+
+        path.addEventListener('click', () => handleCountryClick(countryCode));
+        path.addEventListener('mouseenter', () => {
+          if (destination) {
+            path.style.fill = '#facc15';
+          }
+        });
+        path.addEventListener('mouseleave', () => {
+          path.style.fill = selectedCountry.code === countryCode ? '#fbbf24' : (destination ? '#a5b4fc' : '#d1d5db');
+        });
+      });
+    }
+  }, [mapSvg, selectedCountry, studyDestinations]);
+
 
   return (
     <section className="relative py-16 md:py-20 lg:py-24 bg-gradient-to-br from-primary-50 via-neutral-50 to-secondary-50 overflow-hidden">
-      {/* Background decorative elements */}
-      <div className="absolute top-16 right-20 w-40 h-40 bg-primary-200 rounded-full opacity-20 animate-pulse"></div>
-      <div className="absolute bottom-20 left-16 w-32 h-32 bg-accent-200 rounded-full opacity-30 animate-bounce"></div>
+      {/* Enhanced Background decorative elements */}
+
+      {/* Floating geometric shapes */}
+      <div className="absolute top-16 right-20 w-40 h-40 bg-gradient-to-br from-primary-200 to-secondary-200 rounded-full opacity-20 animate-pulse"></div>
+      <div className="absolute bottom-20 left-16 w-32 h-32 bg-gradient-to-br from-accent-200 to-primary-200 rounded-full opacity-30 animate-bounce"></div>
+
+      {/* Additional floating elements */}
+      <div className="absolute top-1/3 left-10 w-24 h-24 bg-gradient-to-r from-blue-200 to-purple-200 rounded-full opacity-25 animate-ping animation-delay-1000"></div>
+      <div className="absolute bottom-1/3 right-32 w-20 h-20 bg-gradient-to-r from-green-200 to-blue-200 transform rotate-45 opacity-20 animate-spin animation-duration-slow"></div>
+
+      {/* Hexagon shapes */}
+      <div className="absolute top-1/4 right-1/4 w-16 h-16 bg-gradient-to-br from-yellow-200 to-orange-200 opacity-15 animate-pulse animation-delay-2000"
+        style={{ clipPath: 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)' }}>
+      </div>
+
+      {/* Triangle shapes */}
+      <div className="absolute bottom-1/4 left-1/3 w-12 h-12 bg-gradient-to-br from-purple-200 to-pink-200 opacity-20 animate-bounce animation-delay-500"
+        style={{ clipPath: 'polygon(50% 0%, 0% 100%, 100% 100%)' }}>
+      </div>
+
+      {/* Moving gradient orbs */}
+      <div className="absolute top-20 left-1/2 w-36 h-36 bg-gradient-to-br from-cyan-200 via-blue-200 to-purple-200 rounded-full opacity-10 animate-float"></div>
+      <div className="absolute bottom-32 right-1/3 w-28 h-28 bg-gradient-to-br from-pink-200 via-rose-200 to-red-200 rounded-full opacity-15 animate-float-reverse"></div>
+
+      {/* Small twinkling dots */}
+      <div className="absolute top-40 left-1/4 w-3 h-3 bg-yellow-400 rounded-full opacity-60 animate-twinkle"></div>
+      <div className="absolute top-60 right-1/3 w-2 h-2 bg-blue-400 rounded-full opacity-50 animate-twinkle animation-delay-700"></div>
+      <div className="absolute bottom-40 left-1/2 w-4 h-4 bg-green-400 rounded-full opacity-40 animate-twinkle animation-delay-1500"></div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
@@ -246,7 +270,7 @@ const CountriesSection = () => {
               {/* Photo Carousel - Takes up available space */}
               <div className="flex-1 flex flex-col min-h-0">
                 <PhotoCarousel
-                  images={selectedCountry.carouselImages}
+                  images={carouselImages}
                   autoSlide={true}
                   autoSlideInterval={4000}
                 />
@@ -276,13 +300,8 @@ const CountriesSection = () => {
               {/* Country Header */}
               <div className="relative h-40 sm:h-48 lg:h-52 bg-gradient-to-br from-secondary-600 via-primary-600 to-accent-600 overflow-hidden">
                 {/* World Map Background */}
-                <div className="absolute inset-0 opacity-50">
-                  <img
-                    src="/countries/world.svg"
-                    alt="World Map"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <div className="absolute inset-0 opacity-50" ref={mapRef} dangerouslySetInnerHTML={{ __html: mapSvg }} />
+
 
                 {/* Gradient Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent"></div>
