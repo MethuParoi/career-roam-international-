@@ -21,6 +21,7 @@ export const footerData = {
     { label: "LinkedIn", icon: "linkedin", href: "#", highlight: true },
     { label: "Instagram", icon: "instagram", href: "#" },
     { label: "WhatsApp", icon: "whatsapp", href: "#" },
+    { label: "YouTube", icon: "youtube", href: "#" },
   ],
   copyright:
     "© 2024 CareerRoam International. All rights reserved. Empowering global careers through education.",

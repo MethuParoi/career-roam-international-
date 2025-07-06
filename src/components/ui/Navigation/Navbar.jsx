@@ -72,6 +72,7 @@ const Navbar = () => {
       submenu: [
         { name: "Scholarships", href: "/all-scholarships", description: "Find funding for your education" },
         { name: "Jobs & Internships", href: "/job-opportunities", description: "Explore career opportunities" },
+        { name: "Visa Guidelines", href: "/visa-application-guidelines", description: "Get guidance for your visa application process" },
       ]
     },
     { name: "Courses", href: "/all-courses" },
