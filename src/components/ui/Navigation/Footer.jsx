@@ -273,16 +273,15 @@ const Footer = () => {
               <div className="flex items-center space-x-3">
                 <span className="text-gray-400 text-sm mr-3">Follow Us:</span>
                 {footerData.socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.href}
-                    className="p-3 bg-white/10 hover:bg-secondary-600 rounded-xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg group"
+                  <button
+                    onClick={() => window.open(social.href, '_blank')}
+                    className="p-3 bg-white/10 hover:bg-secondary-600 rounded-xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg group cursor-pointer"
                     aria-label={social.label}
                   >
                     <div className="text-gray-300 group-hover:text-white transition-colors duration-300">
                       {icons[social.icon]}
                     </div>
-                  </a>
+                  </button>
                 ))}
               </div>
             </div>

@@ -16,8 +16,9 @@ const JoinUsSection = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <h2 className="text-3xl md:text-5xl font-bold   mb-4">
-            <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent ">{joinUsData.sectionTitle}</span>
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+            Join
+            <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent "> Our Team</span>
           </h2>
           {/* <p className="md:text-lg text-gray-700  max-w-3xl mx-auto">
             {joinUsData.sectionDesc}
@@ -32,14 +33,14 @@ const JoinUsSection = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
-            <h3 className="text-2xl md:text-4xl font-bold text-secondary-600  mb-4 flex items-center">
+            <h3 className="text-2xl md:text-4xl font-bold text-white  mb-4 flex items-center">
               <Target
                 className="text-primary-600  dark:text-yellow-400 mr-2"
                 size={30}
               />
               {joinUsData.subSection.title}
             </h3>
-            <p className="md:text-lg text-gray-700 ">
+            <p className="md:text-lg text-white/80 ">
               {joinUsData.subSection.description}
             </p>
           </motion.div>

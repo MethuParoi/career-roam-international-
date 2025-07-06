@@ -16,10 +16,10 @@ export const footerData = {
     { label: "Contact", href: "/contact" },
   ],
   socialLinks: [
-    { label: "Facebook", icon: "facebook", href: "#" },
+    { label: "Facebook", icon: "facebook", href: "https://www.facebook.com/profile.php?id=100088075727263" },
+    { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/careerroam-international/", highlight: true },
+    { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/careerroam_international?igsh=MWI3Z25obTZpNTFqbg==" },
     { label: "Twitter", icon: "twitter", href: "#" },
-    { label: "LinkedIn", icon: "linkedin", href: "#", highlight: true },
-    { label: "Instagram", icon: "instagram", href: "#" },
     { label: "WhatsApp", icon: "whatsapp", href: "#" },
     { label: "YouTube", icon: "youtube", href: "#" },
   ],

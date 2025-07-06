@@ -44,7 +44,7 @@ export default function JoinUsForm() {
   return (
     <section id="ask-query" className="py-12 ">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-base-100 text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-white text-center mb-8">
           Become A Part of <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent">Our Family</span> 
         </h2>
 
@@ -105,12 +105,12 @@ export default function JoinUsForm() {
           <form
             ref={formRef}
             onSubmit={handleSubmit}
-            className="space-y-6 p-6 bg-secondary-50 rounded-r-lg shadow-lg"
+            className="space-y-6 bg-slate-800/40 backdrop-blur-lg border border-white/20 rounded-3xl p-6 shadow-2xl shadow-black/30"
           >
             <input type="hidden" name="access_key" value={process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY} />
 
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-secondary-800 mb-1">
+              <label htmlFor="name" className="block text-sm font-medium text-white/80 mb-1">
                 Your Name
               </label>
               <input
@@ -118,13 +118,13 @@ export default function JoinUsForm() {
                 name="name"
                 id="name"
                 required
-                className="w-full px-4 py-2 border-2 border-secondary-500 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                className="w-full px-4 py-2 border-2 border-secondary-500/50 rounded-lg focus:ring-secondary-500 focus:border-secondary-500/50 text-white/80"
                 placeholder="John Doe"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-secondary-800 mb-1">
+              <label htmlFor="email" className="block text-sm font-medium text-white/80 mb-1">
                 Your Email
               </label>
               <input
@@ -132,13 +132,13 @@ export default function JoinUsForm() {
                 name="email"
                 id="email"
                 required
-                className="w-full px-4 py-2 border-2 border-secondary-500 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                className="w-full px-4 py-2 border-2 border-secondary-500/50 rounded-lg focus:ring-secondary-500 focus:border-secondary-500/50 text-white/80"
                 placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-secondary-800 mb-1">
+              <label htmlFor="email" className="block text-sm font-medium text-white/80 mb-1">
                 Education Level
               </label>
               <input
@@ -146,13 +146,13 @@ export default function JoinUsForm() {
                 name="education_level"
                 id="education_level"
                 required
-                className="w-full px-4 py-2 border-2 border-secondary-500 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                className="w-full px-4 py-2 border-2 border-secondary-500/50 rounded-lg focus:ring-secondary-500 focus:border-secondary-500/50 text-white/80"
                 placeholder="E.g., Bachelor's, Master's, etc."
               />
             </div>
 
             <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-secondary-800 mb-1">
+              <label htmlFor="subject" className="block text-sm font-medium text-white/80 mb-1">
                 Educational Institute
               </label>
               <input
@@ -160,13 +160,13 @@ export default function JoinUsForm() {
                 name="educational_institute"
                 id="educational_institute"
                 required
-                className="w-full px-4 py-2 border-2 border-secondary-500 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                className="w-full px-4 py-2 border-2 border-secondary-500/50 rounded-lg focus:ring-secondary-500 focus:border-secondary-500/50 text-white/80"
                 placeholder="E.g. University of XYZ"
               />
             </div>
 
             <div>
-              <label htmlFor="subject" className="block text-sm font-medium text-secondary-800 mb-1">
+              <label htmlFor="subject" className="block text-sm font-medium text-white/80 mb-1">
                 CV* (Upload your CV in google drive, share public link here)
               </label>
               <input
@@ -174,13 +174,13 @@ export default function JoinUsForm() {
                 name="cv_link"
                 id="cv_link"
                 required
-                className="w-full px-4 py-2 border-2 border-secondary-500 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                className="w-full px-4 py-2 border-2 border-secondary-500/50 rounded-lg focus:ring-secondary-500 focus:border-secondary-500/50 text-white/80"
                 placeholder="https://drive.google.com/file/d/your-file-id/view?usp=sharing"
               />
             </div>
 
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-secondary-800 mb-1">
+              <label htmlFor="message" className="block text-sm font-medium text-white/80 mb-1">
                 Cover Letter
               </label>
               <textarea
@@ -188,7 +188,7 @@ export default function JoinUsForm() {
                 id="cover_letter"
                 rows={6}
                 required
-                className="w-full px-4 py-2 border-2 border-secondary-500 rounded-lg focus:ring-secondary-500 focus:border-secondary-500 text-secondary-600"
+                className="w-full px-4 py-2 border-2 border-secondary-500/50 rounded-lg focus:ring-secondary-500 focus:border-secondary-500/50 text-white/80"
                 placeholder="Write cover letter here..."
               />
             </div>
