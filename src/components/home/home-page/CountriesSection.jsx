@@ -15,7 +15,7 @@ const CountriesSection = () => {
     {
       id: "US",
       code: "US",
-      country: "United States",
+      country: "US",
       keyBenefits: [
         "Home to world's top-ranked universities (Harvard, MIT, Stanford)",
         "Cutting-edge research opportunities and innovation hubs",
@@ -38,7 +38,7 @@ const CountriesSection = () => {
     {
       id: "Uk",
       code: "GB",
-      country: "United Kingdom",
+      country: "UK",
       keyBenefits: [
         "Rich academic heritage with world-renowned institutions",
         "Shorter degree programs (1-year Masters)",
@@ -105,28 +105,21 @@ const CountriesSection = () => {
       scholarships: "Australia Awards offer fully funded scholarships. University scholarships up to $40,000 per year."
     },
     {
+     
       id: "Europe",
       code: "EU",
       country: "Europe",
-      image: "/pick-a-study-destination/europe.webp",
-      carouselImages: [
-        { src: "/pick-a-study-destination/europe.webp", alt: "German Engineering", caption: "Engineering Excellence", description: "World-renowned technical education" },
-        { src: "/pick-a-study-destination/europe.webp", alt: "Historic Cities", caption: "Rich Culture", description: "Berlin, Munich, Hamburg" }
-      ],
-      id: "Germany",
-      code: "DE",
-      country: "Germany",
       keyBenefits: [
-        "Affordable or no tuition fees in many countries",
-        "High-quality education with strong industry links",
-        "Diverse cultural experiences across multiple countries",
-        "Access to the European job market"
+        "Access to 400+ universities across 30+ countries",
+        "Diverse programs in English and local languages",
+        "Affordable tuition and living costs",
+        "Strong cultural and academic exchange programs"
       ],
       highlights: [
-        { icon: DollarSign, text: "Low/No Fees", color: "bg-green-100 text-green-800" },
-        { icon: Award, text: "Engineering Excellence", color: "bg-blue-100 text-blue-800" },
-        { icon: Briefcase, text: "Industry Links", color: "bg-purple-100 text-purple-800" },
-        { icon: Globe, text: "EU Access", color: "bg-yellow-100 text-yellow-800" }
+        { icon: Globe, text: "Diverse Programs", color: "bg-blue-100 text-blue-800" },
+        { icon: Users, text: "Cultural Exchange", color: "bg-purple-100 text-purple-800" },
+        { icon: DollarSign, text: "Affordable Costs", color: "bg-green-100 text-green-800" },
+        { icon: Award, text: "Academic Excellence", color: "bg-yellow-100 text-yellow-800" }
       ],
       stats: {
         universities: "400+",
@@ -134,6 +127,53 @@ const CountriesSection = () => {
         averageCost: "€500-3K"
       },
       scholarships: "DAAD Scholarships available. Erasmus+ covers tuition and living costs."
+    },
+    {
+      id: "Middle East",
+      code: "ME",
+      country: "Middle East",
+      keyBenefits: [
+        "Rapidly growing education sector with global partnerships",
+        "English-taught programs in top universities",
+        "Cultural diversity and rich heritage",
+        "Strong focus on research and innovation"
+      ],  
+      highlights: [
+        { icon: Globe, text: "Global Partnerships", color: "bg-blue-100 text-blue-800" },
+        { icon: Users, text: "Cultural Diversity", color: "bg-purple-100 text-purple-800" },
+        { icon: Award, text: "Research Focus", color: "bg-yellow-100 text-yellow-800" },
+        { icon: DollarSign, text: "Affordable Tuition", color: "bg-green-100 text-green-800" }
+      ],
+      stats: {
+        universities: "100+",
+        visaSuccessRate: 90,
+        averageCost: "AED 30-60K"
+      },
+      scholarships: "Sheikh Mohammed bin Rashid Al Maktoum Foundation offers full scholarships. Qatar University provides up to 100% tuition coverage."
+
+    },
+    {
+      id: "Asia",
+      code: "AS",
+      country: "Asia",
+      keyBenefits: [
+        "Home to top universities in China, Japan, South Korea",
+        "Affordable tuition and living costs",
+        "Rich cultural experiences and language immersion",
+        "Strong focus on technology and innovation"
+      ],
+      highlights: [
+        { icon: GraduationCap, text: "Top Universities", color: "bg-red-100 text-red-800" },
+        { icon: DollarSign, text: "Affordable Costs", color: "bg-green-100 text-green-800" },
+        { icon: Globe, text: "Cultural Immersion", color: "bg-blue-100 text-blue-800" },
+        { icon: Award, text: "Tech Innovation", color: "bg-yellow-100 text-yellow-800" }
+      ],
+      stats: {
+        universities: "200+",
+        visaSuccessRate: 85,
+        averageCost: "¥100K-300K"
+      },
+      scholarships: "Chinese Government Scholarship covers tuition and living costs. MEXT Scholarships in Japan provide full funding."
     }
   ];
 
