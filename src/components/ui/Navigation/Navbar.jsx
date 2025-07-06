@@ -76,6 +76,7 @@ const Navbar = () => {
     },
     { name: "Courses", href: "/all-courses" },
     { name: "Services", href: "/our-services" },
+    { name: "Join Us", href: "/join-us" }
   ];
 
   return (

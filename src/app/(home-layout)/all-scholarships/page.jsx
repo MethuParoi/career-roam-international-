@@ -3,12 +3,15 @@ import { useEffect, useState } from 'react';
 import Loader from '@/components/ui/Loader/Loader';
 import ScholarshipGrid from '@/components/home/scholarship/ScholarshipGrid';
 import { fetchOpportunities } from '@/lib/opportunitiesOperation';
+import { useAppContext } from '@/context-api/appContext';
 
 export default function ScholarshipSection() {
   try {
+    const {regionFilter, setRegionFilter} = useAppContext();
     const [scholarship, setScholarship] = useState([]);
     const [loading, setLoading] = useState(false);
-    const [regionFilter, setRegionFilter] = useState('all');
+    // const [regionFilter, setRegionFilter] = useState('all');
+
     const [fundingFilter, setFundingFilter] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
     const [error, setError] = useState(null);
