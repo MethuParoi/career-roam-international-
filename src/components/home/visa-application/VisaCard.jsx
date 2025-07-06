@@ -10,11 +10,11 @@ export default function VisaCard({ visa }) {
   const [imageError, setImageError] = useState(false);
 
   const formatVisaType = (type) => {
-  return type
-    .split('-') // Split the string by hyphens
-    .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
-    .join(' '); // Join the words with spaces
-};
+    return type
+      .split('-') // Split the string by hyphens
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1)) // Capitalize each word
+      .join(' '); // Join the words with spaces
+  };
 
   const handleCardClick = () => {
     // Generate slug from title if visaSlug doesn't exist
@@ -23,75 +23,97 @@ export default function VisaCard({ visa }) {
       .replace(/\s+/g, '-')
       .replace(/-+/g, '-')
       .trim();
-    
+
     router.push(`/visa-application/${slug}`);
   };
 
-//   console.log('visa Card Rendered:', visa.image);
+  //   console.log('visa Card Rendered:', visa.image);
 
   return (
     <div
-      className="bg-secondary-50 p-2 rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer group transform hover:-translate-y-2"
+      className="group relative bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer transform hover:-translate-y-3 overflow-hidden border border-gray-100 hover:border-purple-200"
       onClick={handleCardClick}
     >
-      {/* visa Image */}
-      <div className="relative h-48 w-full overflow-hidden">
-        
-          <Image
-            src={visa?.featuredImage}
-            alt={visa?.title}
-            width={100}
-            height={100}
-            className="h-full w-full object-cover rounded-t-lg transition-transform duration-300 group-hover:scale-105"
-            // onError={() => setImageError(true)}
-          />
-        
-        
-        {/* Overlay with hover effect */}
-        {/* <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300 flex items-center justify-center">
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <button className="bg-white text-gray-800 px-4 py-2 rounded-lg font-medium shadow-lg">
-              View Details
-            </button>
-          </div>
-        </div> */}
-      </div> 
+      {/* Premium Background Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 via-transparent to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
-      {/* visa Content */}
-      <div className="p-6 flex-1 flex flex-col">
-        <h3 className="text-xl font-bold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors duration-300 line-clamp-2">
+      {/* Visa Image */}
+      <div className="relative h-52 w-full overflow-hidden">
+        <Image
+          src={visa?.featuredImage}
+          alt={visa?.title}
+          width={400}
+          height={300}
+          className="h-full w-full object-cover transition-all duration-500 group-hover:scale-110"
+        />
+
+        {/* Enhanced Image Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+        {/* Premium Floating Action */}
+        <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full p-2.5 opacity-0 group-hover:opacity-100 transform translate-y-2 group-hover:translate-y-0 transition-all duration-300 shadow-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-600">
+            <path d="M7 17L17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </div>
+      </div>
+
+      {/* Enhanced Content Section */}
+      <div className="p-6 relative z-10">
+        <h3 className="text-xl font-bold mb-4 text-gray-900 group-hover:text-purple-700 transition-colors duration-300 line-clamp-2 leading-tight">
           {visa?.title}
         </h3>
 
-        <div className='flex items-center gap-x-2 my-2'>
-            {/* <p className='text-lg font-semibold bg-secondary py-1 px-2 rounded-xl text-gray-100'>{formatvisaType(visa.visaType)}</p> */}
-            <p className='text-lg font-semibold bg-accent-400 py-1 px-2 rounded-xl text-gray-50'>{visa?.region}</p>
+        <div className='flex items-center gap-2 mb-6 flex-wrap'>
+          <span className='inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold bg-gradient-to-r from-purple-100 to-purple-200 text-purple-800 border border-purple-300/50'>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1.5">
+              <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+              <path d="M7 9V8a5 5 0 0 1 10 0v1" />
+            </svg>
+            Visa Guide
+          </span>
+          <span className='inline-flex items-center px-3 py-1.5 rounded-full text-sm font-semibold bg-gradient-to-r from-indigo-100 to-indigo-200 text-indigo-800 border border-indigo-300/50'>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            {visa?.region}
+          </span>
         </div>
-        
-        {/* <p className="text-gray-600 text-sm mb-4 flex-1 line-clamp-3 min-h-[4rem]">
-          {visa?.content.length > 120 
-            ? `${visa?.content.substring(0, 120)}...` 
-            : visa?.content
-          }
-        </p>   */}
       </div>
 
-      {/* Author and button */}
-        <div className=" flex items-center justify-between p-4 border-t border-gray-100">
-          <div className="flex items-center text-sm text-gray-500">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-pen-icon lucide-user-pen"><path d="M11.5 15H7a4 4 0 0 0-4 4v2"/><path d="M21.378 16.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/><circle cx="10" cy="7" r="4"/></svg>
-            {visa?.author && (
-              <span className="ml-2">{visa?.author.substring(0, 20)}</span>
-            )}
+      {/* Premium Footer Section */}
+      <div className="px-6 pb-6 pt-2 flex items-center justify-between border-t border-gray-100/80">
+        <div className="flex items-center text-sm text-gray-600">
+          <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-r from-purple-100 to-indigo-100 mr-3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-purple-600">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
           </div>
-          
-          <div>
-            <Button variant="outline" size="sm" className="px-4 py-2 text-sm font-medium">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/><path d="M5 12h14"/></svg>
-              View Details
-            </Button>
-          </div>
+          {visa?.author && (
+            <span className="font-medium text-gray-700">{visa?.author.substring(0, 18)}</span>
+          )}
         </div>
+
+        <button
+          className="group/btn inline-flex items-center px-4 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:from-purple-700 hover:to-indigo-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleCardClick();
+          }}
+        >
+          <span className="mr-2">View Details</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="transform group-hover/btn:translate-x-1 transition-transform duration-200">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Premium Bottom Accent */}
+      <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 via-indigo-500 to-violet-500 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left"></div>
     </div>
   );
 }

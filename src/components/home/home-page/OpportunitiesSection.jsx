@@ -169,18 +169,55 @@ export default function OpportunitiesSection() {
                     </p>
                 </div>
 
-                {/* Tab Navigation */}
-                <div className="flex flex-wrap justify-center mb-8 bg-white rounded-2xl p-2 shadow-lg border border-gray-200 max-w-4xl mx-auto">
-                    {tabs.map((tab) => (
+                {/* Enhanced Tab Navigation */}
+                <div className="flex flex-wrap justify-center mb-8 bg-white rounded-2xl p-1 shadow-lg border border-gray-200 max-w-6xl mx-auto">
+                    {tabs.map((tab, index) => (
                         <button
                             key={tab.id}
                             onClick={() => handleTabChange(tab.id)}
-                            className={`flex-1 min-w-[120px] px-4 py-3 rounded-xl font-semibold text-sm md:text-base transition-all duration-300 transform hover:scale-105 ${activeTab === tab.id
-                                    ? 'bg-gradient-to-r from-secondary-600 to-accent-600 text-white shadow-lg'
-                                    : 'text-gray-600 hover:text-gray-800 hover:bg-gray-50'
+                            className={`group relative overflow-hidden flex-1 min-w-[160px] px-6 py-3 rounded-xl text-center transition-all duration-300 transform hover:scale-[1.02] ${activeTab === tab.id
+                                    ? 'bg-gradient-to-r from-secondary-500 via-secondary-600 to-accent-600 text-white shadow-lg shadow-secondary-500/20'
+                                    : 'text-gray-700 hover:text-gray-900 hover:bg-gradient-to-r hover:from-primary-50 hover:to-secondary-50 hover:shadow-sm'
                                 }`}
                         >
-                            {tab.label}
+                            {/* Subtle Background Pattern */}
+                            <div className={`absolute inset-0 opacity-3 ${activeTab === tab.id ? 'bg-white' : 'bg-gradient-to-r from-secondary-100 to-accent-100'
+                                }`}>
+                                <div className="absolute top-0 right-0 w-8 h-8 rounded-full bg-current transform translate-x-3 -translate-y-3"></div>
+                            </div>
+
+                            {/* Content - Horizontal Layout */}
+                            <div className="relative z-10 flex items-center justify-center space-x-3">
+                                {/* Small Icon/Number Badge */}
+                                <div className={`inline-flex items-center justify-center w-6 h-6 rounded-lg font-bold text-xs transition-all duration-300 ${activeTab === tab.id
+                                        ? 'bg-white/20 backdrop-blur-sm text-white'
+                                        : 'bg-gradient-to-r from-secondary-100 to-accent-100 text-secondary-700 group-hover:from-secondary-200 group-hover:to-accent-200'
+                                    }`}>
+                                    {index + 1}
+                                </div>
+
+                                {/* Tab Label */}
+                                <h3 className={`font-semibold text-sm md:text-base transition-colors duration-300 ${activeTab === tab.id ? 'text-white' : 'text-gray-900 group-hover:text-secondary-700'
+                                    }`}>
+                                    {tab.label}
+                                </h3>
+                            </div>
+
+                            {/* Active Indicator */}
+                            {activeTab === tab.id && (
+                                <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-accent-400 to-primary-400 rounded-b-xl"></div>
+                            )}
+
+                            {/* Loading Indicator */}
+                            {loading[tab.id] && (
+                                <div className="absolute top-1 right-2 w-3 h-3">
+                                    <div className="animate-spin rounded-full h-3 w-3 border border-current border-t-transparent"></div>
+                                </div>
+                            )}
+
+                            {/* Hover Effect Overlay */}
+                            <div className={`absolute inset-0 bg-gradient-to-r from-secondary-600/3 to-accent-600/3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl ${activeTab === tab.id ? 'hidden' : ''
+                                }`}></div>
                         </button>
                     ))}
                 </div>
