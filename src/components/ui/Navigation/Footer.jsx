@@ -228,8 +228,8 @@ const Footer = () => {
                   type="submit"
                   disabled={isSubscribed}
                   className={`w-full px-4 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 ${isSubscribed
-                      ? 'bg-green-600 text-white cursor-default'
-                      : 'bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white hover:shadow-lg'
+                    ? 'bg-green-600 text-white cursor-default'
+                    : 'bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white hover:shadow-lg'
                     }`}
                 >
                   {isSubscribed ? (
