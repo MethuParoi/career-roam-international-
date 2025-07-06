@@ -3,14 +3,19 @@
 import React, { useState, useEffect } from 'react';
 import { GraduationCap, DollarSign, MapPin, Users, Star, Award, Globe, Briefcase } from 'lucide-react';
 import PhotoCarousel from '@/components/ui/PhotoCarousel';
+import { useAppContext } from '@/context-api/appContext';
+import { useRouter } from 'next/navigation';
 
 const CountriesSection = () => {
+  const { setRegionFilter} = useAppContext();
+
+  const router = useRouter();
   // Study destination countries with enhanced data
   const studyDestinations = [
     {
-      id: "United States",
+      id: "US",
       code: "US",
-      country: "United States",
+      country: "US",
       image: "/pick-a-study-destination/usa.jpg",
       carouselImages: [
         { src: "/pick-a-study-destination/usa.jpg", alt: "University Campus", caption: "World-Class Universities", description: "Harvard, MIT, Stanford and more" },
@@ -37,9 +42,9 @@ const CountriesSection = () => {
       scholarships: "Fulbright Program offers full tuition coverage. Merit scholarships up to $86,258 at top universities."
     },
     {
-      id: "United Kingdom",
+      id: "Uk",
       code: "GB",
-      country: "United Kingdom",
+      country: "Uk",
       image: "/pick-a-study-destination/uk.jpg",
       carouselImages: [
         { src: "/pick-a-study-destination/uk.jpg", alt: "Historic Universities", caption: "Historic Excellence", description: "Oxford, Cambridge heritage" },
@@ -121,19 +126,19 @@ const CountriesSection = () => {
       scholarships: "Australia Awards offer fully funded scholarships. University scholarships up to $40,000 per year."
     },
     {
-      id: "Germany",
-      code: "DE",
-      country: "Germany",
+      id: "Europe",
+      code: "EU",
+      country: "Europe",
       image: "/pick-a-study-destination/europe.webp",
       carouselImages: [
         { src: "/pick-a-study-destination/europe.webp", alt: "German Engineering", caption: "Engineering Excellence", description: "World-renowned technical education" },
         { src: "/pick-a-study-destination/europe.webp", alt: "Historic Cities", caption: "Rich Culture", description: "Berlin, Munich, Hamburg" }
       ],
       keyBenefits: [
-        "Low or no tuition fees at public universities",
-        "World-leading engineering and technology programs",
-        "Strong industry connections and internship opportunities",
-        "Post-study work visa for 18 months"
+        "Affordable or no tuition fees in many countries",
+        "High-quality education with strong industry links",
+        "Diverse cultural experiences across multiple countries",
+        "Access to the European job market"
       ],
       highlights: [
         { icon: DollarSign, text: "Low/No Fees", color: "bg-green-100 text-green-800" },
@@ -147,6 +152,62 @@ const CountriesSection = () => {
         averageCost: "€500-3K"
       },
       scholarships: "DAAD Scholarships available. Erasmus+ covers tuition and living costs."
+    },
+    { 
+      id: "Middle East",
+      code: "ME",
+      country: "Middle East",
+      image: "/pick-a-study-destination/middle-east.jpg",
+      carouselImages: [
+        { src: "/pick-a-study-destination/middle-east.jpg", alt: "Modern Campuses", caption: "Modern Campuses", description: "Innovative education facilities" },
+        { src: "/pick-a-study-destination/middle-east.jpg", alt: "Cultural Heritage", caption: "Cultural Heritage", description: "Rich history and traditions" }
+      ],
+      keyBenefits: [
+        "Rapidly growing education sector",
+        "Strong focus on research and innovation",
+        "Cultural diversity and rich heritage",
+        "Strategic location for global business"
+      ],
+      highlights: [
+        { icon: Globe, text: "Cultural Diversity", color: "bg-yellow-100 text-yellow-800" },
+        { icon: Award, text: "Research Focus", color: "bg-blue-100 text-blue-800" },
+        { icon: Briefcase, text: "Global Business Hub", color: "bg-purple-100 text-purple-800" },
+        { icon: Users, text: "Heritage & Tradition", color: "bg-green-100 text-green-800" }
+      ],
+      stats: {
+        universities: "200+",
+        visaSuccessRate: 90,
+        averageCost: "AED 30-80K"
+      },
+      scholarships: "Sheikh Mohammed bin Rashid Al Maktoum Foundation offers scholarships for top students. Qatar University provides full tuition coverage."
+    },
+    {
+      id: "Asia",
+      code: "AS",
+      country: "Asia",
+      image: "/pick-a-study-destination/asia.jpg",
+      carouselImages: [
+        { src: "/pick-a-study-destination/asia.jpg", alt: "Technological Innovation", caption: "Tech Innovation", description: "Leading in technology and research" },
+        { src: "/pick-a-study-destination/asia.jpg", alt: "Cultural Richness", caption: "Cultural Richness", description: "Diverse cultures and traditions" }
+      ],
+      keyBenefits: [
+        "Rapidly growing education sector with global recognition",
+        "Strong focus on technology and innovation",
+        "Affordable tuition fees compared to Western countries",
+        "Diverse cultural experiences"
+      ],
+      highlights: [
+        { icon: Star, text: "Tech Innovation", color: "bg-yellow-100 text-yellow-800" },
+        { icon: Award, text: "Global Recognition", color: "bg-blue-100 text-blue-800" },
+        { icon: Globe, text: "Cultural Diversity", color: "bg-green-100 text-green-800" },
+        { icon: Users, text: "Affordable Fees", color: "bg-purple-100 text-purple-800" }
+      ],
+      stats: {
+        universities: "300+",
+        visaSuccessRate: 85,
+        averageCost: "$10-30K"
+      },
+      scholarships: "Asian Development Bank-Japan Scholarship Program offers full funding. Various national scholarships available."
     }
   ];
 
@@ -197,7 +258,7 @@ const CountriesSection = () => {
                   <button
                     key={destination.id}
                     onClick={() => setSelectedCountry(destination)}
-                    className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 ${selectedCountry?.id === destination.id
+                    className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer ${selectedCountry?.id === destination.id
                       ? 'bg-gradient-to-r from-secondary-600 to-accent-600 text-white shadow-lg transform scale-105'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:shadow-md'
                       }`}
@@ -287,7 +348,7 @@ const CountriesSection = () => {
                 </div>
 
                 {/* Quick Stats */}
-                <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gray-50 rounded-xl flex-shrink-0">
+                {/* <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gray-50 rounded-xl flex-shrink-0">
                   <div className="grid grid-cols-3 gap-2 sm:gap-4 text-center">
                     <div className="min-w-0">
                       <div className="text-sm sm:text-lg font-bold text-secondary-600 truncate">{selectedCountry.stats.universities}</div>
@@ -302,20 +363,25 @@ const CountriesSection = () => {
                       <div className="text-xs text-gray-600">Annual Cost</div>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Scholarships Info */}
-                <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200 flex-shrink-0">
+                {/* <div className="mb-4 sm:mb-6 p-3 sm:p-4 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200 flex-shrink-0">
                   <h5 className="font-semibold text-gray-900 mb-2 flex items-center text-sm sm:text-base">
                     <Award className="w-4 h-4 mr-2 text-yellow-600 flex-shrink-0" />
                     Scholarship Opportunities
                   </h5>
                   <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{selectedCountry.scholarships}</p>
-                </div>
+                </div> */}
 
                 {/* CTA Button */}
                 <div className="mt-auto flex-shrink-0">
-                  <button className="w-full bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl text-sm sm:text-base">
+                  <button
+                    onClick={() => {
+                      setRegionFilter(selectedCountry.country);
+                      router.push(`/all-scholarships`);
+                    }}
+                   className="w-full bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white font-semibold py-3 px-4 sm:px-6 rounded-xl transition-all duration-300 transform hover:scale-105 hover:-translate-y-1 shadow-lg hover:shadow-xl text-sm sm:text-base cursor-pointer">
                     Explore {selectedCountry.country} Programs →
                   </button>
                 </div>

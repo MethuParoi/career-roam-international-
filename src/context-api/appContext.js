@@ -15,6 +15,7 @@ const AppContext = createContext(null);
 export function AppContextProvider({ children }) {
   const [adminExists, setAdminExists] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [regionFilter, setRegionFilter] = useState('all');
 
   useEffect(() => {
     // run once on app‐startup
@@ -37,7 +38,7 @@ export function AppContextProvider({ children }) {
   );
 
   return (
-    <AppContext.Provider value={{ adminExists }}>
+    <AppContext.Provider value={{ adminExists, regionFilter, setRegionFilter }}>
       {children}
     </AppContext.Provider>
   );
