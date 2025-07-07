@@ -90,7 +90,7 @@ const PhotoCarousel = ({ images, autoSlide = true, autoSlideInterval = 5000 }) =
             </button>
 
             {/* Dots Indicator */}
-            <div className="absolute bottom-4 right-4 sm:right-6 flex space-x-2 z-10">
+            <div className="hidden absolute bottom-4 right-4 sm:right-6 md:flex space-x-2 z-10">
                 {images.map((_, index) => (
                     <button
                         key={index}

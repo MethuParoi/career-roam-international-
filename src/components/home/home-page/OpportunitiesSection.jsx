@@ -18,6 +18,7 @@ import { fetchAllCourses } from '@/lib/courseOperations';
 export default function OpportunitiesSection() {
     const router = useRouter();
     const [activeTab, setActiveTab] = useState('scholarships');
+    const [isMobile, setIsMobile] = useState(false);
     const [data, setData] = useState({
         scholarships: [],
         jobs: [],
@@ -36,6 +37,7 @@ export default function OpportunitiesSection() {
         {
             id: 'scholarships',
             label: 'Scholarships',
+            smallLabel: 'Scholarships',
             description: 'Explore funding opportunities for your education',
             route: '/all-scholarships',
             buttonText: 'View All Scholarships'
@@ -43,6 +45,7 @@ export default function OpportunitiesSection() {
         {
             id: 'jobs',
             label: 'Job Opportunities',
+            smallLabel: 'Job',
             description: 'Discover career opportunities worldwide',
             route: '/job-opportunities',
             buttonText: 'View All Job Opportunities'
@@ -50,6 +53,7 @@ export default function OpportunitiesSection() {
         {
             id: 'visas',
             label: 'Visa Guides',
+            smallLabel: 'Visa',
             description: 'Get guidance for your visa application process',
             route: '/visa-application-guidelines',
             buttonText: 'View All Visa Guidelines'
@@ -57,11 +61,27 @@ export default function OpportunitiesSection() {
         {
             id: 'courses',
             label: 'Courses',
+            smallLabel: 'Courses',
             description: 'Find courses to enhance your skills',
             route: '/all-courses',
             buttonText: 'View All Courses'
         }
     ];
+
+    //Change label for small screen
+    useEffect(() => {
+    const updateItemWidth = () => {
+        const width = window.innerWidth; // Get the current window width
+        setIsMobile(width < 600 ? true : false);
+    };
+
+    updateItemWidth(); // Set initial width
+    window.addEventListener('resize', updateItemWidth); // Update width on resize
+
+    return () => {
+        window.removeEventListener('resize', updateItemWidth); // Cleanup event listener
+    };
+    }, []);
 
     // Fetch data for each tab
     const fetchTabData = async (tabId) => {
@@ -101,6 +121,8 @@ export default function OpportunitiesSection() {
     useEffect(() => {
         fetchTabData('scholarships');
     }, []);
+
+
 
     // Handle tab change
     const handleTabChange = (tabId) => {
@@ -199,7 +221,7 @@ export default function OpportunitiesSection() {
                                 {/* Tab Label */}
                                 <h3 className={`font-semibold text-sm md:text-base transition-colors duration-300 ${activeTab === tab.id ? 'text-white' : 'text-gray-900 group-hover:text-secondary-700'
                                     }`}>
-                                    {tab.label}
+                                    {isMobile ? tab.smallLabel : tab.label}
                                 </h3>
                             </div>
 

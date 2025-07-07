@@ -63,7 +63,7 @@ export default function BlogSection() {
               <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Blogs</span>
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
-                Explore my latest articles and insights. Each blog post delves into various topics, sharing knowledge and experiences.
+                Find everything you need — all in one place. Learn from real Success Stories, get practical tools in Free Resources, stay ahead with insights on Technology & Innovation, and explore global trends in Finance & Business and more in the Others section.
             </p>
           </div>
 
@@ -78,7 +78,7 @@ export default function BlogSection() {
                 <option value="all">All Category</option>
                 <option value="Free Resources">Free Resources</option>
                 <option value="Finance & Business">Finance & Business</option>
-                <option value="Success Stories">Success Stories</option>
+                {/* <option value="Success Stories">Success Stories</option> */}
                 <option value="Technology & Innovation">Technology & Innovation</option>
                 <option value="US">US</option>
                 <option value="Europe">Europe</option>

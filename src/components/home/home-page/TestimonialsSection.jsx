@@ -66,12 +66,27 @@ export default function TestimonialsSection() {
     const [isTransitioning, setIsTransitioning] = useState(true);
     const [isPaused, setIsPaused] = useState(false);
     const carouselRef = useRef(null);
+    const [itemWidth, setItemWidth] = useState(400); 
+    const [gap, setGap] = useState(24); 
+
+    useEffect(() => {
+    const updateItemWidth = () => {
+        const width = window.innerWidth; // Get the current window width
+        setItemWidth(width < 768 ? 320 : 400);
+        setGap(width < 768 ? 16 : 24);
+    };
+
+    updateItemWidth(); // Set initial width
+    window.addEventListener('resize', updateItemWidth); // Update width on resize
+
+    return () => {
+        window.removeEventListener('resize', updateItemWidth); // Cleanup event listener
+    };
+    }, []);
+    const totalWidth = itemWidth + gap;
 
     // Create infinite loop by duplicating testimonials
     const extendedTestimonials = [...testimonials, ...testimonials, ...testimonials];
-    const itemWidth = 400; // Fixed width for each card
-    const gap = 24; // Gap between cards
-    const totalWidth = itemWidth + gap;
 
     // Auto-scroll continuously to the right
     useEffect(() => {
@@ -228,7 +243,7 @@ export default function TestimonialsSection() {
                 </button>
 
                 {/* Dots Indicator */}
-                <div className="flex space-x-2">
+                <div className="hidden md:flex space-x-2">
                     {testimonials.map((_, index) => (
                         <button
                             key={index}

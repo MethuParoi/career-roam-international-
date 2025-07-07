@@ -9,57 +9,8 @@ export default function PersonalizationQuizBanner() {
     const [answers, setAnswers] = useState({});
     const [isDismissed, setIsDismissed] = useState(false);
 
-    const questions = [
-        {
-            id: 'goal',
-            question: 'What is your primary goal?',
-            options: [
-                { value: 'study', label: 'Study Abroad', icon: GraduationCap },
-                { value: 'work', label: 'Work Opportunities', icon: Target },
-                { value: 'both', label: 'Study & Work', icon: Globe },
-            ]
-        },
-        {
-            id: 'level',
-            question: 'What is your education level?',
-            options: [
-                { value: 'high-school', label: 'High School' },
-                { value: 'bachelors', label: "Bachelor's" },
-                { value: 'masters', label: "Master's" },
-                { value: 'phd', label: 'PhD' },
-            ]
-        },
-        {
-            id: 'budget',
-            question: 'What is your budget range?',
-            options: [
-                { value: 'low', label: 'Under $20k' },
-                { value: 'medium', label: '$20k - $50k' },
-                { value: 'high', label: '$50k+' },
-                { value: 'scholarship', label: 'Need Scholarship' },
-            ]
-        }
-    ];
 
-    const handleAnswer = (questionId, answer) => {
-        setAnswers(prev => ({ ...prev, [questionId]: answer }));
 
-        if (currentStep < questions.length - 1) {
-            setCurrentStep(currentStep + 1);
-        } else {
-            // Quiz completed - you could redirect or show results
-            handleQuizComplete();
-        }
-    };
-
-    const handleQuizComplete = () => {
-        // This is where you'd typically send the data to your backend
-        // and redirect to personalized results
-        console.log('Quiz completed with answers:', answers);
-        alert('Quiz completed! Redirecting to your personalized recommendations...');
-        setIsExpanded(false);
-        setIsDismissed(true);
-    };
 
     if (isDismissed) {
         return null;
@@ -92,20 +43,20 @@ export default function PersonalizationQuizBanner() {
                                 </div>
                                 <div>
                                     <h3 className="text-white font-semibold text-lg">
-                                        Get Personalized Recommendations
+                                        Join Our Facebook Group
                                     </h3>
                                     <p className="text-primary-100 text-sm">
-                                        Take our 2-minute quiz to find opportunities tailored to your goals
+                                        Get personalized career guidance and connect with like-minded individuals.
                                     </p>
                                 </div>
                             </div>
 
                             <div className="flex items-center space-x-3">
                                 <button
-                                    onClick={() => setIsExpanded(true)}
+                                    onClick={() => window.open('https://www.facebook.com/groups/708997525342711/?ref=share', '_blank')}
                                     className="bg-white text-secondary-600 hover:bg-primary-50 hover:text-secondary-700 font-semibold px-6 py-3 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center space-x-2"
                                 >
-                                    <span>Start Quiz</span>
+                                    <span>Join Now</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </button>
 
@@ -180,14 +131,14 @@ export default function PersonalizationQuizBanner() {
                             )}
 
                             {/* Close Button */}
-                            <div className="mt-8 text-center">
+                            {/* <div className="mt-8 text-center">
                                 <button
                                     onClick={() => setIsExpanded(false)}
                                     className="text-white hover:text-primary-200 text-sm transition-colors duration-300"
                                 >
                                     Close Quiz
                                 </button>
-                            </div>
+                            </div> */}
                         </div>
                     </div>
                 )}

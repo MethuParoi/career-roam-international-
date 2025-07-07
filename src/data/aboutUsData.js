@@ -1,6 +1,6 @@
 export const aboutUsData = {
   sectionTitle: "About Us",
-  sectionDesc: "CareerRoam International is a leading educational consultancy dedicated to empowering students to achieve their academic and career aspirations.",
+  sectionDesc: "CareerRoam International is a platform built to help students, graduates, and young professionals explore and achieve international careers. We connect you with verified scholarships, internships, fellowships, and work abroad options, along with clear guidance on visas, applications, and career development. We believe everyone deserves access to quality opportunities — no matter where they come from.",
   ourVision: {
     title: "Our Vision",
     description: "To become the world’s most trusted and inclusive platform for global career navigation — where every student, regardless of background, can access the tools, knowledge, and guidance they need to study, work, and thrive internationally.",

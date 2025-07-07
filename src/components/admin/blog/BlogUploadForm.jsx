@@ -230,7 +230,7 @@ const BlogUploadForm = () => {
                         </option>
                         <option value="Free Resources">Free Resources</option>
                         <option value="Finance & Business">Finance & Business</option>
-                        <option value="Success Stories">Success Stories</option>
+                        {/* <option value="Success Stories">Success Stories</option> */}
                         <option value="Technology & Innovation">Technology & Innovation</option>
                         <option value="US">US</option>
                         <option value="Europe">Europe</option>

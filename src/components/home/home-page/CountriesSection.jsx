@@ -296,8 +296,9 @@ const CountriesSection = () => {
             <span className="bg-gradient-to-r from-secondary-600 to-accent-600 bg-clip-text text-transparent"> Study Destination</span>
           </h2>
 
-          <p className="text-lg text-neutral-700 max-w-3xl mx-auto leading-relaxed">
-            Click on a country to explore world-class education opportunities and find the perfect destination for your academic journey.
+          <p className="text-lg text-gray-500 max-w-3xl mx-auto leading-relaxed">
+            CareerRoam helps you explore the best study destinations based on your goals, budget, and long-term plans. Whether you’re looking for fully funded scholarships, work-friendly visas, or a safe and diverse learning environment — we bring you reliable insights and real opportunities from across the globe.
+            Discover where you belong, and take the first step toward your international career journey.
           </p>
         </div>
 
