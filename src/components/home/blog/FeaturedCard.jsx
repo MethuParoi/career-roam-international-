@@ -51,8 +51,8 @@ export default function FeaturedBlogCard({ blog, featured = false }) {
           {blog.title}
         </h3>
         
-        <p className="text-gray-600 text-sm mb-4 leading-relaxed line-clamp-3">
-          {blog.excerpt || blog.content.substring(0, 100) + '...'}
+        <p className="text-gray-600 text-sm mb-4 leading-relaxed line-clamp-3 min-h-[4rem]">
+          {blog.excerpt}
         </p>
         
         <div className="flex items-center justify-between text-sm">

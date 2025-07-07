@@ -3,6 +3,8 @@ import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, Volume2 } from "lucide-react";
+import Image from "next/image";
+import logo from "../../../../public/logo/logo.png"
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -91,15 +93,10 @@ const Navbar = () => {
           {/* Logo/Brand */}
           <Link href="/" className="flex items-center group">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-secondary-500 via-secondary-600 to-accent-500 rounded-xl flex items-center justify-center shadow-lg shadow-secondary-500/25 group-hover:shadow-secondary-500/40 transition-all duration-300 group-hover:scale-105">
-                <span className="text-white font-bold text-lg">CR</span>
+              <div >
+                <Image className="w-64 h-auto" src={logo}/>
               </div>
-              <div className="hidden sm:block">
-                <span className="text-xl font-bold text-white group-hover:text-secondary-300 transition-colors duration-300">
-                  CareerRoam
-                </span>
-                <div className="text-xs text-white/80 -mt-1">International</div>
-              </div>
+              
             </div>
           </Link>
 

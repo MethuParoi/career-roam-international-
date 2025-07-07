@@ -33,7 +33,7 @@ export default function BlogCard({ blog, featured = false }) {
         </h3>
         
         <p className="text-gray-600 text-sm mb-4 leading-relaxed line-clamp-3">
-          {blog.excerpt || blog.content.substring(0, 100) + '...'}
+          {blog.excerpt}
         </p>
         
         <div className="flex items-center justify-between text-sm">

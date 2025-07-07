@@ -27,7 +27,7 @@ export default function JobCard({ job }) {
     router.push(`/job/${slug}`);
   };
 
-  //   console.log('job Card Rendered:', job.image);
+
 
   return (
     <div

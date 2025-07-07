@@ -214,10 +214,10 @@ const BlogUploadForm = () => {
                         <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
                     )}
                 </div>
-                    {/* Region */}
+                    {/* Category */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Region *
+                         Select a category *
                     </label>
                     <select
                         {...register('category', { 
@@ -226,8 +226,12 @@ const BlogUploadForm = () => {
                         className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     >
                         <option value="" disabled selected>
-                        Select a region
+                        Select a category
                         </option>
+                        <option value="Free Resources">Free Resources</option>
+                        <option value="Finance & Business">Finance & Business</option>
+                        <option value="Success Stories">Success Stories</option>
+                        <option value="Technology & Innovation">Technology & Innovation</option>
                         <option value="US">US</option>
                         <option value="Europe">Europe</option>
                         <option value="UK">UK</option>

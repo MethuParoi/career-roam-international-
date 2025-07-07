@@ -75,7 +75,11 @@ export default function BlogSection() {
                 onChange={(e) => setRegionFilter(e.target.value)}
                 className="border-2 border-secondary-400 bg-accent-100 text-gray-600 font-medium rounded px-3 py-2"
               >
-                <option value="all">All Region</option>
+                <option value="all">All Category</option>
+                <option value="Free Resources">Free Resources</option>
+                <option value="Finance & Business">Finance & Business</option>
+                <option value="Success Stories">Success Stories</option>
+                <option value="Technology & Innovation">Technology & Innovation</option>
                 <option value="US">US</option>
                 <option value="Europe">Europe</option>
                 <option value="UK">UK</option>
