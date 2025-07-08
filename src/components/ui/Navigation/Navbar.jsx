@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, Volume2 } from "lucide-react";
 import Image from "next/image";
-import logo from "../../../../public/logo/logo.png"
+import logo from "../../../../public/logo/logo-2.png"
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);

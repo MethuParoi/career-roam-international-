@@ -336,7 +336,7 @@ const CountriesSection = () => {
           </div>
 
           {/* Country Information Panel */}
-          <div className="xl:col-span-2 order-1 xl:order-2 flex">
+          <div className="xl:col-span-2 order-2 flex">
             <div className="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden xl:sticky xl:top-8 w-full flex flex-col xl:max-h-screen">
               {/* Country Header */}
               <div className="relative h-40 sm:h-48 lg:h-52 bg-gradient-to-br from-secondary-600 via-primary-600 to-accent-600 overflow-hidden">

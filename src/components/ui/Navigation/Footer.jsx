@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { footerData } from "../../../data/footerData";
 import { useState } from "react";
+import logo from "../../../../public/logo/logo-2.png";
 
 // Enhanced SVG icons with better styling
 const icons = {
@@ -128,14 +130,8 @@ const Footer = () => {
             {/* Column 1: Brand & Contact */}
             <div className="lg:col-span-1">
               <div className="mb-6">
-                <div className="flex items-center space-x-3 mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-secondary-500 via-secondary-600 to-accent-500 rounded-xl flex items-center justify-center shadow-lg">
-                    <span className="text-white font-bold text-xl">CR</span>
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-white">CareerRoam</h3>
-                    <div className="text-sm text-gray-300">International</div>
-                  </div>
+                <div className="mb-[-80px] md:mt-[-120px] ml-[-15px]">
+                  <Image src={logo} className="w-64 h-auto"/>
                 </div>
                 <p className="text-gray-300 text-sm leading-relaxed mb-6">
                   Empowering global careers through education and expert guidance.
