@@ -1,14 +1,36 @@
 import React from 'react'
+import { usePathname, useRouter } from "next/navigation";
 
 const ScheduleMeet = () => {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleClick = () => {
+    const isRoot = pathname === "/";
+    if (isRoot) {
+      const element = document.getElementById("query_form");
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      router.push("/");
+      setTimeout(() => {
+        const element = document.getElementById("query_form");
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 1500);
+    }
+  };
+
   return (
-    <div className="mt-28 relative text-center bg-gradient-to-br from-secondary-600 via-primary-600 to-accent-600 rounded-xl md:rounded-2xl p-6 md:p-8 shadow-lg mx-4 md:mx-0 overflow-hidden">
+    <div className="from-secondary-600 via-primary-600 to-accent-600 relative mx-4 mt-28 overflow-hidden rounded-xl bg-gradient-to-br p-6 text-center shadow-lg md:mx-0 md:rounded-2xl md:p-8">
       {/* World Map Background */}
       <div className="absolute inset-0 opacity-10">
         <img
           src="/countries/world.svg"
           alt="World Map"
-          className="w-full h-full object-cover"
+          className="h-full w-full object-cover"
         />
       </div>
 
@@ -17,28 +39,44 @@ const ScheduleMeet = () => {
 
       {/* Content */}
       <div className="relative z-10">
-        <h3 className="text-xl md:text-2xl font-bold text-white mb-3 md:mb-4 drop-shadow-xl">
+        <h3 className="mb-3 text-xl font-bold text-white drop-shadow-xl md:mb-4 md:text-2xl">
           Ready to
-          <span className='text-yellow-200 drop-shadow-xl'> Start Your Journey?</span>
-
+          <span className="text-yellow-200 drop-shadow-xl">
+            {" "}
+            Start Your Journey?
+          </span>
         </h3>
-        <p className="text-sm md:text-base text-white mb-4 md:mb-6 max-w-2xl mx-auto px-2 drop-shadow-lg">
-          Our expert team is ready to provide personalized guidance for your study abroad goals. Schedule a free consultation today.
+        <p className="mx-auto mb-4 max-w-2xl px-2 text-sm text-white drop-shadow-lg md:mb-6 md:text-base">
+          Our expert team is ready to provide personalized guidance for your
+          study abroad goals. Schedule a free consultation today.
         </p>
-        <div className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center">
-          <button className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 bg-white text-gray-800 font-semibold hover:bg-gray-100 hover:text-gray-900 rounded-lg transition-all duration-300 text-sm md:text-base cursor-pointer shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+        <div className="flex flex-col justify-center gap-3 sm:flex-row md:gap-4">
+          <button className="inline-flex transform cursor-pointer items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-gray-800 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-gray-100 hover:text-gray-900 hover:shadow-2xl md:px-8 md:py-4 md:text-base">
             Schedule Free Consultation
-            <svg className="ml-2 w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            <svg
+              className="ml-2 h-4 w-4 md:h-5 md:w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+              />
             </svg>
           </button>
-          <button className="inline-flex items-center justify-center px-6 md:px-8 py-3 md:py-4 border-2 border-white text-white hover:bg-white hover:text-gray-800 font-semibold rounded-lg transition-all duration-300 text-sm md:text-base cursor-pointer shadow-xl hover:shadow-2xl transform hover:-translate-y-1 backdrop-blur-sm">
+          <button
+            onClick={handleClick}
+            className="inline-flex transform cursor-pointer items-center justify-center rounded-lg border-2 border-white px-6 py-3 text-sm font-semibold text-white shadow-xl backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-gray-800 hover:shadow-2xl md:px-8 md:py-4 md:text-base"
+          >
             Contact Our Team
           </button>
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 export default ScheduleMeet

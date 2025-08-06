@@ -126,7 +126,7 @@ export default function QueryForm() {
     const isFloating = hasValue || isFocused;
 
     return (
-      <div className="relative group">
+      <div id="query_form" className="group relative">
         <Component
           type={isTextarea ? undefined : type}
           name={name}
@@ -137,26 +137,37 @@ export default function QueryForm() {
           onChange={(e) => setValue(e.target.value)}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          className={`w-full px-4 ${isTextarea ? 'py-4 pt-6' : 'py-4 pt-6'} bg-slate-800/70 border-2 ${error
-            ? 'border-red-500 focus:border-red-400'
-            : 'border-white/20 focus:border-secondary-400 hover:border-white/40'
-            } rounded-xl text-white placeholder-transparent focus:outline-none transition-all duration-300 backdrop-blur-md ${isTextarea ? 'resize-none min-h-[100px]' : 'h-14'
-            } ${error ? 'bg-red-900/20' : 'hover:bg-slate-700/70'}`}
+          className={`w-full px-4 ${isTextarea ? "py-4 pt-6" : "py-4 pt-6"} border-2 bg-slate-800/70 ${
+            error
+              ? "border-red-500 focus:border-red-400"
+              : "focus:border-secondary-400 border-white/20 hover:border-white/40"
+          } rounded-xl text-white placeholder-transparent backdrop-blur-md transition-all duration-300 focus:outline-none ${
+            isTextarea ? "min-h-[100px] resize-none" : "h-14"
+          } ${error ? "bg-red-900/20" : "hover:bg-slate-700/70"}`}
           placeholder=" "
         />
         <label
           htmlFor={id}
-          className={`absolute left-4 transition-all duration-300 pointer-events-none font-medium ${isFloating
-            ? "-top-2 text-xs bg-slate-800/90 px-2 rounded text-secondary-300"
-            : `${isTextarea ? 'top-4' : 'top-4'} text-base text-white/70`
-            } ${error && !isFloating ? 'text-red-300' : ''}`}
+          className={`pointer-events-none absolute left-4 font-medium transition-all duration-300 ${
+            isFloating
+              ? "text-secondary-300 -top-2 rounded bg-slate-800/90 px-2 text-xs"
+              : `${isTextarea ? "top-4" : "top-4"} text-base text-white/70`
+          } ${error && !isFloating ? "text-red-300" : ""}`}
         >
           {placeholder}
         </label>
         {error && (
-          <p className="mt-1 text-sm text-red-400 flex items-center">
-            <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+          <p className="mt-1 flex items-center text-sm text-red-400">
+            <svg
+              className="mr-1 h-4 w-4"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                fillRule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                clipRule="evenodd"
+              />
             </svg>
             {error}
           </p>
