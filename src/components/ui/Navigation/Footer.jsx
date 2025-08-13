@@ -89,66 +89,89 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 text-white relative overflow-hidden">
+    <footer className="relative overflow-hidden bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 text-white">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-10 w-32 h-32 bg-secondary-500 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-24 h-24 bg-accent-500 rounded-full blur-2xl"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-primary-500 rounded-full blur-3xl"></div>
+        <div className="bg-secondary-500 absolute top-20 left-10 h-32 w-32 rounded-full blur-3xl"></div>
+        <div className="bg-accent-500 absolute right-10 bottom-20 h-24 w-24 rounded-full blur-2xl"></div>
+        <div className="bg-primary-500 absolute top-1/2 left-1/2 h-40 w-40 -translate-x-1/2 -translate-y-1/2 transform rounded-full blur-3xl"></div>
       </div>
 
       {/* Main Footer Content */}
       <div className="relative z-10">
         {/* Header Section with CTA */}
-        <div className="text-center pt-16 pb-12 px-4">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 bg-gradient-to-r from-white via-secondary-200 to-accent-300 bg-clip-text text-transparent leading-tight">
+        <div className="px-4 pt-16 pb-12 text-center">
+          <h2 className="via-secondary-200 to-accent-300 mb-6 bg-gradient-to-r from-white bg-clip-text text-3xl leading-tight font-bold text-transparent md:text-4xl lg:text-5xl">
             Ready to Start Your International Career Journey?
           </h2>
-          <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Connect with our expert team to explore study abroad opportunities, visa guidance, and career development programs tailored to your goals.
+          <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-gray-300">
+            Connect with our expert team to explore study abroad opportunities,
+            visa guidance, and career development programs tailored to your
+            goals.
           </p>
-          <a
-            href="/contact"
-            className="inline-flex items-center px-8 py-4 bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white font-semibold rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-secondary-500/25 group"
+          <button
+            onClick={() =>
+              window.open(
+                "https://calendar.app.google/5yoj2E5Yuj9Jhzmt6",
+                "_blank",
+              )
+            }
+            className="from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 hover:shadow-secondary-500/25 group inline-flex transform cursor-pointer items-center rounded-2xl bg-gradient-to-r px-8 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:shadow-2xl"
           >
             <span className="mr-3">Book a Free Consultation</span>
-            <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            <svg
+              className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              />
             </svg>
-          </a>
+          </button>
         </div>
 
         {/* Divider */}
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="h-px bg-gradient-to-r from-transparent via-white/20 to-transparent mb-16"></div>
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="mb-16 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
         </div>
 
         {/* Four Column Grid */}
-        <div className="max-w-7xl mx-auto px-4 pb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
-
+        <div className="mx-auto max-w-7xl px-4 pb-16">
+          <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
             {/* Column 1: Brand & Contact */}
             <div className="lg:col-span-1">
               <div className="mb-6">
-                <div className="mb-[-80px] md:mt-[-120px] ml-[-15px]">
-                  <Image src={logo} className="w-64 h-auto"/>
+                <div className="mb-[-80px] ml-[-15px] md:mt-[-120px]">
+                  <Image src={logo} className="h-auto w-64" />
                 </div>
-                <p className="text-gray-300 text-sm leading-relaxed mb-6">
-                  Empowering global careers through education and expert guidance.
+                <p className="mb-6 text-sm leading-relaxed text-gray-300">
+                  Empowering global careers through education and expert
+                  guidance.
                 </p>
               </div>
 
               <div className="space-y-4">
-                <div className="flex items-center space-x-3 text-gray-300 hover:text-secondary-300 transition-colors">
-                  <div className="p-2 bg-white/10 rounded-lg">{icons.phone}</div>
+                <div className="hover:text-secondary-300 flex items-center space-x-3 text-gray-300 transition-colors">
+                  <div className="rounded-lg bg-white/10 p-2">
+                    {icons.phone}
+                  </div>
                   <span className="text-sm">+49 155 608 94017</span>
                 </div>
-                <div className="flex items-center space-x-3 text-gray-300 hover:text-secondary-300 transition-colors">
-                  <div className="p-2 bg-white/10 rounded-lg">{icons.email}</div>
+                <div className="hover:text-secondary-300 flex items-center space-x-3 text-gray-300 transition-colors">
+                  <div className="rounded-lg bg-white/10 p-2">
+                    {icons.email}
+                  </div>
                   <span className="text-sm">info@careerroam.com</span>
                 </div>
-                <div className="flex items-start space-x-3 text-gray-300 hover:text-secondary-300 transition-colors">
-                  <div className="p-2 bg-white/10 rounded-lg mt-0.5">{icons.mapPin}</div>
+                <div className="hover:text-secondary-300 flex items-start space-x-3 text-gray-300 transition-colors">
+                  <div className="mt-0.5 rounded-lg bg-white/10 p-2">
+                    {icons.mapPin}
+                  </div>
                   <div className="text-sm">
                     <div>CareerRoam International</div>
                     <div>Education & Career Services</div>
@@ -160,16 +183,16 @@ const Footer = () => {
 
             {/* Column 2: Services */}
             <div>
-              <h4 className="text-lg font-bold text-white mb-6 relative">
+              <h4 className="relative mb-6 text-lg font-bold text-white">
                 Services
-                <div className="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-secondary-500 to-accent-500 mt-2"></div>
+                <div className="from-secondary-500 to-accent-500 absolute bottom-0 left-0 mt-2 h-0.5 w-12 bg-gradient-to-r"></div>
               </h4>
               <ul className="space-y-3">
                 {services.map((service, index) => (
                   <li key={index}>
                     <a
                       href={service.href}
-                      className="text-gray-300 hover:text-secondary-300 transition-all duration-200 text-sm block py-1 hover:translate-x-1 transform"
+                      className="hover:text-secondary-300 block transform py-1 text-sm text-gray-300 transition-all duration-200 hover:translate-x-1"
                     >
                       {service.name}
                     </a>
@@ -180,16 +203,16 @@ const Footer = () => {
 
             {/* Column 3: Company */}
             <div>
-              <h4 className="text-lg font-bold text-white mb-6 relative">
+              <h4 className="relative mb-6 text-lg font-bold text-white">
                 Company
-                <div className="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-secondary-500 to-accent-500 mt-2"></div>
+                <div className="from-secondary-500 to-accent-500 absolute bottom-0 left-0 mt-2 h-0.5 w-12 bg-gradient-to-r"></div>
               </h4>
               <ul className="space-y-3">
                 {company.map((item, index) => (
                   <li key={index}>
                     <a
                       href={item.href}
-                      className="text-gray-300 hover:text-secondary-300 transition-all duration-200 text-sm block py-1 hover:translate-x-1 transform"
+                      className="hover:text-secondary-300 block transform py-1 text-sm text-gray-300 transition-all duration-200 hover:translate-x-1"
                     >
                       {item.name}
                     </a>
@@ -200,12 +223,13 @@ const Footer = () => {
 
             {/* Column 4: Newsletter Signup */}
             <div>
-              <h4 className="text-lg font-bold text-white mb-6 relative">
+              <h4 className="relative mb-6 text-lg font-bold text-white">
                 Stay Updated
-                <div className="absolute bottom-0 left-0 w-12 h-0.5 bg-gradient-to-r from-secondary-500 to-accent-500 mt-2"></div>
+                <div className="from-secondary-500 to-accent-500 absolute bottom-0 left-0 mt-2 h-0.5 w-12 bg-gradient-to-r"></div>
               </h4>
-              <p className="text-gray-300 text-sm mb-6 leading-relaxed">
-                Get tips, news, and opportunities delivered directly to your inbox.
+              <p className="mb-6 text-sm leading-relaxed text-gray-300">
+                Get tips, news, and opportunities delivered directly to your
+                inbox.
               </p>
 
               <form onSubmit={handleNewsletterSubmit} className="space-y-4">
@@ -215,7 +239,7 @@ const Footer = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-secondary-500 focus:border-transparent transition-all duration-300"
+                    className="focus:ring-secondary-500 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-white placeholder-gray-400 transition-all duration-300 focus:border-transparent focus:ring-2 focus:outline-none"
                     required
                   />
                 </div>
@@ -223,10 +247,11 @@ const Footer = () => {
                 <button
                   type="submit"
                   disabled={isSubscribed}
-                  className={`w-full px-4 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2 ${isSubscribed
-                    ? 'bg-green-600 text-white cursor-default'
-                    : 'bg-gradient-to-r from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 text-white hover:shadow-lg'
-                    }`}
+                  className={`flex w-full transform items-center justify-center space-x-2 rounded-xl px-4 py-3 font-semibold transition-all duration-300 hover:scale-105 ${
+                    isSubscribed
+                      ? "cursor-default bg-green-600 text-white"
+                      : "from-secondary-600 to-accent-600 hover:from-secondary-700 hover:to-accent-700 bg-gradient-to-r text-white hover:shadow-lg"
+                  }`}
                 >
                   {isSubscribed ? (
                     <span>✓ Subscribed!</span>
@@ -244,21 +269,20 @@ const Footer = () => {
 
         {/* Sub-Footer */}
         <div className="border-t border-white/10 bg-slate-900/50">
-          <div className="max-w-7xl mx-auto px-4 py-8">
-            <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-
+          <div className="mx-auto max-w-7xl px-4 py-8">
+            <div className="flex flex-col items-center justify-between space-y-4 md:flex-row md:space-y-0">
               {/* Copyright & Developer Credits */}
               <div className="text-center md:text-left">
-                <p className="text-gray-400 text-sm">
+                <p className="text-sm text-gray-400">
                   © 2024 CareerRoam International. All rights reserved.
                 </p>
-                <p className="text-gray-500 text-xs mt-2">
-                  Developed by{' '}
+                <p className="mt-2 text-xs text-gray-500">
+                  Developed by{" "}
                   <a
                     href="https://www.cosmicnodes.co/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-secondary-400 hover:text-secondary-300 transition-colors duration-200 font-medium"
+                    className="text-secondary-400 hover:text-secondary-300 font-medium transition-colors duration-200"
                   >
                     Cosmic Nodes
                   </a>
@@ -267,14 +291,14 @@ const Footer = () => {
 
               {/* Social Icons */}
               <div className="flex items-center space-x-3">
-                <span className="text-gray-400 text-sm mr-3">Follow Us:</span>
+                <span className="mr-3 text-sm text-gray-400">Follow Us:</span>
                 {footerData.socialLinks.map((social, index) => (
                   <button
-                    onClick={() => window.open(social.href, '_blank')}
-                    className="p-3 bg-white/10 hover:bg-secondary-600 rounded-xl transition-all duration-300 transform hover:scale-110 hover:shadow-lg group cursor-pointer"
+                    onClick={() => window.open(social.href, "_blank")}
+                    className="hover:bg-secondary-600 group transform cursor-pointer rounded-xl bg-white/10 p-3 transition-all duration-300 hover:scale-110 hover:shadow-lg"
                     aria-label={social.label}
                   >
-                    <div className="text-gray-300 group-hover:text-white transition-colors duration-300">
+                    <div className="text-gray-300 transition-colors duration-300 group-hover:text-white">
                       {icons[social.icon]}
                     </div>
                   </button>

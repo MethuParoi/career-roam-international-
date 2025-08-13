@@ -51,7 +51,15 @@ const ScheduleMeet = () => {
           study abroad goals. Schedule a free consultation today.
         </p>
         <div className="flex flex-col justify-center gap-3 sm:flex-row md:gap-4">
-          <button className="inline-flex transform cursor-pointer items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-gray-800 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-gray-100 hover:text-gray-900 hover:shadow-2xl md:px-8 md:py-4 md:text-base">
+          <button
+            onClick={() =>
+              window.open(
+                "https://calendar.app.google/5yoj2E5Yuj9Jhzmt6",
+                "_blank",
+              )
+            }
+            className="inline-flex transform cursor-pointer items-center justify-center rounded-lg bg-white px-6 py-3 text-sm font-semibold text-gray-800 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-gray-100 hover:text-gray-900 hover:shadow-2xl md:px-8 md:py-4 md:text-base"
+          >
             Schedule Free Consultation
             <svg
               className="ml-2 h-4 w-4 md:h-5 md:w-5"
